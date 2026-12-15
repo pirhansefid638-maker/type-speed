@@ -1,0 +1,3971 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>مسابقه تایپ فارسی | نسخه ۱۳ (ضدصوت هوشمند + رتبه‌بندی ۱۰ برتر)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --ref-font-size: 1.06rem;
+      --app-font: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+    }
+
+    /* پالت سلطنتی (سرمه‌ای و طلایی) */
+    body.palette-royal {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #f8f4eb;
+      --primary: #162447;
+      --primary-hover: #0f172a;
+      --primary-soft: #e8ecf5;
+      --accent: #b4832c;
+      --accent-soft: #fbf4e4;
+      --border: #d8ccb8;
+      --border-light: #ece4d5;
+    }
+
+    /* پالت فیروزه‌ای و کرم */
+    body.palette-turquoise {
+      --bg: #f0f7f7;
+      --surface: #ffffff;
+      --surface-alt: #f3fafa;
+      --primary: #0d7377;
+      --primary-hover: #09585b;
+      --primary-soft: #e6f6f6;
+      --accent: #c8963e;
+      --accent-soft: #fdf6e7;
+      --border: #bdd8d8;
+      --border-light: #dceeee;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-light: #1e293b;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--app-font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    body.zen-active .app-header,
+    body.zen-active .zen-hide { display: none !important; }
+
+    .app-container {
+      width: 100%;
+      max-width: 710px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 998;
+      display: none;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border-light);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-icon-btn {
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-icon-btn.highlight {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .mini-icon-btn.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .stage-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .stage-badge.warmup { background: var(--warning-soft); color: var(--warning); }
+    .stage-badge.exam { background: var(--accent-soft); color: var(--accent); }
+
+    /* Views */
+    .view { display: none; flex-direction: column; gap: 12px; animation: fadeIn 0.22s ease; }
+    .view.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-group:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"], input[type="url"], input[type="number"], input[type="password"], textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .option-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .option-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 480px) { .option-grid.cols-5 { grid-template-columns: repeat(3, 1fr); } }
+
+    .option-btn {
+      font-family: inherit;
+      padding: 9px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-btn small { font-size: 0.69rem; font-weight: 400; opacity: 0.85; }
+
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .chip-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .custom-duration-wrap { margin-top: 8px; display: none; }
+    .custom-duration-wrap.visible { display: block; }
+
+    .bank-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .bank-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .audio-setup-box {
+      display: none;
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .audio-setup-box.visible { display: block; }
+
+    .source-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .source-tab {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .source-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .toggle-grid { grid-template-columns: 1fr; } }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      font-size: 0.79rem;
+      color: var(--text);
+    }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-navy { background: #0f172a; color: #f8fafc; border: 1px solid #334155; }
+    .btn-gold { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Arena */
+    .status-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border-light); box-shadow: var(--shadow);
+      gap: 8px; flex-wrap: wrap;
+    }
+
+    .live-metrics-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .live-pill {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border-light);
+      color: var(--text); font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box {
+      font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--primary); background: var(--primary-soft);
+      padding: 3px 12px; border-radius: 10px; min-width: 80px; text-align: center;
+    }
+    .timer-box.low { color: var(--danger); background: var(--danger-soft); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    .meta-info { font-size: 0.77rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 1px; }
+    .meta-info strong { color: var(--text); font-size: 0.87rem; }
+
+    .arena-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .progress-track { width: 100%; height: 7px; background: var(--border-light); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.2s ease; }
+
+    /* محیط تایپ یکپارچه (تایپ مستقیم روی متن کمرنگ) */
+    .inline-typing-wrapper {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: text;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .inline-typing-wrapper.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+      animation: gentleShake 0.26s ease;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .inline-error-toast {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid rgba(220, 38, 38, 0.28);
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .inline-error-toast.show { display: flex; }
+
+    .inline-live-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .inline-typed-word {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      min-width: 60px;
+      text-align: center;
+    }
+    .inline-typed-word.err {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* کادر متن مرجع کمرنگ که با تایپ پررنگ می‌شود */
+    .reference-box {
+      font-size: var(--ref-font-size);
+      line-height: 2.1;
+      color: var(--text);
+      max-height: 28dvh;
+      overflow-y: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      text-align: justify;
+    }
+
+    .ref-word {
+      display: inline;
+      padding: 1px 3px;
+      border-radius: 5px;
+      color: var(--text);
+      opacity: 1; /* جلوگیری از ضرب شدن شفافیت در حروف داخلی */
+      font-weight: 400;
+      transition: opacity 0.14s, color 0.14s, background-color 0.14s;
+    }
+    .ref-word.current {
+      opacity: 0.92;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+    .ref-word.current-err {
+      opacity: 1;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 800;
+      border-bottom: 2px solid var(--danger);
+    }
+    .ref-word.done-ok {
+      opacity: 1; /* با تایپ صحیح کاملاً پررنگ می‌شود */
+      color: var(--text);
+      font-weight: 700;
+    }
+    .ref-word.done-err {
+      opacity: 1;
+      color: var(--danger);
+      background: var(--danger-soft);
+      font-weight: 700;
+      text-decoration: underline wavy rgba(220,38,38,0.7);
+    }
+    /* Ghost Pacer */
+    .ref-word.ghost-here {
+      opacity: 0.85;
+      border-bottom: 3px solid var(--warning);
+      background: var(--warning-soft);
+    }
+    /* Focus Line dimming */
+    .reference-box.focus-mode .ref-word.dimmed { opacity: 0.35; }
+
+    /* تکست‌اریا مخفی برای حالت تایپ مستقیم روی متن (جلوگیری از رفتن زیر کیبورد) */
+    .typing-area.hidden-inline-input {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      min-height: 1px;
+      opacity: 0;
+      padding: 0;
+      border: none;
+      pointer-events: none;
+    }
+
+    /* Audio Exam Card */
+    .audio-exam-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .audio-rule-note {
+      background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220,38,38,0.3);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.78rem; font-weight: 600;
+    }
+    .audio-status-row { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .speed-selector { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .speed-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: 1; min-width: 200px; }
+    .speed-btn {
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px;
+      border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface-alt);
+      color: var(--text); cursor: pointer; direction: ltr;
+    }
+    .speed-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    .countdown-overlay {
+      display: none; text-align: center; padding: 10px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary); font-size: 2rem; font-weight: 900;
+      animation: pulse 0.8s infinite;
+    }
+    .countdown-overlay.show { display: block; }
+
+    .typing-area {
+      width: 100%; min-height: 135px; resize: none; font-size: var(--ref-font-size); line-height: 1.9;
+      padding: 13px; border: 2px solid var(--primary); border-radius: 12px; background: var(--surface); color: var(--text);
+    }
+    .typing-area:disabled { background: var(--surface-alt); border-color: var(--border); color: var(--text-muted); }
+
+    .hint-bar {
+      font-size: 0.76rem; color: var(--text-muted); display: flex;
+      justify-content: space-between; align-items: center; padding: 0 4px; flex-wrap: wrap; gap: 6px;
+    }
+
+    .notice-banner {
+      background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(217,119,6,0.3);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.81rem; font-weight: 500;
+    }
+    .notice-banner.sync-ok { background: var(--success-soft); color: var(--success); border-color: rgba(21,128,61,0.3); }
+    .notice-banner.sync-err { background: var(--danger-soft); color: var(--danger); border-color: rgba(220,38,38,0.3); }
+    .notice-banner.pb-banner { background: var(--gold-soft); color: var(--gold); border-color: rgba(180,83,9,0.35); font-weight: 700; }
+
+    /* Results */
+    .score-hero {
+      background: linear-gradient(135deg, #0b132b, #1e3a8a); color: #fff;
+      border-radius: var(--radius); padding: 20px 16px; text-align: center; box-shadow: var(--shadow);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .score-hero .event-label { font-size: 0.8rem; color: #f3d27a; font-weight: 700; margin-bottom: 4px; }
+    .score-hero .label { font-size: 0.86rem; opacity: 0.9; }
+    .score-hero .value { font-size: 2.7rem; font-weight: 900; line-height: 1.18; margin: 4px 0; color: #fbbf24; }
+    .badges-wrap { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .badge-chip {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+    }
+    .score-hero .verify-pill {
+      display: inline-block; margin-top: 4px; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.5px; background: rgba(255, 255, 255, 0.14);
+      padding: 3px 12px; border-radius: 999px; direction: ltr;
+    }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 440px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border-light); border-radius: 12px;
+      padding: 10px 6px; text-align: center;
+    }
+    .metric-card .m-val { font-size: 1.18rem; font-weight: 800; color: var(--text); }
+    .metric-card .m-val.err { color: var(--danger); }
+    .metric-card .m-val.ok { color: var(--success); }
+    .metric-card .m-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+    .details-list { list-style: none; font-size: 0.84rem; }
+    .details-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0; border-bottom: 1px solid var(--border-light); gap: 10px;
+    }
+    .details-list li:last-child { border-bottom: none; }
+
+    /* Diff, Mistakes, Char Map, ZWNJ Guide */
+    .diff-box {
+      background: var(--surface-alt); border: 1px solid var(--border-light); border-radius: 10px;
+      padding: 12px; font-size: 0.92rem; line-height: 2; max-height: 200px; overflow-y: auto; text-align: justify;
+    }
+    .diff-ok { color: var(--success); }
+    .diff-err { color: var(--danger); background: var(--danger-soft); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+    .diff-miss { color: var(--text-muted); text-decoration: line-through; opacity: 0.7; }
+
+    .mistakes-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .mistake-chip {
+      font-size: 0.77rem; padding: 4px 9px; border-radius: 8px;
+      background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.25); color: var(--text);
+    }
+    .mistake-chip .wrong { color: var(--danger); text-decoration: line-through; margin-left: 4px; }
+    .mistake-chip .right { color: var(--success); font-weight: 700; }
+
+    .char-chip {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+      background: var(--warning-soft); border: 1px solid rgba(217,119,6,0.3); color: var(--warning);
+    }
+
+    .zwnj-chip {
+      font-size: 0.77rem; font-weight: 600; padding: 3px 9px; border-radius: 8px;
+    }
+    .zwnj-chip.ok { background: var(--success-soft); color: var(--success); border: 1px solid rgba(21,128,61,0.25); }
+    .zwnj-chip.miss { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(217,119,6,0.3); }
+
+    .chart-canvas {
+      width: 100%; height: 180px; display: block; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border-light);
+    }
+
+    .ai-box {
+      background: var(--primary-soft); border: 1px solid var(--primary);
+      border-radius: 12px; padding: 12px; font-size: 0.84rem; line-height: 1.8;
+      display: none; margin-top: 8px; white-space: pre-wrap;
+    }
+
+    /* Leaderboard */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.lb-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 520px; }
+    .lb-table th, .lb-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border-light); white-space: nowrap; }
+    .lb-table th { background: var(--surface-alt); color: var(--text-muted); font-weight: 700; }
+    .lb-table td.name-col { text-align: right; font-weight: 600; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+    .lb-table tr.current-row { background: var(--primary-soft); font-weight: 700; }
+    .empty-lb { text-align: center; padding: 16px; color: var(--text-muted); font-size: 0.84rem; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center;
+      padding: 12px; z-index: 900;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border-radius: 16px; width: 100%; max-width: 580px;
+      padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+      max-height: 92dvh; overflow-y: auto; border: 1px solid var(--border);
+    }
+    .card-preview-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 12px; }
+
+    .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 10px;
+      font-size: 0.83rem; font-weight: 500; z-index: 999; opacity: 0;
+      transition: all 0.25s ease; pointer-events: none; max-width: 92%; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* منوی کشویی (Slide-out Drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100dvh;
+      background: var(--surface);
+      border-left: 1px solid var(--border-light);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.22);
+      z-index: 960;
+      transform: translateX(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+      gap: 14px;
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .drawer-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+    .drawer-nav-btn {
+      font-family: inherit;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .drawer-nav-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* کاراکتر به کاراکتر با حفظ اتصال حروف فارسی */
+    .char {
+      display: inline;
+      font-weight: 600;
+      transition: color 0.1s, opacity 0.1s;
+    }
+    .char.pending {
+      opacity: 0.62;
+      color: var(--text);
+      font-weight: 400;
+    }
+    .char.ok {
+      opacity: 1;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .char.err {
+      opacity: 1;
+      color: var(--danger);
+      background: var(--danger-soft);
+      font-weight: 800;
+      border-radius: 3px;
+    }
+    .char.caret {
+      opacity: 1;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      border-radius: 2px;
+    }
+    .ref-word {
+      display: inline;
+      padding: 0 1px;
+      border-radius: 4px;
+      opacity: 1;
+    }
+    .ref-word.done-ok {
+      opacity: 1;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .ref-word.done-err {
+      opacity: 1;
+      color: var(--danger);
+      background: var(--danger-soft);
+      font-weight: 800;
+      text-decoration: underline wavy rgba(220,38,38,0.65);
+    }
+    .ref-word.pending-word {
+      opacity: 0.56;
+      color: var(--text);
+      font-weight: 400;
+    }
+    .reference-box {
+      padding: 4px 2px 4px 10px; /* فاصله از اسکرول‌بار سمت چپ */
+      max-height: 29dvh;
+    }
+
+
+    /* لایه مات هنگام اتصال به گوگل شیت */
+    .sheet-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+    .sheet-loading-overlay.show {
+      display: flex;
+    }
+    .sheet-loading-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      max-width: 340px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .sheet-spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid var(--primary-soft);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .sheet-loading-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sheet-loading-verse {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+
+    .lb-table tr.lb-ellipsis-row td {
+      padding: 4px;
+      color: var(--text-muted);
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: var(--surface-alt);
+    }
+    .lb-you-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .lb-footer-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- لایه مات هنگام اتصال به گوگل شیت -->
+  <div id="sheetLoadingOverlay" class="sheet-loading-overlay" aria-live="polite">
+    <div class="sheet-loading-box">
+      <div class="sheet-spinner"></div>
+      <div class="sheet-loading-title">لطفاً صبر کنید</div>
+      <div class="sheet-loading-verse">إِنَّ اللَّهَ مَعَ الصَّابِرِینَ</div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- منوی کشویی سمت راست -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="sideDrawer" class="side-drawer" aria-label="منوی اصلی">
+      <div class="drawer-header">
+        <span class="drawer-title">⚙️ منو و تنظیمات</span>
+        <button type="button" id="closeDrawerBtn" class="mini-icon-btn">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label">بخش‌های اصلی</div>
+        <button type="button" id="openLeaderboardBtn" class="drawer-nav-btn"><span>🏆 جدول رتبه‌بندی</span><span>←</span></button>
+        <button type="button" id="openProfileBtn" class="drawer-nav-btn"><span>📊 پروفایل رشد و زنجیره تمرین</span><span>←</span></button>
+        <button type="button" id="openAdminBtn" class="drawer-nav-btn"><span>🔐 پنل مدیریت و داوری</span><span>←</span></button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label">ظاهر و نمایش</div>
+        <div>
+          <label for="paletteSelect" style="font-size:0.76rem;">پالت رنگی</label>
+          <select id="paletteSelect" style="padding:8px 10px; font-size:0.84rem;">
+            <option value="default">آبی مدرن (پیش‌فرض)</option>
+            <option value="royal">سرمه‌ای و طلایی</option>
+            <option value="turquoise">فیروزه‌ای و کرم</option>
+          </select>
+        </div>
+        <div>
+          <label for="fontSelect" style="font-size:0.76rem;">فونت متن</label>
+          <select id="fontSelect" style="padding:8px 10px; font-size:0.84rem;">
+            <option value="Vazirmatn">وزیرمتن (استاندارد)</option>
+            <option value="Readex Pro">ریدکس پرو (مدرن)</option>
+            <option value="Noto Naskh Arabic">نسخ کتابی (ادبی)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-label">امکانات پیشرفته آزمون</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="mandatoryWarmupCheck" checked />
+          <span>🔥 مرحله گرم‌کردن ۱۵ ثانیه‌ای</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="ghostPacerCheck" />
+          <span>👻 حریف مجازی (Ghost Pacer)</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="focusLineCheck" checked />
+          <span>🎯 خط‌کش تمرکز روی خط فعلی</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="noBackspaceCheck" />
+          <span>🚫 حالت چالشی بدون پاک‌کن</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="feedbackToggleCheck" checked />
+          <span>📳 لرزش و صدای خطا</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="zenModeCheck" checked />
+          <span>🧘 حالت تمرکز خودکار (Zen)</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- هدر مینیمال و مدرن -->
+    <header class="app-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" id="openDrawerBtn" class="hamburger-btn" title="منو">☰</button>
+        <div class="app-title" id="headerEventTitle">⌨️ مسابقه تایپ فارسی</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="offlineQueueBtn" class="mini-icon-btn warn" style="display:none;">⏳ صف (<span id="offlineQueueCount">۰</span>)</button>
+        <button type="button" id="themeToggleBtn" class="hamburger-btn" title="حالت شب / روز">🌙</button>
+        <button type="button" id="fullscreenBtn" class="hamburger-btn" title="تمام‌صفحه">⛶</button>
+      </div>
+    </header>
+
+    <!-- صفحه ۱: تنظیمات و ورود -->
+    <section id="view-setup" class="view active">
+      <div id="challengeBanner" class="notice-banner sync-ok" style="display:none;"></div>
+
+      <div class="card">
+        <div class="option-grid" style="margin-bottom: 14px;">
+          <div>
+            <label for="participantName" id="participantNameLabel">نام و نام خانوادگی (در تمرین اختیاری)</label>
+            <input type="text" id="participantName" placeholder="مثلاً: علی محمدی" autocomplete="off" />
+          </div>
+          <div>
+            <label for="groupTagInput">گروه / کلاس (اختیاری)</label>
+            <input type="text" id="groupTagInput" placeholder="مثلاً: کانون پژوهش" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>حالت اجرا</label>
+          <div class="option-grid">
+            <button type="button" class="option-btn selected" data-run-type="practice">
+              <span>🎯 حالت تمرین آزاد</span>
+              <small>بدون ارسال به جدول رسمی</small>
+            </button>
+            <button type="button" class="option-btn" id="officialRunBtn" data-run-type="official">
+              <span>🏆 مسابقه رسمی</span>
+              <small id="officialRunSub">ثبت در گوگل شیت + کد تایید</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>نوع مسابقه</label>
+          <div class="option-grid">
+            <button type="button" class="option-btn selected" data-mode="text">
+              <span>📄 تایپ از روی متن</span>
+              <small>بانک متون و چالش روزانه</small>
+            </button>
+            <button type="button" class="option-btn" data-mode="audio">
+              <span>🎧 پیاده‌سازی صوت</span>
+              <small>پخش تک‌باره + متن مخفی</small>
+            </button>
+          </div>
+
+          <!-- بانک متون -->
+          <div id="textBankBox" class="bank-box">
+            <label>فیلتر سطح دشواری متن</label>
+            <div class="chip-row" id="difficultyFilterRow">
+              <button type="button" class="chip-btn active" data-diff="all">همه سطوح</button>
+              <button type="button" class="chip-btn" data-diff="آسان">آسان</button>
+              <button type="button" class="chip-btn" data-diff="متوسط">متوسط</button>
+              <button type="button" class="chip-btn" data-diff="سخت">سخت</button>
+            </div>
+            <label for="textSelect">انتخاب متن</label>
+            <select id="textSelect">
+              <option value="daily">📅 چالش روزانه امروز (مشترک برای همه)</option>
+              <option value="random">🎲 انتخاب تصادفی از این سطح</option>
+            </select>
+            <div class="bank-status">
+              <span id="bankSyncLabel">⏳ در حال اتصال به بانک گوگل شیت...</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" id="openUserAddTextBtn" class="mini-icon-btn highlight">➕ افزودن متن</button>
+                <button type="button" id="refreshBankBtn" class="mini-icon-btn">🔄 بروزرسانی</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- بخش صوتی -->
+          <div id="audioSetupBox" class="audio-setup-box">
+            <div class="source-tabs">
+              <button type="button" class="source-tab active" data-audio-src="bank">📚 بانک صوت شیت</button>
+              <button type="button" class="source-tab" data-audio-src="file">📁 فایل محلی</button>
+              <button type="button" class="source-tab" data-audio-src="url">🔗 لینک مستقیم</button>
+            </div>
+            <div id="audioBankGroup" class="form-group" style="margin-bottom: 8px;">
+              <label for="audioBankSelect">انتخاب صوت از بانک گوگل شیت</label>
+              <select id="audioBankSelect"><option value="">-- در حال بارگذاری --</option></select>
+            </div>
+            <div id="audioFileGroup" class="form-group" style="margin-bottom: 8px; display: none;">
+              <label for="audioFileInput">فایل صوتی (MP3 / WAV / OGG / M4A)</label>
+              <input type="file" id="audioFileInput" accept="audio/*" style="padding: 8px; font-size: 0.84rem;" />
+            </div>
+            <div id="audioUrlGroup" class="form-group" style="margin-bottom: 8px; display: none;">
+              <label for="audioUrlInput">لینک مستقیم صوت</label>
+              <input type="url" id="audioUrlInput" dir="ltr" placeholder="https://example.com/audio.mp3" />
+            </div>
+            <div id="manualTranscriptGroup" class="form-group" style="display: none;">
+              <label for="audioTranscriptInput">متن مرجع صحیح (در آزمون مخفی است)</label>
+              <textarea id="audioTranscriptInput" rows="3" placeholder="متن دقیق فایل صوتی..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>زمان‌بندی مسابقه</label>
+          <div class="option-grid cols-5">
+            <button type="button" class="option-btn selected" data-duration="60">۶۰ ثانیه</button>
+            <button type="button" class="option-btn" data-duration="90">۹۰ ثانیه</button>
+            <button type="button" class="option-btn" data-duration="120">۱۲۰ ثانیه</button>
+            <button type="button" class="option-btn" data-duration="complete">تکمیل متن</button>
+            <button type="button" class="option-btn" data-duration="custom">دلخواه</button>
+          </div>
+          <div id="customDurationWrap" class="custom-duration-wrap">
+            <input type="number" id="customDurationInput" min="15" max="1800" placeholder="مدت زمان به ثانیه (مثلاً ۴۵)" />
+          </div>
+        </div>
+
+
+
+        <div id="deviceWarningBanner" class="notice-banner sync-err" style="display:none; margin-bottom: 10px;"></div>
+        <div id="micLockStatusBanner" class="notice-banner" style="display:none; margin-bottom: 10px;"></div>
+        <div class="notice-banner" style="margin-bottom: 12px;">
+          ✨ ارزیابی عادلانه بر پایه <strong>کاراکتر صحیح در دقیقه (CPM)</strong> و دقت است؛ نزدن نیم‌فاصله و علائم نگارشی جریمه ندارد و رعایت دقیق آن‌ها در جای درست (با دقت ۸۵٪ به بالا) تا <strong>۶٪ امتیاز تشویقی</strong> دارد.
+        </div>
+
+        <button type="button" id="startFlowBtn" class="btn btn-primary">شروع مسابقه ←</button>
+      </div>
+    </section>
+
+    <!-- صفحه ۲: گرم‌کردن -->
+    <section id="view-warmup" class="view">
+      <div class="notice-banner">
+        🔥 <strong>مرحله گرم‌کردن (۱۵ ثانیه):</strong> دستتان با کیبورد گرم شود؛ نتیجه این بخش در امتیاز نهایی محاسبه <strong>نمی‌شود</strong>.
+      </div>
+      <div class="status-bar">
+        <div class="meta-info">
+          <span>شرکت‌کننده</span>
+          <strong id="warmupUserLabel">-</strong>
+        </div>
+        <div id="warmupTimer" class="timer-box">00:15</div>
+      </div>
+      <div id="warmupInlineWrap" class="inline-typing-wrapper" onclick="document.getElementById('warmupInput').focus()">
+        <div id="warmupErrorToast" class="inline-error-toast"><span>⚠️ اشتباه تایپی!</span><span id="warmupErrorDetail"></span></div>
+        <div id="warmupRefBox" class="reference-box"></div>
+        <div class="inline-live-preview">
+          <span>👆 برای باز شدن کیبورد اینجا بزنید</span>
+          <span id="warmupTypedPreview" class="inline-typed-word">آماده...</span>
+        </div>
+      </div>
+      <textarea id="warmupInput" class="typing-area hidden-inline-input" autocomplete="on" autocorrect="on" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button type="button" id="skipWarmupBtn" class="btn btn-outline">رد کردن گرم‌کردن</button>
+        <button type="button" id="proceedExamBtn" class="btn btn-accent" style="display: none;">ورود به مسابقه اصلی ←</button>
+      </div>
+    </section>
+
+    <!-- صفحه ۳: محیط مسابقه اصلی -->
+    <section id="view-exam" class="view">
+      <div class="status-bar">
+        <div class="meta-info">
+          <span id="examModeLabel">تایپ از روی متن</span>
+          <strong id="examUserLabel">-</strong>
+        </div>
+        <div class="live-metrics-strip" id="liveMetricsStrip">
+          <span class="live-pill" id="liveWpmPill">۰ WPM</span>
+          <span class="live-pill" id="liveCpmPill">۰ CPM</span>
+        </div>
+        <div id="examTimer" class="timer-box">01:00</div>
+      </div>
+
+      <div class="arena-toolbar">
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="fontDecBtn" class="mini-icon-btn">A-</button>
+          <button type="button" id="fontIncBtn" class="mini-icon-btn">A+</button>
+          <button type="button" id="toggleLiveStatsInExam" class="mini-icon-btn">👁️ آمار زنده</button>
+          <button type="button" id="exitZenBtn" class="mini-icon-btn" style="display:none;">خروج از Zen</button>
+        </div>
+        <span id="progressPctLabel" style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">پیشرفت: ۰٪</span>
+      </div>
+      <div class="progress-track"><div id="examProgressFill" class="progress-fill"></div></div>
+
+      <div id="examInlineWrap" class="inline-typing-wrapper" onclick="document.getElementById('examInput').focus()">
+        <div id="examErrorToast" class="inline-error-toast"><span>⚠️ اشتباه تایپی!</span><span id="examErrorDetail"></span></div>
+        <div id="examRefBox" class="reference-box"></div>
+        <div class="inline-live-preview">
+          <span>👆 روی متن بزنید و مستقیماً تایپ کنید</span>
+          <span id="examTypedPreview" class="inline-typed-word">آماده...</span>
+        </div>
+      </div>
+
+      <!-- بخش صوتی با تست صدا و شمارش معکوس ۳ ثانیه‌ای -->
+      <div id="examAudioBox" class="audio-exam-card" style="display: none;">
+        <audio id="examAudioPlayer" preload="auto"></audio>
+        <div class="audio-rule-note">
+          ⚠️ قانون آزمون صوتی: هر فایل صوتی فقط <strong>یک بار</strong> پخش می‌شود. پیش از شروع، دکمه «تست صدا» را بزنید تا از اتصال هدفون/بلندگو مطمئن شوید.
+        </div>
+        <div class="speed-selector">
+          <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">سرعت پخش:</span>
+          <div class="speed-group">
+            <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-btn active" data-speed="1">1x</button>
+            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+          </div>
+        </div>
+        <div id="audioCountdownBox" class="countdown-overlay">۳</div>
+        <div class="audio-status-row">
+          <span id="audioStatusText">آماده پخش (تک‌باره)</span>
+          <span id="audioTimeLabel" dir="ltr">00:00 / 00:00</span>
+        </div>
+        <div class="progress-track"><div id="audioProgressFill" class="progress-fill"></div></div>
+        <div class="btn-row">
+          <button type="button" id="audioTestBtn" class="btn btn-outline">🔊 تست صدا</button>
+          <button type="button" id="playAudioOnceBtn" class="btn btn-accent">▶️ شمارش معکوس و پخش</button>
+        </div>
+      </div>
+
+      <textarea id="examInput" class="typing-area" placeholder="به محض تایپ اولین کاراکتر، تایمر آغاز می‌شود..." autocomplete="on" autocorrect="on" autocapitalize="off" spellcheck="false"></textarea>
+
+      <div class="hint-bar">
+        <span id="liveWordCount">کلمات: ۰ | کاراکترها: ۰</span>
+        <span id="antiCheatHint">🔒 ضدتقلب فعال</span>
+      </div>
+
+      <button type="button" id="finishExamBtn" class="btn btn-primary" disabled>ثبت نهایی و مشاهده کارنامه</button>
+    </section>
+
+    <!-- صفحه ۴: کارنامه کامل -->
+    <section id="view-result" class="view">
+      <div id="currentResultWrap" style="display: flex; flex-direction: column; gap: 12px;">
+        <div id="personalBestBanner" class="notice-banner pb-banner" style="display:none;"></div>
+
+        <div class="score-hero">
+          <div id="resEventName" class="event-label">مسابقه تایپ فارسی</div>
+          <div class="label">امتیاز ترکیبی نهایی</div>
+          <div id="resFinalScore" class="value">۰</div>
+          <div id="resBadgesWrap" class="badges-wrap"></div>
+          <div><span id="resVerifyCode" class="verify-pill">کد تایید: -</span></div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card"><div id="resNetWpm" class="m-val">۰</div><div class="m-lbl">سرعت (WPM)</div></div>
+          <div class="metric-card"><div id="resNetCpm" class="m-val">۰</div><div class="m-lbl">کاراکتر/دقیقه (CPM)</div></div>
+          <div class="metric-card"><div id="resAccuracy" class="m-val">۰٪</div><div class="m-lbl">دقت (Levenshtein)</div></div>
+          <div class="metric-card"><div id="resConsistency" class="m-val">۰٪</div><div class="m-lbl">پایداری ریتم</div></div>
+          <div class="metric-card"><div id="resBonusVal" class="m-val ok">+۰</div><div class="m-lbl">امتیاز نگارش</div></div>
+          <div class="metric-card"><div id="resErrors" class="m-val err">۰</div><div class="m-lbl">تعداد غلط‌ها</div></div>
+        </div>
+
+        <!-- نمودار روند سرعت -->
+        <div class="card">
+          <div class="section-title">📈 نمودار روند سرعت در طول آزمون (WPM)</div>
+          <canvas id="speedChartCanvas" class="chart-canvas" width="640" height="180"></canvas>
+        </div>
+
+        <!-- جزئیات ارزیابی -->
+        <div class="card">
+          <div class="section-title">📋 جزئیات ارزیابی و اصالت</div>
+          <ul class="details-list">
+            <li><span>نام شرکت‌کننده / گروه</span><strong id="resName">-</strong></li>
+            <li><span>حالت / نوع مسابقه</span><strong id="resMode">-</strong></li>
+            <li><span>زمان انتخابی / سپری‌شده</span><strong id="resDurationInfo">-</strong></li>
+            <li><span>کلمات صحیح / کل تایپ‌شده</span><strong id="resWordsSummary">-</strong></li>
+            <li><span>امتیاز پایه / تشویقی نگارش</span><strong id="resStyleDetails" style="color:var(--success);">-</strong></li>
+            <li><span>وضعیت اصالت (ضدتقلب)</span><strong id="resAntiCheat">-</strong></li>
+          </ul>
+          <button type="button" id="aiAnalyzeBtn" class="btn btn-outline" style="margin-top:10px; display:none;">🤖 تحلیل هوشمند عملکرد با Gemini</button>
+          <div id="aiFeedbackBox" class="ai-box"></div>
+        </div>
+
+        <!-- تحلیل رنگی، حروف پرخطا، نیم‌فاصله و تمرین هوشمند غلط‌ها -->
+        <div class="card">
+          <div class="section-title">
+            <span>🔍 تحلیل خطاها و راهنمای آموزشی</span>
+            <button type="button" id="smartDrillBtn" class="mini-icon-btn highlight" style="display:none;">🎯 تمرین ۳۰ ثانیه‌ای روی غلط‌ها</button>
+          </div>
+          <div id="diffContainer" class="diff-box"></div>
+
+          <div style="margin-top: 10px;">
+            <label style="font-size:0.79rem;">کلمات غلط‌شده (غلط ← صحیح):</label>
+            <div id="mistakesList" class="mistakes-list"></div>
+          </div>
+
+          <div id="charMistakeWrap" style="margin-top: 10px; display:none;">
+            <label style="font-size:0.79rem;">حروف پرخطای شما در این آزمون:</label>
+            <div id="charMistakeList" class="mistakes-list"></div>
+          </div>
+
+          <div id="zwnjGuideWrap" style="margin-top: 10px; display:none;">
+            <label style="font-size:0.79rem;">راهنمای نیم‌فاصله‌های این متن (سبز = رعایت‌شده | زرد = قابل بهبود):</label>
+            <div id="zwnjGuideList" class="mistakes-list"></div>
+          </div>
+        </div>
+
+        <!-- همگام‌سازی گوگل شیت -->
+        <div id="sheetSyncBox" class="notice-banner" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span id="sheetSyncStatus">⏳ در حال ثبت در گوگل شیت...</span>
+          <button type="button" id="retrySyncBtn" class="mini-icon-btn" style="display:none;">تلاش مجدد</button>
+        </div>
+
+        <!-- اشتراک‌گذاری و گواهی‌نامه -->
+        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="section-title" style="margin-bottom:2px;">📤 اشتراک‌گذاری رکورد و گواهی‌نامه</div>
+          <div class="btn-row">
+            <button type="button" id="shareTextBtn" class="btn btn-accent">📝 اشتراک / کپی متن</button>
+            <button type="button" id="shareImageBtn" class="btn btn-navy">🖼️ کارت تصویری موبایل</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="printCertBtn" class="btn btn-gold">📜 گواهی‌نامه افقی (چاپ)</button>
+            <button type="button" id="downloadCsvBtn" class="btn btn-success">📥 دانلود اکسل (CSV)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول رتبه‌بندی -->
+      <div class="card">
+        <div class="section-title">
+          <span>🏆 جدول رتبه‌بندی</span>
+          <button type="button" id="refreshGlobalLbBtn" class="mini-icon-btn">🔄 بروزرسانی شیت</button>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active" data-lb-src="global">🌐 سراسری (شیت)</button>
+          <button type="button" class="chip-btn" data-lb-src="local">📱 این دستگاه</button>
+          <button type="button" class="chip-btn" data-lb-src="groups">👥 رتبه‌بندی گروه‌ها</button>
+        </div>
+        <div class="chip-row" id="lbModeFilterRow">
+          <button type="button" class="chip-btn active" data-lb-filter="all">همه</button>
+          <button type="button" class="chip-btn" data-lb-filter="متنی">فقط متنی</button>
+          <button type="button" class="chip-btn" data-lb-filter="صوتی">فقط صوتی</button>
+        </div>
+        <div id="leaderboardContainer" class="table-wrap"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="retrySameBtn" class="btn btn-outline">تکرار مسابقه</button>
+        <button type="button" id="newParticipantBtn" class="btn btn-primary">شرکت‌کننده جدید</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- مودال افزودن متن جدید توسط کاربر (بدون نیاز به رمز مدیریت) -->
+  <div id="userAddTextModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="section-title">
+        <span>➕ افزودن متن جدید توسط کاربر</span>
+        <button type="button" id="closeUserAddTextModalBtn" class="mini-icon-btn">✕ بستن</button>
+      </div>
+      <div class="form-group">
+        <label for="userNewTextTitle">عنوان متن</label>
+        <input type="text" id="userNewTextTitle" placeholder="مثلاً: متن تمرینی من" />
+      </div>
+      <div class="form-group">
+        <label for="userNewTextDifficulty">سطح دشواری</label>
+        <select id="userNewTextDifficulty">
+          <option value="آسان">آسان</option>
+          <option value="متوسط" selected>متوسط</option>
+          <option value="سخت">سخت</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="userNewTextContent">متن کامل فارسی (حداقل ۱۰ کلمه)</label>
+        <textarea id="userNewTextContent" rows="5" placeholder="متن دلخواه خود را اینجا بنویسید یا جای‌گذاری کنید..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="cancelUserAddTextBtn" class="btn btn-outline">انصراف</button>
+        <button type="button" id="saveUserNewTextBtn" class="btn btn-primary">ذخیره و انتخاب متن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پروفایل رشد شخصی و زنجیره تمرین -->
+  <div id="profileModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="section-title">
+        <span>📊 پروفایل رشد و زنجیره تمرین شما</span>
+        <button type="button" id="closeProfileModalBtn" class="mini-icon-btn">✕ بستن</button>
+      </div>
+      <div class="metrics-grid" style="margin-bottom:12px;">
+        <div class="metric-card"><div id="profStreak" class="m-val ok">۰ روز</div><div class="m-lbl">🔥 زنجیره تمرین</div></div>
+        <div class="metric-card"><div id="profTotalRuns" class="m-val">۰</div><div class="m-lbl">تعداد آزمون‌ها</div></div>
+        <div class="metric-card"><div id="profBestWpm" class="m-val">۰</div><div class="m-lbl">بهترین WPM</div></div>
+      </div>
+      <label>نمودار پیشرفت سرعت در ۱۰ آزمون اخیر (WPM):</label>
+      <canvas id="profileTrendCanvas" class="chart-canvas" width="520" height="170"></canvas>
+    </div>
+  </div>
+
+  <!-- مودال پنل مدیریت -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="section-title">
+        <span>⚙️ پنل مدیریت و داوری</span>
+        <button type="button" id="closeAdminModalBtn" class="mini-icon-btn">✕ بستن</button>
+      </div>
+
+      <div id="adminLockScreen">
+        <div class="form-group">
+          <label for="adminPinInput">رمز ورود مدیریت</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" placeholder="رمز ۴ رقمی" />
+        </div>
+        <button type="button" id="unlockAdminBtn" class="btn btn-primary">🔓 ورود به پنل مدیریت</button>
+      </div>
+
+      <div id="adminContentScreen" style="display:none;">
+        <div class="chip-row" style="margin-bottom:12px;">
+          <button type="button" class="chip-btn active" data-admin-tab="addText">➕ متن</button>
+          <button type="button" class="chip-btn" data-admin-tab="addAudio">🎧 صوت</button>
+          <button type="button" class="chip-btn" data-admin-tab="verify">🔐 استعلام کد</button>
+          <button type="button" class="chip-btn" data-admin-tab="analytics">📈 آمار کل</button>
+          <button type="button" class="chip-btn" data-admin-tab="challenge">🔗 لینک چالش</button>
+          <button type="button" class="chip-btn" data-admin-tab="settings">🤖 تنظیمات و AI</button>
+        </div>
+
+        <!-- تب ۱: افزودن متن + تولید با هوش مصنوعی -->
+        <div id="adminTab-addText" class="admin-tab-pane">
+          <div class="bank-box" style="margin-top:0; margin-bottom:12px;">
+            <label for="aiTopicInput">🤖 تولید خودکار متن استاندارد با هوش مصنوعی Gemini (نیازمند کلید در تب تنظیمات)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="aiTopicInput" placeholder="موضوع متن (مثلاً: تاریخ علم در ایران)" />
+              <button type="button" id="aiGenerateTextBtn" class="btn btn-accent" style="width:auto; white-space:nowrap;">✨ تولید</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="newTextTitle">عنوان متن</label>
+            <input type="text" id="newTextTitle" placeholder="مثلاً: متن ادبی شماره ۱" />
+          </div>
+          <div class="option-grid" style="margin-bottom:12px;">
+            <div>
+              <label for="newTextCategory">نوع</label>
+              <select id="newTextCategory"><option value="مسابقه">مسابقه</option><option value="تمرین">تمرین</option></select>
+            </div>
+            <div>
+              <label for="newTextDifficulty">سطح دشواری</label>
+              <select id="newTextDifficulty"><option value="آسان">آسان</option><option value="متوسط" selected>متوسط</option><option value="سخت">سخت</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="newTextContent">متن کامل فارسی (حداقل ۱۰ کلمه)</label>
+            <textarea id="newTextContent" rows="4" placeholder="متن استاندارد را با نیم‌فاصله و علائم نگارشی وارد کنید..."></textarea>
+          </div>
+          <button type="button" id="saveNewTextBtn" class="btn btn-primary">ذخیره در بانک متون گوگل شیت</button>
+        </div>
+
+        <!-- تب ۲: افزودن صوت -->
+        <div id="adminTab-addAudio" class="admin-tab-pane" style="display:none;">
+          <div class="form-group"><label for="newAudioTitle">عنوان صوت</label><input type="text" id="newAudioTitle" placeholder="مثلاً: فایل صوتی مرحله اول" /></div>
+          <div class="form-group"><label for="newAudioUrl">لینک مستقیم فایل صوتی (MP3)</label><input type="url" id="newAudioUrl" dir="ltr" placeholder="https://example.com/audio.mp3" /></div>
+          <div class="form-group"><label for="newAudioTranscript">متن مرجع صحیح صوت</label><textarea id="newAudioTranscript" rows="4" placeholder="متن دقیق پیاده‌سازی‌شده صوت..."></textarea></div>
+          <button type="button" id="saveNewAudioBtn" class="btn btn-accent">ذخیره در بانک صوت گوگل شیت</button>
+        </div>
+
+        <!-- تب ۳: استعلام کد تایید برای داوران -->
+        <div id="adminTab-verify" class="admin-tab-pane" style="display:none;">
+          <div class="form-group">
+            <label for="verifyCodeInput">کد تایید کارنامه را وارد کنید (مثلاً TP-A1B2-C3D4)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="verifyCodeInput" dir="ltr" placeholder="TP-XXXX-XXXX" />
+              <button type="button" id="runVerifyBtn" class="btn btn-primary" style="width:auto;">استعلام</button>
+            </div>
+          </div>
+          <div id="verifyResultBox" class="notice-banner" style="display:none;"></div>
+        </div>
+
+        <!-- تب ۴: داشبورد آمار کلی -->
+        <div id="adminTab-analytics" class="admin-tab-pane" style="display:none;">
+          <div class="analytics-grid">
+            <div class="metric-card"><div id="anTotal" class="m-val">۰</div><div class="m-lbl">کل رکوردها</div></div>
+            <div class="metric-card"><div id="anAvgWpm" class="m-val">۰</div><div class="m-lbl">میانگین WPM</div></div>
+            <div class="metric-card"><div id="anMaxAcc" class="m-val ok">۰٪</div><div class="m-lbl">بالاترین دقت</div></div>
+            <div class="metric-card"><div id="anTopScore" class="m-val">۰</div><div class="m-lbl">بالاترین امتیاز</div></div>
+          </div>
+          <div id="anSummaryNote" class="notice-banner sync-ok" style="margin-bottom:8px;"></div>
+        </div>
+
+        <!-- تب ۵: لینک چالش -->
+        <div id="adminTab-challenge" class="admin-tab-pane" style="display:none;">
+          <div class="notice-banner" style="margin-bottom:10px;">لینک چالش بر اساس تنظیمات فعلی صفحه اول (نوع، متن/صوت، زمان، حالت رسمی و عنوان رویداد) ساخته می‌شود.</div>
+          <div class="form-group"><label for="generatedChallengeUrl">لینک اختصاصی چالش</label><input type="text" id="generatedChallengeUrl" dir="ltr" readonly /></div>
+          <button type="button" id="copyChallengeUrlBtn" class="btn btn-primary">📋 ساخت و کپی لینک چالش</button>
+        </div>
+
+        <!-- تب ۶: تنظیمات رویداد و کلید هوش مصنوعی -->
+        <div id="adminTab-settings" class="admin-tab-pane" style="display:none;">
+          <div class="form-group"><label for="eventTitleInput">نام رویداد / مجموعه</label><input type="text" id="eventTitleInput" placeholder="مثلاً: کانون پژوهش و مهارت" /></div>
+          <div class="form-group">
+            <label for="geminiKeyInput">🤖 کلید API جمینای (اختیاری - فقط روی همین دستگاه ذخیره می‌شود)</label>
+            <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIza..." />
+            <small style="font-size:0.72rem; color:var(--text-muted);">با وارد کردن کلید از Google AI Studio، تولید متن خودکار و تحلیل هوشمند کارنامه فعال می‌شود.</small>
+          </div>
+          <div class="form-group"><label for="newAdminPinInput">تغییر رمز مدیریت (اختیاری)</label><input type="password" id="newAdminPinInput" inputmode="numeric" placeholder="رمز جدید" /></div>
+          <div class="btn-row">
+            <button type="button" id="saveEventSettingsBtn" class="btn btn-primary">ذخیره تنظیمات</button>
+            <button type="button" id="clearLocalLbAdminBtn" class="btn btn-outline" style="color:var(--danger); border-color:var(--danger);">پاک‌سازی جدول محلی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پیش‌نمایش کارت تصویری / گواهی‌نامه -->
+  <div id="imageShareModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="section-title">
+        <span id="imageModalTitle">🖼️ پیش‌نمایش تصویر</span>
+        <button type="button" id="closeImageModalBtn" class="mini-icon-btn">✕ بستن</button>
+      </div>
+      <img id="resultCardPreview" class="card-preview-img" alt="پیش‌نمایش" />
+      <div class="btn-row">
+        <button type="button" id="nativeShareImgBtn" class="btn btn-accent">📤 ارسال به پیام‌رسان</button>
+        <button type="button" id="downloadImgBtn" class="btn btn-primary">📥 ذخیره تصویر (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پشتیبان کپی متن -->
+  <div id="textShareModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="section-title">
+        <span>📝 گزارش متنی رکورد</span>
+        <button type="button" id="closeTextModalBtn" class="mini-icon-btn">✕ بستن</button>
+      </div>
+      <textarea id="manualCopyTextarea" rows="11" readonly style="margin-bottom: 10px; font-size: 0.88rem;"></textarea>
+      <button type="button" id="selectAndCopyBtn" class="btn btn-primary">📋 انتخاب و کپی متن</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ۱. ثابت‌ها و وضعیت برنامه
+    // =========================================================================
+    const KEYS = {
+      LOCAL_LB: 'pt_lb_pro_v6',
+      CUSTOM_TEXTS: 'pt_custom_texts_v2',
+      OFFLINE_QUEUE: 'pt_offline_queue_v1',
+      THEME: 'pt_theme_v1',
+      PALETTE: 'pt_palette_v1',
+      FONT_FAMILY: 'pt_font_family_v1',
+      FONT_SIZE: 'pt_font_size_v1',
+      EVENT_TITLE: 'pt_event_title_v1',
+      ADMIN_PIN: 'pt_admin_pin_v2',
+      GEMINI_KEY: 'pt_gemini_api_key_v1',
+      LAST_NAME: 'pt_last_player_name_v1'
+    };
+
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxnbi3r6aouCRj2yxFpL4GXMBMQAnHmZq_I_gABiUyJBF8Y_Qj8dEK8h19aNVFqPgcQbw/exec';
+    const APP_VERSION = 13; // نسخه ۱۳: حسگر صوتی زنده + قفل میکروفون HTTPS + رتبه‌بندی ۱۰ نفر اول و رتبه بازیکن
+
+    const WARMUP_TEXTS = [
+      "تایپ سریع و دقیق به زبان فارسی نیازمند تمرین مداوم و تمرکز بر چیدمان حروف روی صفحه‌کلید است. در این فرصت کوتاه سعی کنید با آرامش و بدون شتاب بنویسید.",
+      "یادگیری مهارت‌های نوین در دنیای امروز باعث افزایش بهره‌وری و صرفه‌جویی در زمان می‌شود. چند ثانیه نفس عمیق بکشید و انگشتان خود را آماده کنید."
+    ];
+
+    const DEFAULT_TEXTS = [
+      {
+        id: 'def-1', title: 'نظم، تمرکز و مهارت یادگیری', category: 'تمرین', difficulty: 'آسان',
+        content: 'موفقیت در هر مهارتی، بیش از آنکه به استعداد ذاتی وابسته باشد، نتیجه تمرین پیوسته و برنامه‌ریزی دقیق است. هنگامی که ذهن از پراکندگی رها می‌شود، سرعت یادگیری و کیفیت کار به شکل چشمگیری افزایش می‌یابد؛ بنابراین، اختصاص دادن روزانه بیست دقیقه به تمرین هدفمند، نتایج شگفت‌انگیزی به همراه خواهد داشت.'
+      },
+      {
+        id: 'def-2', title: 'میراث زبان فارسی و درست‌نویسی', category: 'مسابقه', difficulty: 'متوسط',
+        content: 'زبان فارسی یکی از غنی‌ترین و زیباترین زبان‌های جهان است که پیشینه‌ای کهن در شعر، ادب، فلسفه و دانش دارد. رعایت درست‌نویسی، به‌کارگیری مناسب نیم‌فاصله و دقت در املای واژگان، نشان‌دهنده احترام به این میراث ارزشمند است. در دنیای دیجیتال امروز، توانایی تایپ سریع و بی‌غلط فارسی نه تنها یک مهارت کاربردی در پژوهش و نویسندگی به شمار می‌رود، بلکه سرعت انتقال اندیشه‌ها را نیز دوچندان می‌کند.'
+      },
+      {
+        id: 'def-3', title: 'پژوهش علمی و تفکر نقادانه', category: 'مسابقه', difficulty: 'سخت',
+        content: 'پژوهش علمی فرآیندی نظام‌مند برای کشف حقیقت و پاسخ به پرسش‌های بنیادین انسان است. هر پژوهشگر موفق پیش از نگارش مقاله یا کتاب، به گردآوری دقیق منابع معتبر، ارزیابی استدلال‌ها و تحلیل داده‌های تجربی می‌پردازد. استفاده هوشمندانه‌ی پژوهشگران از ابزارهای فناوری اطلاعات، بخش بزرگی از کارهای تکراری را ساده می‌کند و فرصت بیشتری برای تفکر عمیق و نقادانه در جامعه‌ی علمی فراهم می‌آورد.'
+      }
+    ];
+
+    const state = {
+      name: '', groupTag: '', runType: 'practice', mode: 'text', audioSourceType: 'bank',
+      duration: 60, completionMode: false,
+      mandatoryWarmup: true, ghostPacer: false, focusLine: true, noBackspace: false,
+      feedbackEnabled: true, zenEnabled: true, showLiveStats: true,
+      difficultyFilter: 'all', lbSource: 'global', lbFilter: 'all',
+      eventTitle: localStorage.getItem(KEYS.EVENT_TITLE) || 'مسابقه تایپ فارسی',
+      audioObjectUrl: null, activeAudioSrc: '', activeTitle: '', audioSpeed: 1,
+      audioPlayed: false, audioCountingDown: false, examFinished: false,
+      referenceText: '', warmupText: '', timerId: null, ghostTimerId: null,
+      timerStarted: false, startTimestamp: null, remainingSeconds: 60, elapsedCountUp: 0,
+      ghostWordIdx: 0, ghostTargetWpm: 35,
+      lastResultEntry: null, lastMistakeWords: [], lastImageBlob: null, lastImageUrl: null, lastImageFilename: 'typing-card.png',
+      textBank: [...DEFAULT_TEXTS], audioBank: [], globalLeaderboard: [],
+      speedTimeline: [], wordTimestamps: [], lastWordCountForRhythm: 0,
+      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, voiceMicHijackCount: 0, micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // ۲. ابزارهای کمکی، ظاهر، فونت، تمام‌صفحه، صدا و افکت جشن (Confetti)
+    // =========================================================================
+    let sheetLoadingCounter = 0;
+    function showSheetLoading() {
+      sheetLoadingCounter++;
+      $('sheetLoadingOverlay').classList.add('show');
+    }
+    function hideSheetLoading() {
+      sheetLoadingCounter = Math.max(0, sheetLoadingCounter - 1);
+      if (sheetLoadingCounter === 0) {
+        $('sheetLoadingOverlay').classList.remove('show');
+      }
+    }
+
+    function showToast(msg) {
+      const t = $('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function toPersianDigits(val) { return String(val).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+    function formatTime(sec) {
+      const safe = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
+    }
+    function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    let audioCtx = null;
+    function triggerFeedback(type) {
+      if (!state.feedbackEnabled && type !== 'test') return;
+      try {
+        if (navigator.vibrate && type !== 'test') {
+          if (type === 'error') navigator.vibrate(25);
+          else if (type === 'tick') navigator.vibrate(15);
+          else if (type === 'go') navigator.vibrate([30, 30, 50]);
+        }
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const playTone = (freq, start, dur, vol) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(vol, start);
+          osc.start(start); osc.stop(start + dur);
+        };
+        if (type === 'error') playTone(220, now, 0.08, 0.05);
+        else if (type === 'tick') playTone(660, now, 0.05, 0.035);
+        else if (type === 'go') playTone(880, now, 0.14, 0.06);
+        else if (type === 'test') { playTone(523.25, now, 0.15, 0.08); playTone(659.25, now + 0.18, 0.22, 0.08); }
+      } catch {}
+    }
+
+    function launchConfetti() {
+      const canvas = $('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+      const colors = ['#fbbf24', '#3b82f6', '#10b981', '#f43f5e', '#14b8a6'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.18,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      const start = performance.now();
+      function frame(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+          ctx.restore();
+        });
+        if (now - start < 2400) requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // تم شب، پالت رنگی، فونت و تمام‌صفحه
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      $('themeToggleBtn').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+    applyTheme(localStorage.getItem(KEYS.THEME) === 'dark');
+    $('themeToggleBtn').addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
+
+    function applyPalette(p) {
+      document.body.classList.remove('palette-royal', 'palette-turquoise');
+      if (p === 'royal') document.body.classList.add('palette-royal');
+      else if (p === 'turquoise') document.body.classList.add('palette-turquoise');
+      $('paletteSelect').value = p;
+      localStorage.setItem(KEYS.PALETTE, p);
+    }
+    applyPalette(localStorage.getItem(KEYS.PALETTE) || 'default');
+    $('paletteSelect').addEventListener('change', (e) => applyPalette(e.target.value));
+
+    function applyFontFamily(f) {
+      document.documentElement.style.setProperty('--app-font', `'${f}', 'Vazirmatn', Tahoma, sans-serif`);
+      $('fontSelect').value = f;
+      localStorage.setItem(KEYS.FONT_FAMILY, f);
+    }
+    applyFontFamily(localStorage.getItem(KEYS.FONT_FAMILY) || 'Vazirmatn');
+    $('fontSelect').addEventListener('change', (e) => applyFontFamily(e.target.value));
+
+    let currentFontRem = parseFloat(localStorage.getItem(KEYS.FONT_SIZE) || '1.06');
+    function applyFontSize(rem) {
+      currentFontRem = Math.min(1.55, Math.max(0.85, Number(rem.toFixed(2))));
+      document.documentElement.style.setProperty('--ref-font-size', currentFontRem + 'rem');
+      localStorage.setItem(KEYS.FONT_SIZE, String(currentFontRem));
+    }
+    applyFontSize(currentFontRem);
+    $('fontIncBtn').addEventListener('click', () => applyFontSize(currentFontRem + 0.08));
+    $('fontDecBtn').addEventListener('click', () => applyFontSize(currentFontRem - 0.08));
+
+    $('fullscreenBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    function updateEventTitleUI() {
+      $('headerEventTitle').textContent = `⌨️ ${state.eventTitle}`;
+      document.title = state.eventTitle;
+    }
+    updateEventTitleUI();
+
+    let isHandlingPopState = false;
+    function pushNavState(tag) {
+      if (isHandlingPopState) return;
+      try { history.pushState({ navTag: tag }, ''); } catch {}
+    }
+
+    function switchView(viewId, badgeText, badgeClass = '', skipHistory = false) {
+      document.body.classList.remove('zen-active');
+      $('exitZenBtn').style.display = 'none';
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      $(viewId).classList.add('active');
+      const badge = $('stageBadge');
+      if (badge) { badge.textContent = badgeText; badge.className = 'stage-badge ' + badgeClass; }
+      closeDrawer();
+      if (!skipHistory && viewId !== 'view-setup') {
+        pushNavState(viewId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // پشتیبانی کامل از دکمه بازگشت گوشی (Hardware Back Button) در تمام صفحات، مودال‌ها و منو
+    window.addEventListener('popstate', () => {
+      isHandlingPopState = true;
+      try {
+        // ۱. اگر منوی کشویی باز است، اول آن را ببند
+        if ($('sideDrawer').classList.contains('open')) {
+          closeDrawer();
+          return;
+        }
+        // ۲. اگر هر مودالی باز است، آن را ببند
+        const openModal = document.querySelector('.modal-backdrop.open');
+        if (openModal) {
+          openModal.classList.remove('open');
+          return;
+        }
+        // ۳. اگر در صفحه آزمون، گرم‌کردن یا کارنامه هستیم، به صفحه قبل (تنظیمات) برگرد
+        const activeView = document.querySelector('.view.active');
+        if (activeView && activeView.id !== 'view-setup') {
+          clearInterval(state.timerId);
+          clearInterval(state.ghostTimerId);
+          audioPlayer.pause();
+          releaseMicLock();
+          switchView('view-setup', 'تنظیمات', '', true);
+        }
+      } finally {
+        isHandlingPopState = false;
+      }
+    });
+
+    // =========================================================================
+    // ۳. تشخیص دستگاه (ممنوعیت کامپیوتر و کیبورد فیزیکی در مسابقه رسمی) + ضدتقلب هوشمند
+    // =========================================================================
+    function isMobileTouchDevice() {
+      const hasTouch = (navigator.maxTouchPoints > 0) || ('ontouchstart' in window);
+      const coarsePointer = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : false;
+      const mobileUA = /Android|iPhone|iPad|iPod|Mobile|Tablet|HarmonyOS/i.test(navigator.userAgent || '');
+      return Boolean(hasTouch && (coarsePointer || mobileUA));
+    }
+
+    function updateMaxViewportHeight() {
+      const h = Math.max(window.innerHeight || 0, window.visualViewport ? window.visualViewport.height : 0);
+      if (h > state.maxViewportHeight) state.maxViewportHeight = h;
+    }
+    updateMaxViewportHeight();
+    window.addEventListener('resize', () => {
+      if (document.activeElement !== $('examInput') && document.activeElement !== $('warmupInput')) {
+        updateMaxViewportHeight();
+      }
+    });
+    window.addEventListener('orientationchange', () => {
+      state.maxViewportHeight = 0;
+      setTimeout(updateMaxViewportHeight, 350);
+    });
+
+    function canUseHardwareMicLock() {
+      return Boolean(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    }
+
+    function updateMicStatusBanner() {
+      const banner = $('micLockStatusBanner');
+      if (!banner) return;
+      if (state.runType === 'official' && isMobileTouchDevice()) {
+        banner.style.display = 'block';
+        if (canUseHardwareMicLock()) {
+          banner.className = 'notice-banner sync-ok';
+          banner.textContent = '🛡️ قفل سخت‌افزاری میکروفون + حسگر گفتار زنده فعال است (بدون ضبط صدا) — تایپ اشاره‌ای آزاد و تایپ صوتی مسدود است.';
+        } else {
+          banner.className = 'notice-banner sync-err';
+          banner.textContent = '⚠️ فایل به‌صورت محلی (آفلاین) باز شده است؛ مرورگر گوشی روی فایل محلی اجازه قفل میکروفون نمی‌دهد. برای مسدودسازی ۱۰۰٪ تایپ صوتی همراه با آزاد ماندن تایپ اشاره‌ای، برنامه را با لینک آنلاین (HTTPS) باز کنید.';
+        }
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    async function acquireMicLock() {
+      releaseMicLock();
+      state.micLockActive = false;
+      state.micLockDenied = false;
+      state.ambientNoiseFloor = 0.015;
+      state.recentSpeechTimestamps = [];
+      if (!canUseHardwareMicLock()) return false;
+      try {
+        // اشغال سخت‌افزاری میکروفون (بدون هیچ‌گونه ضبط یا ارسال صدا) + حسگر تشخیص گفتار زنده
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+        });
+        state.micStream = stream;
+        state.micLockActive = true;
+        const track = stream.getAudioTracks()[0];
+        if (track) {
+          const onHijack = () => {
+            if (!state.micLockActive || state.examFinished) return;
+            state.voiceMicHijackCount++;
+            state.burstInsertCount++;
+            killImeSession($('examInput'));
+            updateAntiCheatHint();
+            triggerFeedback('error');
+            showToast('🚫 میکروفون توسط تایپ صوتی اشغال شد! این تخلف ثبت گردید.');
+          };
+          track.addEventListener('mute', onHijack);
+          track.addEventListener('ended', onHijack);
+        }
+
+        // راه‌اندازی حسگر سطح صدای گفتار (برای گوشی‌های اندروید ۱۰+ با اشتراک هم‌زمان میکروفون مثل سامسونگ)
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            const ctx = new Ctx();
+            const src = ctx.createMediaStreamSource(stream);
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 512;
+            src.connect(analyser);
+            const buf = new Float32Array(analyser.fftSize);
+            state.micAudioCtx = ctx;
+            state.micAnalyser = analyser;
+            state.micMonitorId = setInterval(() => {
+              if (!state.micLockActive || state.examFinished) return;
+              analyser.getFloatTimeDomainData(buf);
+              let sumSq = 0;
+              for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
+              const rms = Math.sqrt(sumSq / buf.length);
+              const now = Date.now();
+              // تطبیق خودکار با نویز پس‌زمینه محیط
+              if (rms < state.ambientNoiseFloor * 1.8) {
+                state.ambientNoiseFloor = state.ambientNoiseFloor * 0.9 + rms * 0.1;
+              }
+              const speechThreshold = Math.max(0.045, state.ambientNoiseFloor * 2.5);
+              if (rms > speechThreshold) {
+                state.recentSpeechTimestamps.push(now);
+              }
+              state.recentSpeechTimestamps = state.recentSpeechTimestamps.filter((t) => now - t < 2600);
+            }, 120);
+          }
+        } catch {}
+
+        updateAntiCheatHint();
+        return true;
+      } catch {
+        state.micLockDenied = true;
+        updateAntiCheatHint();
+        return false;
+      }
+    }
+
+    function releaseMicLock() {
+      state.micLockActive = false;
+      if (state.micMonitorId) {
+        clearInterval(state.micMonitorId);
+        state.micMonitorId = null;
+      }
+      if (state.micAudioCtx) {
+        try { state.micAudioCtx.close(); } catch {}
+        state.micAudioCtx = null;
+        state.micAnalyser = null;
+      }
+      if (state.micStream) {
+        try { state.micStream.getTracks().forEach((t) => t.stop()); } catch {}
+        state.micStream = null;
+      }
+      state.recentSpeechTimestamps = [];
+    }
+
+    // قطع فوری جلسه IME اندروید برای خفه کردن بافر تایپ صوتی (بدون تخریب تایپ اشاره‌ای عادی)
+    function killImeSession(textarea) {
+      if (!textarea) return;
+      try {
+        textarea.blur();
+      } catch {}
+    }
+
+    function applyDevicePolicy() {
+      const isMobile = isMobileTouchDevice();
+      const officialBtn = $('officialRunBtn');
+      const officialSub = $('officialRunSub');
+      const warnBanner = $('deviceWarningBanner');
+      if (!isMobile) {
+        state.runType = 'practice';
+        document.querySelectorAll('[data-run-type]').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.runType === 'practice');
+        });
+        if (officialBtn) officialBtn.style.opacity = '0.62';
+        if (officialSub) officialSub.textContent = '🔒 فقط با گوشی موبایل';
+        if (warnBanner) {
+          warnBanner.style.display = 'block';
+          warnBanner.textContent = '💻 شما با کامپیوتر یا لپ‌تاپ وارد شده‌اید؛ شرکت در «مسابقه رسمی» فقط با گوشی موبایل (کیبورد لمسی) مجاز است. «حالت تمرین آزاد» و «پنل مدیریت» در دسترس است.';
+        }
+        $('participantNameLabel').textContent = 'نام و نام خانوادگی (در تمرین اختیاری)';
+      } else {
+        if (officialBtn) officialBtn.style.opacity = '1';
+        if (officialSub) officialSub.textContent = 'ثبت در گوگل شیت + کد تایید';
+        if (warnBanner) warnBanner.style.display = 'none';
+      }
+      updateMicStatusBanner();
+    }
+    applyDevicePolicy();
+
+    function extractDiffInfo(oldVal, newVal) {
+      let start = 0;
+      const minLen = Math.min(oldVal.length, newVal.length);
+      while (start < minLen && oldVal[start] === newVal[start]) start++;
+      let oldEnd = oldVal.length - 1;
+      let newEnd = newVal.length - 1;
+      while (oldEnd >= start && newEnd >= start && oldVal[oldEnd] === newVal[newEnd]) {
+        oldEnd--;
+        newEnd--;
+      }
+      return {
+        start,
+        removed: oldVal.slice(start, oldEnd + 1),
+        inserted: newVal.slice(start, newEnd + 1)
+      };
+    }
+
+    // بررسی هوشمند تفاوت تایپ اشاره‌ای/پیشنهاد کلمه (مجاز) با تایپ صوتی/پیست (مسدود)
+    function inspectVoiceTypingAttempt(textarea, isExamBox, now) {
+      const val = textarea.value;
+      const lastValid = isExamBox ? state.lastValidInputValue : state.warmupValidValue;
+      const diff = extractDiffInfo(lastValid, val);
+      const insertedTrim = diff.inserted.trim();
+      const insertedLen = insertedTrim.length;
+
+      const reject = (msg) => {
+        textarea.value = lastValid;
+        killImeSession(textarea);
+        if (isExamBox) {
+          state.burstInsertCount++;
+          updateAntiCheatHint();
+        }
+        triggerFeedback('error');
+        showToast(msg);
+        return false;
+      };
+
+      if (insertedLen > 1) {
+        // ۱. درج ۲ یا چند کلمه هم‌زمان (تایپ اشاره‌ای همیشه تک‌کلمه‌ای است؛ چندکلمه‌ای = صوتی یا پیست)
+        const hasMultipleWords = /\S\s+\S/.test(insertedTrim);
+        const tooLongSingleChunk = insertedLen > 18;
+        if (hasMultipleWords || tooLongSingleChunk) {
+          return reject('🚫 تایپ صوتی یا درج چندکلمه‌ای مسدود شد! روی متن بزنید و با انگشت تایپ کنید.');
+        }
+
+        // ۲. ویرایش بازگشتیِ چند کلمه قبل (الگوی اصلاح خودکارِ تایپ صوتی هنگام شنیدن ادامه جمله)
+        if (diff.removed.length >= 2) {
+          const tailAfterChange = lastValid.slice(diff.start);
+          const spacesInTail = (tailAfterChange.match(/\s+/g) || []).length;
+          if (spacesInTail >= 2) {
+            return reject('🚫 الگوی بازنویسی خودکار تایپ صوتی تشخیص داده شد و مسدود گردید!');
+          }
+        }
+
+        // ۳. هم‌زمانی گفتار زنده روی میکروفون با درج کلمه کامل (تشخیص قطعی تایپ صوتی روی گوشی‌های اندروید ۱۰+ در حالت HTTPS)
+        if (isExamBox && state.micLockActive) {
+          const speechHits = state.recentSpeechTimestamps.filter((t) => now - t < 2200).length;
+          if (speechHits >= 4) {
+            state.voiceMicHijackCount++;
+            state.recentSpeechTimestamps = [];
+            return reject('🎙️ صدای گفتار هم‌زمان با درج کلمه شناسایی شد! تایپ صوتی در مسابقه مسدود است.');
+          }
+        }
+
+        // ۴. جریان پیوسته و غیرانسانیِ کلمه‌به‌کلمه (شکار دیکته صوتی حتی برای کلمات کوتاه ۲ حرفی)
+        const prevBurstTime = isExamBox ? state.lastWordBurstTime : state.warmupLastBurstTime;
+        const tsArr = isExamBox ? state.burstTimestamps : state.warmupBurstTimestamps;
+
+        const dtBurst = now - prevBurstTime;
+        tsArr.push(now);
+        const recent1400 = tsArr.filter((t) => now - t < 1400);
+        const recent2600 = tsArr.filter((t) => now - t < 2600);
+        if (isExamBox) state.burstTimestamps = recent2600;
+        else state.warmupBurstTimestamps = recent2600;
+
+        // دو کلمه کامل زیر ۲۴۰ms (غیرممکن برای کشیدن انگشت) یا ۴ کلمه در ۱.۴ ثانیه یا ۶ کلمه در ۲.۶ ثانیه
+        const impossibleSwipePace = (prevBurstTime > 0 && dtBurst < 240) || (recent1400.length >= 4) || (recent2600.length >= 6);
+        if (impossibleSwipePace) {
+          if (isExamBox) state.burstTimestamps = [];
+          else state.warmupBurstTimestamps = [];
+          return reject('🚫 الگوی تزریق کلمات مطابق تایپ صوتی است و مسدود شد! لطفاً با انگشت تایپ کنید.');
+        }
+
+        if (isExamBox) state.lastWordBurstTime = now;
+        else state.warmupLastBurstTime = now;
+      } else if (insertedLen === 1) {
+        // تایپ عادی حرف‌به‌حرف
+        if (isExamBox) state.burstTimestamps = [];
+        else state.warmupBurstTimestamps = [];
+      }
+
+      if (isExamBox) state.lastValidInputValue = val;
+      else state.warmupValidValue = val;
+      return true;
+    }
+
+    function lockInputAntiCheat(textarea, isExamBox = false) {
+      const block = (e) => { e.preventDefault(); showToast('کپی و پیست در محیط مسابقه غیرفعال است!'); };
+      ['paste', 'copy', 'cut', 'drop', 'contextmenu'].forEach((evt) => textarea.addEventListener(evt, block));
+
+      // شکار composition چندکلمه‌ای (تایپ صوتی زنده در اندروید چند کلمه را داخل یک composition رشد می‌دهد، اما تایپ اشاره‌ای هرگز)
+      textarea.addEventListener('compositionupdate', (e) => {
+        const comp = String(e.data || '').trim();
+        if (/\S\s+\S/.test(comp)) {
+          const lastValid = isExamBox ? state.lastValidInputValue : state.warmupValidValue;
+          textarea.value = lastValid;
+          killImeSession(textarea);
+          if (isExamBox) {
+            state.burstInsertCount++;
+            updateAntiCheatHint();
+          }
+          triggerFeedback('error');
+          showToast('🚫 دیکته صوتی زنده شناسایی و قطع شد! (تایپ اشاره‌ای تک‌کلمه‌ای مجاز است)');
+        }
+      });
+
+      textarea.addEventListener('keydown', (e) => {
+        if (isExamBox && state.noBackspace && (e.key === 'Backspace' || e.key === 'Delete')) {
+          e.preventDefault();
+          showToast('حالت بدون پاک‌کن فعال است!');
+          return;
+        }
+
+        // تشخیص اتصال کیبورد فیزیکی (بلوتوث / OTG) به گوشی موبایل در مسابقه رسمی
+        if (isExamBox && state.runType === 'official' && isMobileTouchDevice()) {
+          const codeStr = e.code || '';
+          const isPhysicalCode = /^(Key[A-Z]|Digit[0-9]|BracketLeft|BracketRight|Semicolon|Quote|Comma|Period|Slash|Backslash|Backquote|Minus|Equal)$/.test(codeStr);
+          const notSoftIME = (e.keyCode !== 229 && e.key !== 'Unidentified' && e.key !== 'Process');
+          const vkbOpen = window.visualViewport ? (window.visualViewport.height < state.maxViewportHeight * 0.85) : false;
+
+          if (vkbOpen || e.keyCode === 229 || e.key === 'Unidentified') {
+            state.hardwareKeyStreak = 0;
+          } else if (isPhysicalCode && notSoftIME) {
+            state.hardwareKeyStreak++;
+            if (state.hardwareKeyStreak >= 6) {
+              e.preventDefault();
+              state.physicalKeyboardDetected = true;
+              state.physicalKeyboardViolations++;
+              killImeSession(textarea);
+              updateAntiCheatHint();
+              triggerFeedback('error');
+              showToast('⌨️ اتصال کیبورد فیزیکی (بلوتوث / OTG) در مسابقه رسمی غیرمجاز است!');
+            }
+          }
+        }
+      });
+
+      textarea.addEventListener('beforeinput', (e) => {
+        if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') {
+          e.preventDefault(); showToast('درج متن از حافظه مجاز نیست!');
+        } else if (e.inputType === 'insertFromDictation') {
+          e.preventDefault();
+          killImeSession(textarea);
+          if (isExamBox) { state.burstInsertCount++; updateAntiCheatHint(); }
+          triggerFeedback('error');
+          showToast('🚫 تایپ صوتی در مسابقه مسدود است!');
+        } else if (isExamBox && state.noBackspace && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward')) {
+          e.preventDefault();
+        }
+      });
+    }
+    lockInputAntiCheat($('warmupInput'), false);
+    lockInputAntiCheat($('examInput'), true);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && $('view-exam').classList.contains('active') && state.timerStarted && !state.examFinished) {
+        state.tabSwitchCount++; updateAntiCheatHint();
+      }
+    });
+
+    function updateAntiCheatHint() {
+      if (state.physicalKeyboardDetected) {
+        $('antiCheatHint').textContent = '🚫 کیبورد فیزیکی تشخیص داده شد (نامعتبر)';
+        return;
+      }
+      if (state.voiceMicHijackCount > 0) {
+        $('antiCheatHint').textContent = `🚫 فعال‌سازی میکروفون شناسایی شد (${toPersianDigits(state.voiceMicHijackCount)} بار)`;
+        return;
+      }
+      const issues = state.tabSwitchCount + state.burstInsertCount;
+      const micBadge = state.micLockActive ? '🎙️ قفل میکروفون فعال' : '🔒 ضدصوت + تایپ اشاره‌ای';
+      $('antiCheatHint').textContent = issues === 0
+        ? (state.noBackspace ? `🚫 بدون پاک‌کن | ${micBadge}` : micBadge)
+        : `⚠️ هشدار اصالت (${toPersianDigits(state.tabSwitchCount)} خروج تب، ${toPersianDigits(state.burstInsertCount)} تلاش تایپ صوتی)`;
+    }
+
+    // =========================================================================
+    // ۴. بانک متون، چالش روزانه، بانک صوت و گوگل شیت
+    // =========================================================================
+    function inferDifficulty(textObj) {
+      if (textObj.difficulty && ['آسان', 'متوسط', 'سخت'].includes(textObj.difficulty)) return textObj.difficulty;
+      const words = (textObj.content || '').trim().split(/\s+/);
+      const avgLen = words.reduce((s, w) => s + w.length, 0) / Math.max(1, words.length);
+      return avgLen < 4.5 ? 'آسان' : (avgLen > 5.4 ? 'سخت' : 'متوسط');
+    }
+
+    function getDailyChallengeText() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let h = 0;
+      for (let i = 0; i < todayKey.length; i++) h = (h * 31 + todayKey.charCodeAt(i)) >>> 0;
+      return state.textBank[h % state.textBank.length] || DEFAULT_TEXTS[0];
+    }
+
+    function getLocalCustomTexts() {
+      try { const l = JSON.parse(localStorage.getItem(KEYS.CUSTOM_TEXTS) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+    }
+
+    function populateBankDropdowns() {
+      const textSel = $('textSelect');
+      const prevVal = textSel.value;
+      const daily = getDailyChallengeText();
+      textSel.innerHTML = `<option value="daily">📅 چالش روزانه امروز (${escapeHtml(daily.title)})</option><option value="random">🎲 انتخاب تصادفی از این سطح</option>`;
+      state.textBank.forEach((t, idx) => {
+        t.difficulty = inferDifficulty(t);
+        if (state.difficultyFilter !== 'all' && t.difficulty !== state.difficultyFilter) return;
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `[${t.difficulty}] ${t.title}`;
+        textSel.appendChild(opt);
+      });
+      if (prevVal && [...textSel.options].some((o) => o.value === prevVal)) textSel.value = prevVal;
+
+      const audioSel = $('audioBankSelect');
+      audioSel.innerHTML = state.audioBank.length
+        ? state.audioBank.map((a, idx) => `<option value="${idx}">🎧 ${escapeHtml(a.title)}</option>`).join('')
+        : '<option value="">صوتی در شیت «بانک_صوت» ثبت نشده است</option>';
+    }
+
+    async function loadDataFromSheet() {
+      showSheetLoading();
+      $('bankSyncLabel').textContent = '⏳ در حال دریافت بانک و رتبه‌بندی از گوگل شیت...';
+      const localTexts = getLocalCustomTexts();
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          const sheetTexts = Array.isArray(data.texts) ? data.texts : [];
+          const merged = [...sheetTexts, ...localTexts];
+          state.textBank = merged.length ? merged : [...DEFAULT_TEXTS];
+          state.audioBank = Array.isArray(data.audios) ? data.audios : [];
+          state.globalLeaderboard = Array.isArray(data.leaderboard) ? data.leaderboard : [];
+          $('bankSyncLabel').textContent = `✅ ${toPersianDigits(state.textBank.length)} متن و ${toPersianDigits(state.audioBank.length)} صوت آماده است.`;
+        } else throw new Error();
+      } catch {
+        state.textBank = [...localTexts, ...DEFAULT_TEXTS];
+        $('bankSyncLabel').textContent = `⚠️ حالت آفلاین (${toPersianDigits(state.textBank.length)} متن در دسترس)`;
+      } finally {
+        hideSheetLoading();
+      }
+      populateBankDropdowns();
+      applyUrlChallengeParams();
+      if ($('view-result').classList.contains('active')) renderLeaderboard(state.lastResultEntry?.id);
+    }
+
+    $('refreshBankBtn').addEventListener('click', loadDataFromSheet);
+    $('refreshGlobalLbBtn').addEventListener('click', async () => { showToast('در حال بروزرسانی...'); await loadDataFromSheet(); });
+
+    document.querySelectorAll('#difficultyFilterRow .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#difficultyFilterRow .chip-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); state.difficultyFilter = btn.dataset.diff; populateBankDropdowns();
+      });
+    });
+
+    // صف ارسال آفلاین
+    function getOfflineQueue() { try { return JSON.parse(localStorage.getItem(KEYS.OFFLINE_QUEUE) || '[]'); } catch { return []; } }
+    function setOfflineQueue(q) { localStorage.setItem(KEYS.OFFLINE_QUEUE, JSON.stringify(q)); updateOfflineQueueUI(); }
+    function updateOfflineQueueUI() {
+      const q = getOfflineQueue();
+      $('offlineQueueBtn').style.display = q.length ? 'inline-flex' : 'none';
+      $('offlineQueueCount').textContent = toPersianDigits(q.length);
+    }
+    async function flushOfflineQueue() {
+      const q = getOfflineQueue(); if (!q.length) return;
+      const rem = [];
+      for (const item of q) {
+        try {
+          const r = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
+          const d = await r.json(); if (d.status !== 'ok' && !d.versionBlocked) rem.push(item);
+        } catch { rem.push(item); }
+      }
+      setOfflineQueue(rem);
+      if (!rem.length) showToast('✅ رکوردهای صف آفلاین با موفقیت ثبت شدند!');
+    }
+    $('offlineQueueBtn').addEventListener('click', flushOfflineQueue);
+    window.addEventListener('online', flushOfflineQueue);
+    updateOfflineQueueUI();
+
+    // لینک اختصاصی چالش
+    let urlParamsApplied = false;
+    function applyUrlChallengeParams() {
+      if (urlParamsApplied) return; urlParamsApplied = true;
+      const params = new URLSearchParams(window.location.search);
+      if (![...params.keys()].length) return;
+      if (params.get('event')) { state.eventTitle = params.get('event'); updateEventTitleUI(); }
+      const run = params.get('run'); if (run) document.querySelector(`[data-run-type="${run}"]`)?.click();
+      const mode = params.get('mode'); if (mode) document.querySelector(`[data-mode="${mode}"]`)?.click();
+      const dur = params.get('dur');
+      if (dur) {
+        const preset = document.querySelector(`[data-duration="${dur}"]`);
+        if (preset) preset.click();
+        else { document.querySelector('[data-duration="custom"]')?.click(); $('customDurationInput').value = dur; state.duration = parseInt(dur, 10) || 60; }
+      }
+      if (params.get('textIdx') && $('textSelect').querySelector(`option[value="${params.get('textIdx')}"]`)) $('textSelect').value = params.get('textIdx');
+      if (params.get('audioIdx') && $('audioBankSelect').querySelector(`option[value="${params.get('audioIdx')}"]`)) $('audioBankSelect').value = params.get('audioIdx');
+      $('challengeBanner').style.display = 'block';
+      $('challengeBanner').textContent = '🔗 تنظیمات چالش از لینک اختصاصی بارگذاری شد. نام خود را وارد کنید و شروع کنید!';
+    }
+
+    // =========================================================================
+    // ۵. هسته ارزیابی فارسی + نقشه حروف پرخطا + راهنمای نیم‌فاصله
+    // =========================================================================
+    const PUNCT_REGEX = /[،؛؟!.,:;«»"'()\[\]{}\-–—_\/\\…]/g;
+
+    function normalizeBaseNoPenalty(text) {
+      if (!text) return '';
+      return text
+        .replace(/[\u064A\u0649]/g, 'ی').replace(/\u0643/g, 'ک')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[\u0660-\u0669]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x0660 + 0x06F0))
+        .replace(PUNCT_REGEX, ' ').replace(/\u200C/g, ' ')
+        .replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+      if (a.length > b.length) [a, b] = [b, a];
+      const al = a.length, bl = b.length;
+      let prev = new Uint16Array(al + 1), curr = new Uint16Array(al + 1);
+      for (let i = 0; i <= al; i++) prev[i] = i;
+      for (let j = 1; j <= bl; j++) {
+        curr[0] = j; const bj = b.charCodeAt(j - 1);
+        for (let i = 1; i <= al; i++) {
+          const cost = a.charCodeAt(i - 1) === bj ? 0 : 1;
+          let m = prev[i] + 1;
+          const ins = curr[i - 1] + 1;
+          const sub = prev[i - 1] + cost;
+          if (ins < m) m = ins;
+          if (sub < m) m = sub;
+          curr[i] = m;
+        }
+        [prev, curr] = [curr, prev];
+      }
+      return prev[al];
+    }
+
+    function countCorrectWords(refWords, typedWords) {
+      const m = refWords.length, n = typedWords.length; if (!m || !n) return 0;
+      let prev = new Uint16Array(n + 1), curr = new Uint16Array(n + 1);
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) curr[j] = refWords[i - 1] === typedWords[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], curr[j - 1]);
+        [prev, curr] = [curr, prev]; curr.fill(0);
+      }
+      return prev[n];
+    }
+
+    function computeWordDiff(refWords, typedWords) {
+      const m = refWords.length, n = typedWords.length;
+      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+      for (let i = 1; i <= m; i++)
+        for (let j = 1; j <= n; j++)
+          dp[i][j] = refWords[i - 1] === typedWords[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+      const ops = []; let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && refWords[i - 1] === typedWords[j - 1]) { ops.push({ type: 'ok', word: refWords[i - 1] }); i--; j--; }
+        else if (i > 0 && j > 0 && dp[i - 1][j] === dp[i][j - 1] && dp[i][j] === dp[i - 1][j - 1]) { ops.push({ type: 'sub', expected: refWords[i - 1], actual: typedWords[j - 1] }); i--; j--; }
+        else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) { ops.push({ type: 'extra', actual: typedWords[j - 1] }); j--; }
+        else { ops.push({ type: 'miss', expected: refWords[i - 1] }); i--; }
+      }
+      return ops.reverse();
+    }
+
+    // استخراج حروف پرخطا از کلمات غلط‌شده
+    function extractCharMistakes(diffOps) {
+      const counts = {};
+      diffOps.filter((o) => o.type === 'sub').forEach((o) => {
+        const exp = o.expected, act = o.actual;
+        const len = Math.min(exp.length, act.length);
+        for (let i = 0; i < len; i++) {
+          if (exp[i] !== act[i]) {
+            const key = `${exp[i]} (به‌جای ${act[i]})`;
+            counts[key] = (counts[key] || 0) + 1;
+          }
+        }
+      });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    }
+
+    // راهنمای آموزشی نیم‌فاصله
+    function analyzeZwnjWords(rawRefSlice, rawTyped) {
+      const refZwnjWords = rawRefSlice.split(/\s+/).filter((w) => w.includes('\u200C')).map((w) => w.replace(PUNCT_REGEX, ''));
+      const unique = [...new Set(refZwnjWords)].slice(0, 10);
+      const normTypedRaw = rawTyped.replace(/[\u064A\u0649]/g, 'ی').replace(/\u0643/g, 'ک');
+      return unique.map((w) => ({
+        word: w,
+        matched: normTypedRaw.includes(w.replace(/[\u064A\u0649]/g, 'ی').replace(/\u0643/g, 'ک'))
+      }));
+    }
+
+    // امتیاز تشویقی مکان‌محور و ضداسپم (لایه ۳)
+    function calculateStyleBonusPositional(rawRefSlice, rawTyped) {
+      const normYK = (s) => String(s || '').replace(/[\u064A\u0649]/g, 'ی').replace(/\u0643/g, 'ک').replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+      const refStr = normYK(rawRefSlice);
+      const typedStr = normYK(rawTyped);
+
+      // ۱. تطبیق دقیق کلمات دارای نیم‌فاصله (با احتساب تکرار)
+      const countZwnjWords = (str) => {
+        const map = {};
+        str.split(/\s+/).forEach((w) => {
+          const clean = w.replace(PUNCT_REGEX, '').trim();
+          if (clean.includes('\u200C')) map[clean] = (map[clean] || 0) + 1;
+        });
+        return map;
+      };
+      const refZ = countZwnjWords(refStr);
+      const typZ = countZwnjWords(typedStr);
+      let totalZ = 0, matchedZ = 0;
+      Object.keys(refZ).forEach((k) => {
+        totalZ += refZ[k];
+        matchedZ += Math.min(refZ[k], typZ[k] || 0);
+      });
+
+      // ۲. تطبیق علائم نگارشی متصل به کلمه ماقبل (ضداسپم ویرگول و نقطه)
+      const punctPairRe = /([^\s،؛؟!.,:;«»"'()\[\]{}\-–—_\/\\…]+)([،؛؟!.,:;…])/g;
+      const countPunctPairs = (str) => {
+        const map = {};
+        let m;
+        punctPairRe.lastIndex = 0;
+        while ((m = punctPairRe.exec(str)) !== null) {
+          const wordNoZwnj = m[1].replace(/\u200C/g, '');
+          const key = wordNoZwnj + '|' + m[2];
+          map[key] = (map[key] || 0) + 1;
+        }
+        return map;
+      };
+      const refP = countPunctPairs(refStr);
+      const typP = countPunctPairs(typedStr);
+      let totalP = 0, matchedP = 0;
+      Object.keys(refP).forEach((k) => {
+        totalP += refP[k];
+        matchedP += Math.min(refP[k], typP[k] || 0);
+      });
+
+      const totalRef = totalZ + totalP;
+      const totalMatched = matchedZ + matchedP;
+      const ratio = totalRef > 0 ? (totalMatched / totalRef) : 0;
+      return { ratio, matchedZ, totalZ, matchedP, totalP };
+    }
+
+    function calculateConsistency(timestamps) {
+      if (timestamps.length < 4) return 100;
+      const intervals = [];
+      for (let i = 1; i < timestamps.length; i++) {
+        const d = timestamps[i] - timestamps[i - 1];
+        if (d > 50 && d < 15000) intervals.push(d);
+      }
+      if (intervals.length < 3) return 100;
+      const mean = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+      const variance = intervals.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / intervals.length;
+      return Math.round(Math.max(0, Math.min(100, (1 - Math.min(Math.sqrt(variance) / Math.max(1, mean), 1)) * 100)));
+    }
+
+    function computeBadges(entry) {
+      const badges = [];
+      if (entry.accuracy < 80) {
+        badges.push('⚠️ دقت زیر کف ۸۰٪');
+      } else if (entry.accuracy >= 98 && entry.totalTypedWords >= 10) {
+        badges.push('🥇 دقت طلایی');
+      } else if (entry.accuracy >= 94 && entry.totalTypedWords >= 10) {
+        badges.push('🎯 دقت ممتاز');
+      }
+      if (entry.styleRatio >= 0.75 && entry.accuracy >= 85) badges.push('✨ استاد نیم‌فاصله');
+      if (entry.netCpm >= 260) badges.push('⚡ سرعت برق');
+      else if (entry.netCpm >= 190) badges.push('🚀 تایپیست حرفه‌ای');
+      if (entry.consistency >= 80 && entry.totalTypedWords >= 10) badges.push('🎼 ریتم پایدار');
+      if (state.noBackspace && entry.accuracy >= 92) badges.push('🛡️ بدون پاک‌کن');
+      if (entry.mode === 'audio' && entry.coveragePct >= 90 && entry.accuracy >= 90) badges.push('🎧 شنونده تیزبین');
+      if (!badges.length) badges.push('🌱 در مسیر پیشرفت');
+      return badges;
+    }
+
+    // موتور ارزیابی ۵ لایه عادلانه (CPM استاندارد + تفکیک صوتی + پنجره ±۱۵ کلمه + کف دقت ۸۰٪ + ضریب استقامت)
+    function evaluateTyping(rawRef, rawTyped, elapsedSeconds) {
+      const normRef = normalizeBaseNoPenalty(rawRef);
+      const normTyped = normalizeBaseNoPenalty(rawTyped);
+      const typedWords = normTyped ? normTyped.split(' ') : [];
+      const refWordsAll = normRef ? normRef.split(' ') : [];
+      const minutes = Math.max(elapsedSeconds, 1) / 60;
+
+      if (!typedWords.length) {
+        return {
+          netWpm: 0, netCpm: 0, accuracyPercent: 0, baseScore: 0, styleBonus: 0, styleBonusPct: 0,
+          styleRatio: 0, durationMult: 1, coveragePct: 0, finalScore: 0, correctWords: 0,
+          totalTypedWords: 0, wordErrors: 0, editDistance: 0, consistency: 0,
+          diffOps: [], charMistakes: [], zwnjGuide: []
+        };
+      }
+
+      // لایه ۴: پنجره هم‌ترازی منعطف (±۱۵ کلمه برای جلوگیری از ریزش آبشاری هنگام جا انداختن یک سطر)
+      const baseCount = Math.min(typedWords.length, refWordsAll.length);
+      const minSlice = Math.max(1, baseCount - 15);
+      const maxSlice = Math.min(refWordsAll.length, baseCount + 15);
+      const step = normTyped.length > 1400 ? 2 : 1;
+
+      let bestDist = Infinity, bestRefSliceWords = refWordsAll.slice(0, baseCount), bestMaxLen = normTyped.length, bestK = baseCount;
+      for (let k = minSlice; k <= maxSlice; k += step) {
+        const sliceWords = refWordsAll.slice(0, k);
+        const sliceStr = sliceWords.join(' ');
+        const dist = levenshteinDistance(sliceStr, normTyped);
+        if (dist < bestDist || (dist === bestDist && Math.abs(k - baseCount) < Math.abs(bestK - baseCount))) {
+          bestDist = dist;
+          bestRefSliceWords = sliceWords;
+          bestMaxLen = Math.max(sliceStr.length, normTyped.length, 1);
+          bestK = k;
+        }
+      }
+
+      const accuracyRatio = Math.max(0, 1 - bestDist / bestMaxLen);
+      const accuracyPercent = accuracyRatio * 100;
+      const correctWords = countCorrectWords(bestRefSliceWords, typedWords);
+      const wordErrors = Math.max(0, Math.max(bestRefSliceWords.length, typedWords.length) - correctWords);
+      const matchedChars = Math.max(0, normTyped.length - bestDist);
+      const netCpm = matchedChars / minutes;
+      const netWpm = netCpm / 5; // استاندارد جهانی: هر ۵ کاراکتر صحیح = ۱ کلمه استاندارد
+
+      // برش خام متناظر با تعداد توکن‌های هم‌ترازشده برای ارزیابی نگارش مکان‌محور
+      const rawRefTokens = rawRef.trim().split(/\s+/);
+      let accTokens = 0, rawSliceEnd = 0;
+      for (let idx = 0; idx < rawRefTokens.length; idx++) {
+        const n = normalizeBaseNoPenalty(rawRefTokens[idx]);
+        accTokens += n ? n.split(' ').length : 0;
+        rawSliceEnd = idx + 1;
+        if (accTokens >= bestK) break;
+      }
+      const rawRefSlice = rawRefTokens.slice(0, rawSliceEnd).join(' ');
+      const styleInfo = calculateStyleBonusPositional(rawRefSlice, rawTyped);
+
+      // لایه ۲: کف دقت ۸۰٪ (جریمه سنگین برای تایپ تند و شلخته زیر ۸۰٪)
+      const accFactor = accuracyRatio < 0.80 ? Math.pow(accuracyRatio, 3) : accuracyRatio;
+
+      // لایه ۱ و ۵: تفکیک بخش متنی (با ضریب استقامت زمانی) و بخش صوتی (پوشش کل متن)
+      let baseScore = 0;
+      let durationMult = 1;
+      let coveragePct = 0;
+
+      if (state.mode === 'audio') {
+        const coverageRatio = normRef.length > 0 ? Math.min(1, matchedChars / normRef.length) : 0;
+        coveragePct = Number((coverageRatio * 100).toFixed(1));
+        baseScore = 100 * coverageRatio * accFactor;
+      } else {
+        const effectiveDur = state.completionMode ? elapsedSeconds : state.duration;
+        durationMult = Number((1 + Math.max(0, Math.min(0.06, ((effectiveDur - 60) / 60) * 0.06))).toFixed(3));
+        baseScore = netCpm * accFactor * durationMult;
+      }
+
+      // لایه ۳: پاداش نگارش مکان‌محور (حداکثر +۶٪، فقط با دقت ۸۵٪ به بالا)
+      const styleActive = accuracyPercent >= 85;
+      const styleBonusPct = styleActive ? Number((styleInfo.ratio * 6).toFixed(1)) : 0;
+      const styleMultiplier = styleActive ? (1 + 0.06 * styleInfo.ratio) : 1;
+      const finalScore = baseScore * styleMultiplier;
+      const styleBonusPoints = Math.max(0, finalScore - baseScore);
+
+      const diffOps = computeWordDiff(bestRefSliceWords, typedWords);
+
+      return {
+        netWpm, netCpm, accuracyPercent, baseScore,
+        styleBonus: Number(styleBonusPoints.toFixed(1)),
+        styleBonusPct,
+        styleRatio: styleInfo.ratio,
+        durationMult,
+        coveragePct,
+        finalScore,
+        correctWords,
+        totalTypedWords: typedWords.length,
+        wordErrors,
+        editDistance: bestDist,
+        consistency: calculateConsistency(state.wordTimestamps),
+        diffOps,
+        charMistakes: extractCharMistakes(diffOps),
+        zwnjGuide: analyzeZwnjWords(rawRefSlice, rawTyped)
+      };
+    }
+
+    function generateVerifyCode(entry) {
+      const payload = `${entry.name}|${entry.mode}|${entry.selectedDuration}|${entry.netWpm}|${entry.netCpm}|${entry.accuracy}|${entry.errors}|${entry.finalScore}|TYPINGPRO11`;
+      let hash = 2166136261;
+      for (let i = 0; i < payload.length; i++) { hash ^= payload.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+      return `TP-${hex.slice(0, 4)}-${hex.slice(4, 8)}`;
+    }
+
+    // هایلایت زنده + خط‌کش تمرکز + Ghost Pacer + تشخیص تکمیل متن
+    function renderReferenceWords(container, text) {
+      const words = text.trim().split(/\s+/);
+      container.innerHTML = words.map((w, idx) => `<span class="ref-word" data-idx="${idx}">${escapeHtml(w)}</span>`).join(' ');
+    }
+
+    function normSingleChar(ch) {
+      if (!ch) return '';
+      return ch.replace(/[\u064A\u0649]/g, 'ی').replace(/\u0643/g, 'ک');
+    }
+
+    function renderWordCharByChar(rawWord, partialTyped) {
+      let html = '';
+      let tIdx = 0;
+      let hasError = false;
+      const typedChars = Array.from(partialTyped);
+      const refChars = Array.from(rawWord);
+
+      for (let i = 0; i < refChars.length; i++) {
+        const rCh = refChars[i];
+        // علائم نگارشی و نیم‌فاصله در پایان/میان کلمه
+        const isPunct = PUNCT_REGEX.test(rCh);
+        PUNCT_REGEX.lastIndex = 0;
+
+        if (tIdx < typedChars.length) {
+          const tCh = typedChars[tIdx];
+          if (rCh === '\u200C' && (tCh === ' ' || tCh === '\u200C')) {
+            html += `<span class="char ok">${escapeHtml(rCh)}</span>`;
+            tIdx++;
+          } else if (isPunct) {
+            if (tCh === rCh) {
+              html += `<span class="char ok">${escapeHtml(rCh)}</span>`;
+              tIdx++;
+            } else {
+              // نزدن علامت نگارشی جریمه ندارد
+              html += `<span class="char pending">${escapeHtml(rCh)}</span>`;
+            }
+          } else if (normSingleChar(tCh) === normSingleChar(rCh)) {
+            html += `<span class="char ok">${escapeHtml(rCh)}</span>`;
+            tIdx++;
+          } else {
+            // نمایش حرف غلط تایپ‌شده به جای حرف صحیح به رنگ قرمز
+            html += `<span class="char err">${escapeHtml(tCh)}</span>`;
+            hasError = true;
+            tIdx++;
+          }
+        } else if (tIdx === typedChars.length && !hasError && i === refChars.findIndex((c, idx) => idx >= i)) {
+          html += `<span class="char caret">${escapeHtml(rCh)}</span>`;
+          tIdx++; // فقط یک کاراکتر caret داشته باشیم
+        } else {
+          html += `<span class="char pending">${escapeHtml(rCh)}</span>`;
+        }
+      }
+
+      // اگر کاربر حروف اضافه در انتهای کلمه تایپ کرد
+      if (tIdx < typedChars.length) {
+        const extra = typedChars.slice(tIdx).join('');
+        html += `<span class="char err">${escapeHtml(extra)}</span>`;
+        hasError = true;
+      }
+
+      return { html, hasError };
+    }
+
+    function updateLiveHighlight(container, refText, typedText, isExam = false) {
+      const rawRefWords = refText.trim().split(/\s+/);
+      const normTyped = normalizeBaseNoPenalty(typedText);
+      const typedTokens = normTyped ? normTyped.split(' ') : [];
+      const endsWithSpace = /[\s\u200C]$/.test(typedText);
+      const completedCount = endsWithSpace ? typedTokens.length : Math.max(0, typedTokens.length - 1);
+      const currentRawToken = endsWithSpace ? '' : (typedTokens[typedTokens.length - 1] || '');
+
+      const spans = container.querySelectorAll('.ref-word');
+      let cursor = 0, errCountNow = 0, totalRefTokens = 0, activeSpanIdx = 0;
+      let currentWordHasError = false;
+      let expectedWordForAlert = '';
+
+      spans.forEach((span, idx) => {
+        const wasGhost = span.classList.contains('ghost-here');
+        const rawWord = rawRefWords[idx] || '';
+        span.className = 'ref-word';
+        if (wasGhost) span.classList.add('ghost-here');
+
+        const refNorm = normalizeBaseNoPenalty(rawWord);
+        const refTokens = refNorm ? refNorm.split(' ') : [];
+        const tokenLen = refTokens.length;
+        totalRefTokens += tokenLen;
+
+        if (tokenLen === 0) {
+          span.textContent = rawWord;
+          span.classList.add(cursor < completedCount ? 'done-ok' : 'pending-word');
+          return;
+        }
+        const endCursor = cursor + tokenLen;
+
+        if (endCursor <= completedCount) {
+          const typedSlice = typedTokens.slice(cursor, endCursor).join(' ');
+          if (typedSlice === refNorm) {
+            span.textContent = rawWord;
+            span.classList.add('done-ok');
+          } else {
+            // نمایش حرف غلط در کلمه تایپ‌شده
+            const res = renderWordCharByChar(rawWord, typedSlice);
+            span.innerHTML = res.html;
+            span.classList.add('done-err');
+            errCountNow++;
+          }
+        } else if (cursor <= completedCount && completedCount < endCursor) {
+          activeSpanIdx = idx;
+          const partialTyped = typedTokens.slice(cursor, typedTokens.length).join(' ');
+          const res = renderWordCharByChar(rawWord, partialTyped);
+          span.innerHTML = res.html;
+          if (res.hasError) {
+            currentWordHasError = true;
+            expectedWordForAlert = rawWord;
+          }
+          if (typedText.length > 0) span.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        } else {
+          span.textContent = rawWord;
+          span.classList.add('pending-word');
+        }
+        cursor = endCursor;
+      });
+
+      const wrapEl = $(isExam ? 'examInlineWrap' : 'warmupInlineWrap');
+      const errToast = $(isExam ? 'examErrorToast' : 'warmupErrorToast');
+      const errDetail = $(isExam ? 'examErrorDetail' : 'warmupErrorDetail');
+      const previewEl = $(isExam ? 'examTypedPreview' : 'warmupTypedPreview');
+
+      if (previewEl) {
+        previewEl.textContent = currentRawToken || (typedText.length ? '✓' : 'آماده...');
+        previewEl.classList.toggle('err', currentWordHasError);
+      }
+      if (wrapEl && errToast) {
+        if (currentWordHasError) {
+          if (!wrapEl.classList.contains('has-error')) triggerFeedback('error');
+          wrapEl.classList.add('has-error');
+          errToast.classList.add('show');
+          errDetail.textContent = `صحیح: «${expectedWordForAlert}»`;
+        } else {
+          wrapEl.classList.remove('has-error');
+          errToast.classList.remove('show');
+        }
+      }
+
+      if (isExam && state.focusLine) {
+        spans.forEach((span, idx) => {
+          if (Math.abs(idx - activeSpanIdx) > 14) span.classList.add('dimmed');
+        });
+      }
+
+      if (isExam) {
+        if (errCountNow > state.lastErrorCount) triggerFeedback('error');
+        state.lastErrorCount = errCountNow;
+        const pct = totalRefTokens ? Math.min(100, Math.round((completedCount / totalRefTokens) * 100)) : 0;
+        $('examProgressFill').style.width = pct + '%';
+        $('progressPctLabel').textContent = `پیشرفت: ${toPersianDigits(pct)}٪`;
+
+        if (totalRefTokens > 0 && typedTokens.length >= totalRefTokens) {
+          const lastWordDone = endsWithSpace || typedTokens[totalRefTokens - 1] === normalizeBaseNoPenalty(rawRefWords[rawRefWords.length - 1]);
+          if (lastWordDone) { triggerFeedback('go'); finishExam(false); }
+        }
+      }
+    }
+
+    function startGhostPacer() {
+      clearInterval(state.ghostTimerId);
+      if (!state.ghostPacer || state.mode !== 'text') return;
+      const prev = getLocalLeaderboard().filter((r) => r.name === state.name);
+      state.ghostTargetWpm = prev.length ? Math.max(25, Math.round(Math.max(...prev.map((r) => r.netWpm)))) : 35;
+      state.ghostWordIdx = 0;
+      const msPerWord = Math.max(400, Math.round(60000 / state.ghostTargetWpm));
+      state.ghostTimerId = setInterval(() => {
+        const spans = $('examRefBox').querySelectorAll('.ref-word');
+        spans.forEach((s) => s.classList.remove('ghost-here'));
+        if (state.ghostWordIdx < spans.length) {
+          spans[state.ghostWordIdx].classList.add('ghost-here');
+          state.ghostWordIdx++;
+        } else {
+          clearInterval(state.ghostTimerId);
+        }
+      }, msPerWord);
+    }
+
+    // =========================================================================
+    // ۶. منطق صفحات تنظیمات، گرم‌کردن و آزمون
+    // =========================================================================
+    document.querySelectorAll('[data-run-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.runType === 'official' && !isMobileTouchDevice()) {
+          showToast('💻 شرکت در مسابقه رسمی فقط با گوشی موبایل (کیبورد لمسی) مجاز است.');
+          return;
+        }
+        document.querySelectorAll('[data-run-type]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected'); state.runType = btn.dataset.runType;
+        $('participantNameLabel').textContent = state.runType === 'practice'
+          ? 'نام و نام خانوادگی (در تمرین اختیاری)'
+          : 'نام و نام خانوادگی (الزامی)';
+        updateMicStatusBanner();
+      });
+    });
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected'); state.mode = btn.dataset.mode;
+        $('textBankBox').style.display = state.mode === 'text' ? 'block' : 'none';
+        $('audioSetupBox').classList.toggle('visible', state.mode === 'audio');
+      });
+    });
+
+    document.querySelectorAll('[data-audio-src]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-audio-src]').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active'); state.audioSourceType = tab.dataset.audioSrc;
+        $('audioBankGroup').style.display = state.audioSourceType === 'bank' ? 'block' : 'none';
+        $('audioFileGroup').style.display = state.audioSourceType === 'file' ? 'block' : 'none';
+        $('audioUrlGroup').style.display = state.audioSourceType === 'url' ? 'block' : 'none';
+        $('manualTranscriptGroup').style.display = state.audioSourceType === 'bank' ? 'none' : 'block';
+      });
+    });
+
+    document.querySelectorAll('[data-duration]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-duration]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const val = btn.dataset.duration;
+        state.completionMode = (val === 'complete');
+        if (val === 'custom') {
+          $('customDurationWrap').classList.add('visible'); $('customDurationInput').focus();
+        } else {
+          $('customDurationWrap').classList.remove('visible');
+          if (val !== 'complete') state.duration = parseInt(val, 10);
+        }
+      });
+    });
+
+    $('audioFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        if (state.audioObjectUrl) URL.revokeObjectURL(state.audioObjectUrl);
+        state.audioObjectUrl = URL.createObjectURL(file);
+        showToast(`فایل صوتی «${file.name}» بارگذاری شد.`);
+      }
+    });
+
+    $('openLeaderboardBtn').addEventListener('click', () => {
+      $('currentResultWrap').style.display = 'none';
+      renderLeaderboard(); switchView('view-result', 'جدول امتیازات');
+    });
+
+    $('startFlowBtn').addEventListener('click', () => {
+      if (state.runType === 'official' && !isMobileTouchDevice()) {
+        showToast('💻 مسابقه رسمی فقط با گوشی موبایل مجاز است؛ به حالت تمرین تغییر دهید.');
+        applyDevicePolicy();
+        return;
+      }
+      let name = $('participantName').value.trim();
+      if (!name) {
+        if (state.runType === 'practice') {
+          name = 'تمرین‌کننده';
+        } else {
+          showToast('برای مسابقه رسمی، نام و نام خانوادگی الزامی است.');
+          $('participantName').focus();
+          return;
+        }
+      }
+
+      if (document.querySelector('[data-duration="custom"]').classList.contains('selected')) {
+        const customSec = parseInt($('customDurationInput').value, 10);
+        if (!customSec || customSec < 15 || customSec > 1800) { showToast('زمان دلخواه بین ۱۵ تا ۱۸۰۰ ثانیه باشد.'); return; }
+        state.duration = customSec;
+      }
+
+      if (state.mode === 'text') {
+        const selVal = $('textSelect').value;
+        let chosen;
+        if (selVal === 'daily') chosen = getDailyChallengeText();
+        else if (selVal === 'random') {
+          const pool = state.textBank.filter((t) => state.difficultyFilter === 'all' || t.difficulty === state.difficultyFilter);
+          const list = pool.length ? pool : state.textBank;
+          chosen = list[Math.floor(Math.random() * list.length)];
+        } else chosen = state.textBank[parseInt(selVal, 10)] || state.textBank[0];
+        state.referenceText = chosen.content;
+        state.activeTitle = selVal === 'daily' ? `چالش روزانه: ${chosen.title}` : chosen.title;
+      } else {
+        state.completionMode = false;
+        if (state.audioSourceType === 'bank') {
+          const idx = $('audioBankSelect').value;
+          if (idx === '' || !state.audioBank[idx]) { showToast('صوتی انتخاب نشده است.'); return; }
+          const a = state.audioBank[idx];
+          state.activeAudioSrc = a.url; state.referenceText = a.transcript; state.activeTitle = a.title;
+        } else {
+          const src = state.audioSourceType === 'file' ? state.audioObjectUrl : $('audioUrlInput').value.trim();
+          const transcript = $('audioTranscriptInput').value.trim();
+          if (!src || !transcript) { showToast('فایل/لینک صوت و متن مرجع را کامل کنید.'); return; }
+          state.activeAudioSrc = src; state.referenceText = transcript; state.activeTitle = 'صوت سفارشی';
+        }
+      }
+
+      state.name = name;
+      if (name && name !== 'تمرین‌کننده') localStorage.setItem(KEYS.LAST_NAME, name);
+      state.groupTag = $('groupTagInput').value.trim();
+      state.mandatoryWarmup = $('mandatoryWarmupCheck').checked;
+      state.ghostPacer = $('ghostPacerCheck').checked;
+      state.focusLine = $('focusLineCheck').checked;
+      state.noBackspace = $('noBackspaceCheck').checked;
+      state.feedbackEnabled = $('feedbackToggleCheck').checked;
+      state.zenEnabled = $('zenModeCheck').checked;
+      if (state.runType === 'official' && canUseHardwareMicLock()) {
+        acquireMicLock().then((locked) => {
+          if (!locked) showToast('⚠️ قفل میکروفون تایید نشد (در گزارش اصالت ثبت می‌شود).');
+          state.mandatoryWarmup ? startWarmupPhase() : startExamPhase();
+        });
+      } else {
+        state.mandatoryWarmup ? startWarmupPhase() : startExamPhase();
+      }
+    });
+
+    // گرم‌کردن
+    function startWarmupPhase() {
+      clearInterval(state.timerId); clearInterval(state.ghostTimerId);
+      state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = [];
+      state.warmupText = WARMUP_TEXTS[Math.floor(Math.random() * WARMUP_TEXTS.length)];
+      $('warmupUserLabel').textContent = state.name;
+      $('warmupTimer').textContent = formatTime(15); $('warmupTimer').classList.remove('low');
+      $('warmupInput').value = ''; $('warmupInput').disabled = false;
+      $('proceedExamBtn').style.display = 'none'; $('skipWarmupBtn').style.display = 'inline-flex';
+      $('warmupInlineWrap').classList.remove('has-error');
+      $('warmupErrorToast').classList.remove('show');
+      $('warmupTypedPreview').textContent = 'آماده...';
+      renderReferenceWords($('warmupRefBox'), state.warmupText);
+      updateLiveHighlight($('warmupRefBox'), state.warmupText, '', false);
+      switchView('view-warmup', 'گرم‌کردن (۱۵ث)', 'warmup');
+      setTimeout(() => $('warmupInput').focus(), 120);
+    }
+
+    $('warmupInput').addEventListener('input', (e) => {
+      if (!inspectVoiceTypingAttempt(e.target, false, Date.now())) return;
+      updateLiveHighlight($('warmupRefBox'), state.warmupText, e.target.value, false);
+      if (!state.timerStarted && e.target.value.length > 0) {
+        state.timerStarted = true;
+        state.timerId = setInterval(() => {
+          state.remainingSeconds--; $('warmupTimer').textContent = formatTime(state.remainingSeconds);
+          if (state.remainingSeconds <= 5) $('warmupTimer').classList.add('low');
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId); $('warmupInput').disabled = true;
+            $('skipWarmupBtn').style.display = 'none'; $('proceedExamBtn').style.display = 'inline-flex';
+            triggerFeedback('go'); showToast('زمان گرم‌کردن تمام شد!');
+          }
+        }, 1000);
+      }
+    });
+    $('skipWarmupBtn').addEventListener('click', () => { clearInterval(state.timerId); startExamPhase(); });
+    $('proceedExamBtn').addEventListener('click', () => { clearInterval(state.timerId); startExamPhase(); });
+
+    // مسابقه اصلی
+    const audioPlayer = $('examAudioPlayer');
+    $('audioTestBtn').addEventListener('click', () => { triggerFeedback('test'); showToast('🔊 صدای تست پخش شد! اگر شنیدید، آماده شروع هستید.'); });
+    $('toggleLiveStatsInExam').addEventListener('click', () => { state.showLiveStats = !state.showLiveStats; $('liveMetricsStrip').style.display = state.showLiveStats ? 'flex' : 'none'; });
+    $('exitZenBtn').addEventListener('click', () => { document.body.classList.remove('zen-active'); $('exitZenBtn').style.display = 'none'; });
+
+    function startCountdownTimer() {
+      if (state.timerStarted) return;
+      state.timerStarted = true;
+      state.startTimestamp = Date.now();
+      // قفل دکمه «ثبت نهایی زودهنگام» در مسابقه رسمی زمان‌دار (لایه ۵)
+      if (state.runType === 'official' && !state.completionMode) {
+        $('finishExamBtn').disabled = true;
+        $('finishExamBtn').textContent = state.mode === 'audio'
+          ? '⏳ منتظر پایان پخش صوت...'
+          : '⏳ ثبت خودکار پس از پایان زمان (یا تکمیل متن)';
+      } else {
+        $('finishExamBtn').disabled = false;
+        $('finishExamBtn').textContent = 'ثبت نهایی و مشاهده کارنامه';
+      }
+      if (state.zenEnabled) { document.body.classList.add('zen-active'); $('exitZenBtn').style.display = 'inline-flex'; }
+      startGhostPacer();
+
+      let elapsedSec = 0;
+      const sampleStep = (!state.completionMode && state.duration <= 45) ? 5 : 10;
+
+      state.timerId = setInterval(() => {
+        elapsedSec++;
+        if (state.completionMode) {
+          state.elapsedCountUp = elapsedSec;
+          $('examTimer').textContent = formatTime(elapsedSec);
+        } else {
+          state.remainingSeconds--;
+          $('examTimer').textContent = formatTime(state.remainingSeconds);
+        }
+
+        const norm = normalizeBaseNoPenalty($('examInput').value);
+        const wCount = norm ? norm.split(' ').length : 0;
+        const mins = Math.max(elapsedSec, 1) / 60;
+        const curCpm = Math.round(norm.length / mins), curWpm = Math.round(curCpm / 5);
+        $('liveWpmPill').textContent = `${toPersianDigits(curWpm)} WPM`;
+        $('liveCpmPill').textContent = `${toPersianDigits(curCpm)} CPM`;
+
+        if (elapsedSec % sampleStep === 0 || (!state.completionMode && state.remainingSeconds <= 0)) {
+          state.speedTimeline.push({ sec: elapsedSec, wpm: curWpm });
+        }
+
+        if (!state.completionMode) {
+          if (state.remainingSeconds <= 10 && state.remainingSeconds > 0) { $('examTimer').classList.add('low'); triggerFeedback('tick'); }
+          if (state.remainingSeconds <= 0) { triggerFeedback('go'); finishExam(true); }
+        }
+      }, 1000);
+    }
+
+    function startExamPhase() {
+      clearInterval(state.timerId); clearInterval(state.ghostTimerId);
+      state.timerStarted = false; state.examFinished = false; state.audioPlayed = false; state.audioCountingDown = false;
+      state.startTimestamp = null; state.remainingSeconds = state.duration; state.elapsedCountUp = 0;
+      state.audioSpeed = 1; state.speedTimeline = []; state.wordTimestamps = []; state.lastWordCountForRhythm = 0;
+      state.tabSwitchCount = 0; state.burstInsertCount = 0; state.lastInputLength = 0;
+      state.lastValidInputValue = ''; state.lastInputTime = 0; state.lastWordBurstTime = 0;
+      state.burstTimestamps = []; state.hardwareKeyStreak = 0; state.physicalKeyboardDetected = false;
+      state.physicalKeyboardViolations = 0; state.voiceMicHijackCount = 0; state.lastErrorCount = 0;
+      updateMaxViewportHeight();
+
+      $('examUserLabel').textContent = state.groupTag ? `${state.name} (${state.groupTag})` : state.name;
+      $('examModeLabel').textContent = `${state.runType === 'practice' ? '🎯 تمرین' : '🏆 رسمی'} • ${state.mode === 'text' ? '📄' : '🎧'} ${state.activeTitle}`;
+      $('examTimer').textContent = state.completionMode ? '00:00' : formatTime(state.duration);
+      $('examTimer').classList.remove('low');
+      $('liveMetricsStrip').style.display = state.showLiveStats ? 'flex' : 'none';
+      $('liveWpmPill').textContent = '۰ WPM'; $('liveCpmPill').textContent = '۰ CPM';
+      $('examProgressFill').style.width = '0%'; $('progressPctLabel').textContent = 'پیشرفت: ۰٪';
+      $('examInput').value = ''; $('finishExamBtn').disabled = true; $('finishExamBtn').textContent = 'ثبت نهایی و مشاهده کارنامه';
+      $('liveWordCount').textContent = 'کلمات: ۰ | کاراکترها: ۰';
+      $('examRefBox').classList.toggle('focus-mode', state.focusLine);
+      updateAntiCheatHint();
+
+      document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.speed === '1'));
+
+      if (state.mode === 'text') {
+        $('examInlineWrap').style.display = 'block';
+        $('examInlineWrap').classList.remove('has-error');
+        $('examErrorToast').classList.remove('show');
+        $('examTypedPreview').textContent = 'آماده...';
+        $('examTypedPreview').classList.remove('err');
+        $('examAudioBox').style.display = 'none';
+        $('examInput').classList.add('hidden-inline-input');
+        $('examInput').disabled = false;
+        renderReferenceWords($('examRefBox'), state.referenceText);
+        updateLiveHighlight($('examRefBox'), state.referenceText, '', true);
+        setTimeout(() => $('examInput').focus(), 120);
+      } else {
+        $('examInlineWrap').style.display = 'none';
+        $('examRefBox').innerHTML = '';
+        $('examAudioBox').style.display = 'flex'; $('audioCountdownBox').classList.remove('show');
+        $('examInput').classList.remove('hidden-inline-input');
+        $('examInput').disabled = true; $('examInput').placeholder = 'ابتدا دکمه «پخش صوت» را بزنید...';
+        audioPlayer.pause(); audioPlayer.src = state.activeAudioSrc; audioPlayer.playbackRate = 1; audioPlayer.load();
+        $('playAudioOnceBtn').disabled = false; $('playAudioOnceBtn').textContent = '▶️ شمارش معکوس و پخش';
+        $('audioStatusText').textContent = 'آماده پخش (تک‌باره)'; $('audioTimeLabel').textContent = '00:00 / 00:00';
+        $('audioProgressFill').style.width = '0%';
+      }
+
+      switchView('view-exam', state.runType === 'practice' ? 'تمرین آزاد' : 'مسابقه رسمی', 'exam');
+    }
+
+    document.querySelectorAll('.speed-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); state.audioSpeed = parseFloat(btn.dataset.speed); audioPlayer.playbackRate = state.audioSpeed;
+      });
+    });
+
+    $('playAudioOnceBtn').addEventListener('click', () => {
+      if (state.audioPlayed || state.audioCountingDown || state.examFinished) return;
+      state.audioCountingDown = true; $('playAudioOnceBtn').disabled = true; $('playAudioOnceBtn').textContent = '⏳ آماده باشید...';
+      const box = $('audioCountdownBox'); let count = 3;
+      box.textContent = toPersianDigits(count); box.classList.add('show'); triggerFeedback('tick');
+      const cd = setInterval(() => {
+        count--;
+        if (count > 0) { box.textContent = toPersianDigits(count); triggerFeedback('tick'); }
+        else {
+          clearInterval(cd); box.classList.remove('show'); triggerFeedback('go');
+          audioPlayer.playbackRate = state.audioSpeed;
+          audioPlayer.play().then(() => {
+            state.audioPlayed = true; state.audioCountingDown = false;
+            $('playAudioOnceBtn').textContent = '🔊 در حال پخش...'; $('audioStatusText').textContent = 'در حال پخش';
+            $('examInput').disabled = false; $('examInput').placeholder = 'متن صوت را اینجا تایپ کنید...'; $('examInput').focus();
+            startCountdownTimer();
+          }).catch(() => {
+            state.audioCountingDown = false; $('playAudioOnceBtn').disabled = false;
+            $('playAudioOnceBtn').textContent = '▶️ تلاش مجدد'; showToast('خطا در پخش صوت!');
+          });
+        }
+      }, 1000);
+    });
+
+    audioPlayer.addEventListener('pause', () => { if (state.mode === 'audio' && state.audioPlayed && !audioPlayer.ended && !state.examFinished) audioPlayer.play().catch(() => {}); });
+    audioPlayer.addEventListener('loadedmetadata', () => { $('audioTimeLabel').textContent = `00:00 / ${formatTime(audioPlayer.duration)}`; });
+    audioPlayer.addEventListener('timeupdate', () => {
+      const dur = audioPlayer.duration || 0, cur = audioPlayer.currentTime || 0;
+      $('audioTimeLabel').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (dur > 0) { const pct = Math.min(100, (cur / dur) * 100); $('audioProgressFill').style.width = pct + '%'; $('examProgressFill').style.width = pct + '%'; $('progressPctLabel').textContent = `پخش صوت: ${toPersianDigits(Math.round(pct))}٪`; }
+    });
+    audioPlayer.addEventListener('ended', () => {
+      $('playAudioOnceBtn').disabled = true;
+      $('playAudioOnceBtn').textContent = '🔒 پخش تمام شد';
+      $('audioStatusText').textContent = 'پخش کامل شد';
+      $('audioProgressFill').style.width = '100%';
+      if (!state.examFinished && state.timerStarted) {
+        $('finishExamBtn').disabled = false;
+        $('finishExamBtn').textContent = 'ثبت نهایی و مشاهده کارنامه';
+      }
+    });
+
+    $('examInput').addEventListener('input', (e) => {
+      const now = Date.now();
+
+      // مسدودسازی ادامه تایپ در صورت تشخیص کیبورد فیزیکی در مسابقه رسمی
+      if (state.runType === 'official' && state.physicalKeyboardDetected) {
+        e.target.value = state.lastValidInputValue;
+        killImeSession(e.target);
+        triggerFeedback('error');
+        showToast('⌨️ اتصال کیبورد فیزیکی در مسابقه رسمی غیرمجاز است!');
+        return;
+      }
+
+      if (!inspectVoiceTypingAttempt(e.target, true, now)) return;
+
+      const val = e.target.value;
+      state.lastInputLength = val.length;
+      state.lastInputTime = now;
+
+      const norm = normalizeBaseNoPenalty(val);
+      const wordCount = norm ? norm.split(' ').length : 0;
+      if (wordCount > state.lastWordCountForRhythm) { state.wordTimestamps.push(now); state.lastWordCountForRhythm = wordCount; }
+      $('liveWordCount').textContent = `کلمات: ${toPersianDigits(wordCount)} | کاراکترها: ${toPersianDigits(norm.length)}`;
+      if (state.mode === 'text') {
+        updateLiveHighlight($('examRefBox'), state.referenceText, val, true);
+        if (!state.timerStarted && val.length > 0) startCountdownTimer();
+      }
+    });
+
+    $('finishExamBtn').addEventListener('click', () => finishExam(false));
+
+    // =========================================================================
+    // ۷. پایان آزمون، تحلیل‌ها، تمرین هوشمند غلط‌ها و دستیار AI
+    // =========================================================================
+    function renderDiffAndGuides(res) {
+      const diffEl = $('diffContainer'), misEl = $('mistakesList');
+      const mistakes = [];
+      diffEl.innerHTML = res.diffOps.map((op) => {
+        if (op.type === 'ok') return `<span class="diff-ok">${escapeHtml(op.word)}</span>`;
+        if (op.type === 'sub') { mistakes.push({ wrong: op.actual, right: op.expected }); return `<span class="diff-err" title="صحیح: ${escapeHtml(op.expected)}">${escapeHtml(op.actual)}</span>`; }
+        if (op.type === 'extra') { mistakes.push({ wrong: op.actual, right: '(اضافه)' }); return `<span class="diff-err">${escapeHtml(op.actual)}</span>`; }
+        return `<span class="diff-miss">${escapeHtml(op.expected)}</span>`;
+      }).join(' ');
+
+      state.lastMistakeWords = [...new Set(mistakes.filter((m) => m.right !== '(اضافه)').map((m) => m.right))];
+      $('smartDrillBtn').style.display = state.lastMistakeWords.length >= 2 ? 'inline-flex' : 'none';
+
+      misEl.innerHTML = mistakes.length
+        ? mistakes.slice(0, 20).map((m) => `<span class="mistake-chip"><span class="wrong">${escapeHtml(m.wrong)}</span> ← <span class="right">${escapeHtml(m.right)}</span></span>`).join('')
+        : '<span style="font-size:0.82rem; color:var(--success); font-weight:700;">🎉 فوق‌العاده! هیچ کلمه غلطی ثبت نشد.</span>';
+
+      if (res.charMistakes.length) {
+        $('charMistakeWrap').style.display = 'block';
+        $('charMistakeList').innerHTML = res.charMistakes.map(([k, c]) => `<span class="char-chip">${escapeHtml(k)} × ${toPersianDigits(c)}</span>`).join('');
+      } else $('charMistakeWrap').style.display = 'none';
+
+      if (res.zwnjGuide.length) {
+        $('zwnjGuideWrap').style.display = 'block';
+        $('zwnjGuideList').innerHTML = res.zwnjGuide.map((z) => `<span class="zwnj-chip ${z.matched ? 'ok' : 'miss'}">${z.matched ? '✓' : '•'} ${escapeHtml(z.word)}</span>`).join('');
+      } else $('zwnjGuideWrap').style.display = 'none';
+    }
+
+    // تمرین هوشمند ۳۰ ثانیه‌ای روی کلمات غلط‌شده
+    $('smartDrillBtn').addEventListener('click', () => {
+      if (!state.lastMistakeWords.length) return;
+      const drillWords = [];
+      for (let i = 0; i < 4; i++) {
+        const shuffled = [...state.lastMistakeWords].sort(() => Math.random() - 0.5);
+        drillWords.push(...shuffled);
+      }
+      state.runType = 'practice';
+      state.mode = 'text';
+      state.completionMode = false;
+      state.duration = 30;
+      state.referenceText = drillWords.join(' ');
+      state.activeTitle = 'تمرین هوشمند کلمات غلط‌شده';
+      startExamPhase();
+      showToast('🎯 تمرین ۳۰ ثانیه‌ای اختصاصی روی کلمات غلط شما شروع شد!');
+    });
+
+    function drawLineChart(canvasId, points, labelFn) {
+      const canvas = $(canvasId); const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height; ctx.clearRect(0, 0, W, H);
+      const isDark = document.body.classList.contains('dark');
+      const pts = points.length >= 2 ? points : [{ label: 'شروع', val: 0 }, { label: 'پایان', val: points[0]?.val || 0 }];
+      const maxVal = Math.max(20, ...pts.map((p) => p.val)) * 1.15;
+      const padL = 42, padR = 18, padT = 16, padB = 28, plotW = W - padL - padR, plotH = H - padT - padB;
+
+      ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.18)' : 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1;
+      ctx.font = '12px Vazirmatn, Tahoma'; ctx.fillStyle = isDark ? '#94a3b8' : '#64748b'; ctx.textAlign = 'right';
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(toPersianDigits(Math.round(maxVal * (1 - i / 3))), padL - 6, y + 4);
+      }
+
+      const coords = pts.map((p, idx) => ({
+        x: padL + (plotW * idx) / Math.max(1, pts.length - 1),
+        y: padT + plotH * (1 - p.val / maxVal), label: labelFn(p, idx)
+      }));
+
+      ctx.beginPath(); coords.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+      ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 3; ctx.stroke();
+
+      ctx.lineTo(coords[coords.length - 1].x, padT + plotH); ctx.lineTo(coords[0].x, padT + plotH); ctx.closePath();
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, 'rgba(59,130,246,0.28)'); grad.addColorStop(1, 'rgba(59,130,246,0.01)');
+      ctx.fillStyle = grad; ctx.fill();
+
+      ctx.textAlign = 'center';
+      coords.forEach((c) => {
+        ctx.beginPath(); ctx.arc(c.x, c.y, 4, 0, Math.PI * 2); ctx.fillStyle = '#0f766e'; ctx.fill();
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b'; ctx.fillText(c.label, c.x, H - 8);
+      });
+    }
+
+    function finishExam(timeExpired) {
+      if (state.examFinished) return;
+      state.examFinished = true;
+      clearInterval(state.timerId); clearInterval(state.ghostTimerId);
+      $('examInput').disabled = true; $('finishExamBtn').disabled = true;
+      if (state.mode === 'audio') audioPlayer.pause();
+      releaseMicLock();
+
+      const elapsedSeconds = (!state.completionMode && timeExpired)
+        ? state.duration
+        : Math.max(1, Math.round((Date.now() - (state.startTimestamp || Date.now())) / 1000));
+
+      const res = evaluateTyping(state.referenceText, $('examInput').value, elapsedSeconds);
+      if (!state.speedTimeline.length || state.speedTimeline[state.speedTimeline.length - 1].sec < elapsedSeconds) {
+        state.speedTimeline.push({ sec: elapsedSeconds, wpm: Math.round(res.netWpm) });
+      }
+
+      const clean = state.tabSwitchCount === 0 && state.burstInsertCount === 0 && !state.physicalKeyboardDetected && state.voiceMicHijackCount === 0;
+      let antiCheatText = state.micLockDenied ? '⚠️ قفل میکروفون تایید نشد' : '✅ تاییدشده (بدون تخلف)';
+      if (state.physicalKeyboardDetected) {
+        antiCheatText = '🚫 کیبورد فیزیکی (OTG/بلوتوث) شناسایی شد — نامعتبر';
+      } else if (state.voiceMicHijackCount > 0) {
+        antiCheatText = `🚫 فعال‌سازی میکروفون (تایپ صوتی) شناسایی شد (${toPersianDigits(state.voiceMicHijackCount)} بار)`;
+      } else if (!clean) {
+        antiCheatText = `⚠️ ${toPersianDigits(state.tabSwitchCount)} خروج تب / ${toPersianDigits(state.burstInsertCount)} تلاش تایپ صوتی (مسدود شد)`;
+      } else if (res.accuracyPercent < 80) {
+        antiCheatText = '⚠️ دقت زیر کف ۸۰٪ (جریمه دقت اعمال شد)';
+      }
+
+      const entry = {
+        action: 'submitResult', appVersion: APP_VERSION, id: Date.now(), dayKey: new Date().toISOString().slice(0, 10),
+        eventTitle: state.eventTitle, runType: state.runType, name: state.name, groupTag: state.groupTag || '',
+        mode: state.mode, modeLabel: `${state.mode === 'text' ? 'متنی' : 'صوتی'} (${state.activeTitle})`,
+        selectedDuration: state.completionMode ? elapsedSeconds : state.duration,
+        elapsedSeconds, netWpm: Number(res.netWpm.toFixed(1)), netCpm: Math.round(res.netCpm),
+        accuracy: Number(res.accuracyPercent.toFixed(1)), consistency: res.consistency,
+        errors: res.wordErrors, correctWords: res.correctWords, totalTypedWords: res.totalTypedWords,
+        editDistance: res.editDistance, baseScore: Number(res.baseScore.toFixed(1)),
+        styleBonus: res.styleBonus, styleBonusPct: res.styleBonusPct, styleRatio: res.styleRatio,
+        durationMult: res.durationMult, coveragePct: res.coveragePct,
+        finalScore: state.physicalKeyboardDetected ? 0 : Number(res.finalScore.toFixed(1)),
+        antiCheat: antiCheatText, dateStr: new Date().toLocaleString('fa-IR')
+      };
+      entry.badges = computeBadges(entry);
+      entry.verifyCode = generateVerifyCode(entry);
+
+      // Personal Best & Confetti
+      const prevRecords = getLocalLeaderboard().filter((r) => r.name === entry.name);
+      const pbBanner = $('personalBestBanner');
+      let celebrate = !state.physicalKeyboardDetected && entry.accuracy >= 98 && entry.totalTypedWords >= 10;
+      if (!state.physicalKeyboardDetected && prevRecords.length > 0) {
+        const bestPrev = Math.max(...prevRecords.map((r) => r.finalScore));
+        if (entry.finalScore > bestPrev) {
+          celebrate = true;
+          pbBanner.style.display = 'block';
+          pbBanner.textContent = `🎉 رکورد جدید شخصی! ${(entry.finalScore - bestPrev).toFixed(1)} امتیاز بهتر از بهترین رکورد قبلی شما!`;
+        } else pbBanner.style.display = 'none';
+      } else pbBanner.style.display = 'none';
+
+      state.lastResultEntry = entry;
+      if (!state.physicalKeyboardDetected) saveToLocalLeaderboard(entry);
+
+      if (state.runType === 'official') {
+        if (state.physicalKeyboardDetected) {
+          $('sheetSyncBox').className = 'notice-banner sync-err';
+          $('sheetSyncStatus').textContent = '🚫 به دلیل تشخیص کیبورد فیزیکی (OTG/بلوتوث)، این رکورد در جدول رسمی گوگل شیت ثبت نشد.';
+          $('retrySyncBtn').style.display = 'none';
+        } else {
+          sendResultToGoogleSheet(entry);
+        }
+      } else {
+        $('sheetSyncBox').className = 'notice-banner';
+        $('sheetSyncStatus').textContent = '🎯 حالت تمرین آزاد: رکورد فقط در دستگاه شما ذخیره شد.';
+        $('retrySyncBtn').style.display = 'none';
+      }
+
+      // دکمه تحلیل هوش مصنوعی فقط اگر کلید Gemini در پنل مدیریت تنظیم شده باشد نمایش داده می‌شود
+      const hasAi = Boolean(localStorage.getItem(KEYS.GEMINI_KEY));
+      $('aiAnalyzeBtn').style.display = hasAi ? 'inline-flex' : 'none';
+      $('aiFeedbackBox').style.display = 'none'; $('aiFeedbackBox').textContent = '';
+
+      $('currentResultWrap').style.display = 'flex';
+      $('resEventName').textContent = entry.eventTitle;
+      $('resFinalScore').textContent = toPersianDigits(entry.finalScore.toFixed(1));
+      $('resBadgesWrap').innerHTML = entry.badges.map((b) => `<span class="badge-chip">${b}</span>`).join('');
+      $('resVerifyCode').textContent = `کد تایید: ${entry.verifyCode}`;
+
+      $('resNetWpm').textContent = toPersianDigits(entry.netWpm.toFixed(1));
+      $('resNetCpm').textContent = toPersianDigits(entry.netCpm);
+      $('resAccuracy').textContent = `${toPersianDigits(entry.accuracy.toFixed(1))}٪`;
+      $('resConsistency').textContent = `${toPersianDigits(entry.consistency)}٪`;
+      $('resBonusVal').textContent = `+${toPersianDigits(entry.styleBonus.toFixed(1))}`;
+      $('resErrors').textContent = toPersianDigits(entry.errors);
+
+      $('resName').textContent = entry.groupTag ? `${entry.name} (${entry.groupTag})` : entry.name;
+      $('resMode').textContent = `${entry.runType === 'practice' ? 'تمرین' : 'رسمی'} • ${entry.modeLabel}`;
+      $('resDurationInfo').textContent = state.completionMode ? `تکمیل متن در ${toPersianDigits(entry.elapsedSeconds)}ث` : `${toPersianDigits(entry.selectedDuration)}ث / ${toPersianDigits(entry.elapsedSeconds)}ث`;
+      $('resWordsSummary').textContent = `${toPersianDigits(entry.correctWords)} از ${toPersianDigits(entry.totalTypedWords)} کلمه`;
+      $('resStyleDetails').textContent = entry.mode === 'audio'
+        ? `پوشش صوت ${toPersianDigits(entry.coveragePct)}٪ | پایه ${toPersianDigits(entry.baseScore.toFixed(1))} | نگارش +${toPersianDigits(entry.styleBonusPct)}٪`
+        : `پایه ${toPersianDigits(entry.baseScore.toFixed(1))} (×${toPersianDigits(entry.durationMult)}) | نگارش +${toPersianDigits(entry.styleBonus.toFixed(1))} (+${toPersianDigits(entry.styleBonusPct)}٪)`;
+      $('resAntiCheat').textContent = entry.antiCheat;
+
+      renderDiffAndGuides(res);
+      renderLeaderboard(entry.id);
+      switchView('view-result', 'کارنامه و تحلیل');
+      setTimeout(() => {
+        drawLineChart('speedChartCanvas', state.speedTimeline.map((p) => ({ val: p.wpm, sec: p.sec })), (p) => `${toPersianDigits(p.sec)}ث`);
+        if (celebrate) launchConfetti();
+      }, 80);
+    }
+
+    async function sendResultToGoogleSheet(entry) {
+      showSheetLoading();
+      const box = $('sheetSyncBox'), statusEl = $('sheetSyncStatus'), retryBtn = $('retrySyncBtn');
+      box.className = 'notice-banner'; statusEl.textContent = '⏳ در حال ثبت خودکار در گوگل شیت...'; retryBtn.style.display = 'none';
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(entry) });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          box.className = 'notice-banner sync-ok';
+          statusEl.textContent = '✅ نتیجه با موفقیت در گوگل شیت ثبت شد.';
+          loadDataFromSheet();
+        } else if (data.versionBlocked) {
+          box.className = 'notice-banner sync-err';
+          statusEl.textContent = '🚫 ' + (data.message || 'نسخه برنامه قدیمی است.');
+          retryBtn.style.display = 'none';
+          return;
+        } else {
+          throw new Error(data.message || 'خطای سرور');
+        }
+      } catch {
+        const q = getOfflineQueue();
+        if (!q.some((x) => x.verifyCode === entry.verifyCode)) { q.push(entry); setOfflineQueue(q); }
+        box.className = 'notice-banner sync-err'; statusEl.textContent = '⚠️ اینترنت قطع است؛ رکورد در صف آفلاین ذخیره شد.'; retryBtn.style.display = 'inline-block';
+      } finally {
+        hideSheetLoading();
+      }
+    }
+    $('retrySyncBtn').addEventListener('click', () => { if (state.lastResultEntry) sendResultToGoogleSheet(state.lastResultEntry); });
+
+    // =========================================================================
+    // ۸. اتصال اختیاری به هوش مصنوعی Gemini (تولید متن + تحلیل کارنامه)
+    // =========================================================================
+    async function callGeminiAPI(promptText) {
+      const key = localStorage.getItem(KEYS.GEMINI_KEY);
+      if (!key) throw new Error('کلید API تنظیم نشده است.');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'خطای ارتباط با Gemini');
+      return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+    }
+
+    $('aiGenerateTextBtn').addEventListener('click', async () => {
+      const topic = $('aiTopicInput').value.trim();
+      const diff = $('newTextDifficulty').value;
+      if (!localStorage.getItem(KEYS.GEMINI_KEY)) { showToast('ابتدا کلید API جمینای را در تب «تنظیمات و AI» وارد کنید.'); return; }
+      if (!topic) { showToast('موضوع متن را وارد کنید.'); return; }
+      $('aiGenerateTextBtn').disabled = true; $('aiGenerateTextBtn').textContent = '⏳...';
+      try {
+        const prompt = `یک متن استاندارد فارسی برای مسابقه تایپ با موضوع «${topic}» در سطح دشواری «${diff}» و حدود ۷۰ تا ۹۰ کلمه بنویس. نیم‌فاصله‌ها (مثل می‌شود، کتاب‌ها) و علائم نگارشی را دقیق رعایت کن. فقط خود متن را بدون هیچ توضیح اضافه یا عنوان بنویس.`;
+        const generated = await callGeminiAPI(prompt);
+        $('newTextTitle').value = topic;
+        $('newTextContent').value = generated;
+        showToast('✨ متن با موفقیت تولید شد! اکنون دکمه ذخیره را بزنید.');
+      } catch (err) {
+        showToast('خطا در تولید متن: ' + err.message);
+      } finally {
+        $('aiGenerateTextBtn').disabled = false; $('aiGenerateTextBtn').textContent = '✨ تولید';
+      }
+    });
+
+    $('aiAnalyzeBtn').addEventListener('click', async () => {
+      const e = state.lastResultEntry; if (!e) return;
+      $('aiAnalyzeBtn').disabled = true; $('aiAnalyzeBtn').textContent = '⏳ در حال تحلیل...';
+      try {
+        const prompt = `به عنوان مربی تایپ فارسی، عملکرد این شرکت‌کننده را در ۳ جمله کوتاه، کاربردی و انگیزشی به فارسی تحلیل کن:\nسرعت: ${e.netWpm} WPM (${e.netCpm} CPM)، دقت: ${e.accuracy}%، پایداری ریتم: ${e.consistency}%، امتیاز تشویقی نگارش: +${e.styleBonusPct}٪، کلمات غلط: ${state.lastMistakeWords.slice(0, 8).join('، ') || 'ندارد'}.`;
+        const feedback = await callGeminiAPI(prompt);
+        $('aiFeedbackBox').textContent = '🤖 تحلیل مربی هوشمند:\n' + feedback;
+        $('aiFeedbackBox').style.display = 'block';
+      } catch (err) {
+        showToast('خطا در تحلیل هوش مصنوعی: ' + err.message);
+      } finally {
+        $('aiAnalyzeBtn').disabled = false; $('aiAnalyzeBtn').textContent = '🤖 تحلیل هوشمند عملکرد با Gemini';
+      }
+    });
+
+    // =========================================================================
+    // ۹. خروجی متنی، کارت تصویری موبایل (1080x1350) و گواهی‌نامه افقی چاپ (1600x1130)
+    // =========================================================================
+    function buildTextReport(e) {
+      return [
+        `🏆 کارنامه رسمی ${e.eventTitle}`,
+        '━━━━━━━━━━━━━━━━━━',
+        `👤 شرکت‌کننده: ${e.name}${e.groupTag ? ` (${e.groupTag})` : ''}`,
+        `🎯 نوع: ${e.modeLabel}`,
+        `⏱ مدت: ${toPersianDigits(e.elapsedSeconds)} ثانیه`,
+        `⚡ سرعت کلمه: ${toPersianDigits(e.netWpm)} WPM`,
+        `⌨️ سرعت کاراکتر: ${toPersianDigits(e.netCpm)} CPM`,
+        `🎯 دقت: ${toPersianDigits(e.accuracy)}٪ | پایداری: ${toPersianDigits(e.consistency)}٪`,
+        `✨ امتیاز تشویقی نگارش: +${toPersianDigits(e.styleBonus)}`,
+        `❌ غلط‌ها: ${toPersianDigits(e.errors)}`,
+        `🎖 نشان‌ها: ${e.badges.join(' | ')}`,
+        '━━━━━━━━━━━━━━━━━━',
+        `🏅 امتیاز نهایی: ${toPersianDigits(e.finalScore)}`,
+        `🔐 کد تایید: ${e.verifyCode}`
+      ].join('\n');
+    }
+
+    async function copyTextReliably(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta); return ok;
+    }
+
+    $('shareTextBtn').addEventListener('click', async () => {
+      const e = state.lastResultEntry; if (!e) return;
+      const report = buildTextReport(e);
+      if (navigator.share) { try { await navigator.share({ title: e.eventTitle, text: report }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+      if (await copyTextReliably(report)) showToast('✅ گزارش متنی کپی شد!');
+      else { $('manualCopyTextarea').value = report; $('textShareModal').classList.add('open'); }
+    });
+    $('closeTextModalBtn').addEventListener('click', () => $('textShareModal').classList.remove('open'));
+    $('selectAndCopyBtn').addEventListener('click', async () => {
+      const ta = $('manualCopyTextarea'); ta.focus(); ta.select();
+      showToast((await copyTextReliably(ta.value)) ? '✅ کپی شد!' : 'متن انتخاب شد؛ Copy را بزنید.');
+    });
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    async function generateScorecardImage(e) {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const W = 1080, H = 1350; const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d'); ctx.direction = 'rtl';
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#0b132b'); bgGrad.addColorStop(0.55, '#132043'); bgGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+      drawRoundedRect(ctx, 40, 40, W - 80, H - 80, 34);
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)'; ctx.lineWidth = 3; ctx.stroke();
+
+      drawRoundedRect(ctx, W / 2 - 270, 82, 540, 58, 29);
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.15)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f3d27a'; ctx.font = '700 28px Vazirmatn, Tahoma';
+      ctx.fillText(e.eventTitle || 'مسابقه تایپ فارسی', W / 2, 121);
+
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 52px Vazirmatn, Tahoma';
+      ctx.fillText(e.groupTag ? `${e.name} (${e.groupTag})` : e.name, W / 2, 218);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '500 24px Vazirmatn, Tahoma';
+      ctx.fillText(`${e.modeLabel}  •  مدت: ${toPersianDigits(e.elapsedSeconds)} ثانیه`, W / 2, 266);
+
+      drawRoundedRect(ctx, 100, 310, W - 200, 275, 28);
+      const heroGrad = ctx.createLinearGradient(100, 310, W - 100, 585);
+      heroGrad.addColorStop(0, 'rgba(30, 58, 138, 0.55)'); heroGrad.addColorStop(1, 'rgba(15, 118, 110, 0.45)');
+      ctx.fillStyle = heroGrad; ctx.fill(); ctx.strokeStyle = 'rgba(243, 210, 122, 0.55)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 27px Vazirmatn, Tahoma'; ctx.fillText('امتیاز ترکیبی نهایی', W / 2, 362);
+      ctx.fillStyle = '#fbbf24'; ctx.font = '900 108px Vazirmatn, Tahoma'; ctx.fillText(toPersianDigits(e.finalScore.toFixed(1)), W / 2, 472);
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '600 23px Vazirmatn, Tahoma';
+      ctx.fillText(`امتیاز نگارش: +${toPersianDigits(e.styleBonus.toFixed(1))}   |   پایداری ریتم: ${toPersianDigits(e.consistency)}٪`, W / 2, 522);
+      ctx.fillStyle = '#f8fafc'; ctx.font = '600 22px Vazirmatn, Tahoma'; ctx.fillText(e.badges.slice(0, 3).join('   •   '), W / 2, 562);
+
+      const metrics = [
+        { label: 'سرعت (کلمه در دقیقه)', val: `${toPersianDigits(e.netWpm)} WPM`, color: '#38bdf8' },
+        { label: 'سرعت (کاراکتر در دقیقه)', val: `${toPersianDigits(e.netCpm)} CPM`, color: '#2dd4bf' },
+        { label: 'درصد دقت (Levenshtein)', val: `${toPersianDigits(e.accuracy)}٪`, color: '#4ade80' },
+        { label: 'تعداد غلط‌ها', val: `${toPersianDigits(e.errors)} خطا`, color: '#f87171' }
+      ];
+      const cardW = 420, cardH = 185, gap = 30, startX = (W - (cardW * 2 + gap)) / 2, startY = 625;
+      metrics.forEach((m, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const x = col === 0 ? startX + cardW + gap : startX, y = startY + row * (cardH + gap);
+        drawRoundedRect(ctx, x, y, cardW, cardH, 22);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill(); ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = m.color; ctx.font = '800 46px Vazirmatn, Tahoma'; ctx.fillText(m.val, x + cardW / 2, y + 92);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '500 23px Vazirmatn, Tahoma'; ctx.fillText(m.label, x + cardW / 2, y + 145);
+      });
+
+      drawRoundedRect(ctx, 100, 1080, W - 200, 155, 22);
+      ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.fill(); ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#f3d27a'; ctx.font = '700 28px Vazirmatn, Tahoma'; ctx.fillText(`کد تایید اصالت:  ${e.verifyCode}`, W / 2, 1134);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '500 22px Vazirmatn, Tahoma'; ctx.fillText(`وضعیت اصالت: ${e.antiCheat}`, W / 2, 1178);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '400 21px Vazirmatn, Tahoma'; ctx.fillText(`تاریخ ثبت: ${e.dateStr}`, W / 2, 1216);
+
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    // گواهی‌نامه افقی قابل چاپ (ابعاد A4 افقی 1600x1130)
+    async function generatePrintableCertificate(e) {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const W = 1600, H = 1130; const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d'); ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#fdfbf7'; ctx.fillRect(0, 0, W, H);
+      // کادر دوتایی سرمه‌ای و طلایی
+      ctx.strokeStyle = '#162447'; ctx.lineWidth = 16; ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.strokeStyle = '#c59b43'; ctx.lineWidth = 4; ctx.strokeRect(60, 60, W - 120, H - 120);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#c59b43'; ctx.font = '700 32px Vazirmatn, Tahoma';
+      ctx.fillText(e.eventTitle || 'مسابقه تایپ فارسی', W / 2, 155);
+
+      ctx.fillStyle = '#162447'; ctx.font = '900 64px Vazirmatn, Tahoma';
+      ctx.fillText('گواهی‌نامه مهارت تایپ فارسی', W / 2, 245);
+
+      ctx.strokeStyle = '#c59b43'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 240, 275); ctx.lineTo(W / 2 + 240, 275); ctx.stroke();
+
+      ctx.fillStyle = '#334155'; ctx.font = '500 30px Vazirmatn, Tahoma';
+      ctx.fillText('بدین‌وسیله گواهی می‌شود که جناب / سرکار', W / 2, 355);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 62px Vazirmatn, Tahoma';
+      ctx.fillText(e.name, W / 2, 445);
+
+      if (e.groupTag) {
+        ctx.fillStyle = '#0f766e'; ctx.font = '700 28px Vazirmatn, Tahoma';
+        ctx.fillText(`گروه / واحد: ${e.groupTag}`, W / 2, 500);
+      }
+
+      ctx.fillStyle = '#334155'; ctx.font = '500 28px Vazirmatn, Tahoma';
+      ctx.fillText(`در بخش «${e.modeLabel}» با موفقیت شرکت نموده و نتایج زیر را کسب کرده است:`, W / 2, 575);
+
+      // جدول افقی ۴ ستونه شاخص‌ها
+      const cols = [
+        { k: 'امتیاز نهایی', v: toPersianDigits(e.finalScore.toFixed(1)), c: '#b45309' },
+        { k: 'سرعت (WPM)', v: toPersianDigits(e.netWpm), c: '#1d4ed8' },
+        { k: 'سرعت (CPM)', v: toPersianDigits(e.netCpm), c: '#0f766e' },
+        { k: 'درصد دقت', v: `${toPersianDigits(e.accuracy)}٪`, c: '#15803d' }
+      ];
+      const boxW = 300, boxH = 150, gap = 36, startX = (W - (boxW * 4 + gap * 3)) / 2, y = 635;
+      cols.forEach((item, idx) => {
+        const x = startX + (3 - idx) * (boxW + gap);
+        drawRoundedRect(ctx, x, y, boxW, boxH, 16);
+        ctx.fillStyle = '#f8f5ee'; ctx.fill(); ctx.strokeStyle = '#d8ccb8'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = item.c; ctx.font = '800 46px Vazirmatn, Tahoma'; ctx.fillText(item.v, x + boxW / 2, y + 78);
+        ctx.fillStyle = '#475569'; ctx.font = '600 22px Vazirmatn, Tahoma'; ctx.fillText(item.k, x + boxW / 2, y + 125);
+      });
+
+      ctx.fillStyle = '#0f766e'; ctx.font = '700 25px Vazirmatn, Tahoma';
+      ctx.fillText(`نشان‌های افتخار: ${e.badges.join('  •  ')}`, W / 2, 855);
+
+      // فوتر امضا و کد تایید
+      ctx.fillStyle = '#475569'; ctx.font = '600 24px Vazirmatn, Tahoma';
+      ctx.fillText(`کد تایید اصالت: ${e.verifyCode}     |     تاریخ صدور: ${e.dateStr}`, W / 2, 975);
+
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    async function openImageModal(generatorFn, title, filename) {
+      const e = state.lastResultEntry; if (!e) return;
+      showToast('در حال طراحی تصویر...');
+      const blob = await generatorFn(e);
+      if (!blob) { showToast('خطا در ساخت تصویر.'); return; }
+      if (state.lastImageUrl) URL.revokeObjectURL(state.lastImageUrl);
+      state.lastImageBlob = blob; state.lastImageUrl = URL.createObjectURL(blob); state.lastImageFilename = filename;
+      $('imageModalTitle').textContent = title;
+      $('resultCardPreview').src = state.lastImageUrl;
+      pushNavState('imageShareModal'); $('imageShareModal').classList.add('open');
+    }
+
+    $('shareImageBtn').addEventListener('click', () => openImageModal(generateScorecardImage, '🖼️ کارت تصویری رکورد', `typing-card-${state.lastResultEntry?.verifyCode}.png`));
+    $('printCertBtn').addEventListener('click', () => openImageModal(generatePrintableCertificate, '📜 گواهی‌نامه افقی قابل چاپ', `certificate-${state.lastResultEntry?.verifyCode}.png`));
+    $('closeImageModalBtn').addEventListener('click', () => $('imageShareModal').classList.remove('open'));
+
+    $('nativeShareImgBtn').addEventListener('click', async () => {
+      if (!state.lastImageBlob || !state.lastResultEntry) return;
+      const file = new File([state.lastImageBlob], state.lastImageFilename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: state.lastResultEntry.eventTitle }); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
+      }
+      downloadCurrentImage(); showToast('تصویر ذخیره شد؛ آن را از گالری ارسال کنید.');
+    });
+
+    function downloadCurrentImage() {
+      if (!state.lastImageUrl) return;
+      const a = document.createElement('a'); a.href = state.lastImageUrl; a.download = state.lastImageFilename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    $('downloadImgBtn').addEventListener('click', () => { downloadCurrentImage(); showToast('✅ تصویر ذخیره شد.'); });
+
+    // =========================================================================
+    // ۱۰. پروفایل رشد شخصی (Streak + نمودار ۱۰ آزمون اخیر)
+    // =========================================================================
+    $('openProfileBtn').addEventListener('click', () => {
+      const list = getLocalLeaderboard().sort((a, b) => a.id - b.id);
+      const uniqueDays = [...new Set(list.map((r) => r.dayKey).filter(Boolean))].sort().reverse();
+      let streak = 0;
+      if (uniqueDays.length) {
+        const cur = new Date();
+        for (let i = 0; i < 60; i++) {
+          const key = cur.toISOString().slice(0, 10);
+          if (uniqueDays.includes(key)) { streak++; cur.setDate(cur.getDate() - 1); }
+          else if (i === 0) { cur.setDate(cur.getDate() - 1); } // اگر امروز هنوز تمرین نکرده، دیروز را چک کن
+          else break;
+        }
+      }
+      $('profStreak').textContent = `${toPersianDigits(streak)} روز`;
+      $('profTotalRuns').textContent = toPersianDigits(list.length);
+      $('profBestWpm').textContent = list.length ? toPersianDigits(Math.max(...list.map((r) => r.netWpm))) : '۰';
+      pushNavState('profileModal'); $('profileModal').classList.add('open');
+      const last10 = list.slice(-10).map((r, i) => ({ val: r.netWpm, idx: i + 1 }));
+      setTimeout(() => drawLineChart('profileTrendCanvas', last10, (p, idx) => `#${toPersianDigits(idx + 1)}`), 50);
+    });
+    $('closeProfileModalBtn').addEventListener('click', () => $('profileModal').classList.remove('open'));
+
+    // =========================================================================
+    // ۱۱. جدول رتبه‌بندی (سراسری + محلی + گروه‌ها) و اکسل CSV
+    // =========================================================================
+    function getLocalLeaderboard() { try { return JSON.parse(localStorage.getItem(KEYS.LOCAL_LB) || '[]'); } catch { return []; } }
+    function saveToLocalLeaderboard(entry) {
+      const list = getLocalLeaderboard(); list.push(entry);
+      list.sort((a, b) => b.finalScore - a.finalScore || b.accuracy - a.accuracy);
+      localStorage.setItem(KEYS.LOCAL_LB, JSON.stringify(list));
+    }
+
+    document.querySelectorAll('[data-lb-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lb-src]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); state.lbSource = btn.dataset.lbSrc;
+        $('lbModeFilterRow').style.display = state.lbSource === 'groups' ? 'none' : 'flex';
+        renderLeaderboard(state.lastResultEntry?.id);
+      });
+    });
+
+    document.querySelectorAll('[data-lb-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lb-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active'); state.lbFilter = btn.dataset.lbFilter; renderLeaderboard(state.lastResultEntry?.id);
+      });
+    });
+
+    function renderLeaderboard(highlightId = null) {
+      const container = $('leaderboardContainer');
+      const medals = ['🥇', '🥈', '🥉'];
+      const TOP_LIMIT = 10;
+
+      if (state.lbSource === 'groups') {
+        const all = getLocalLeaderboard().filter((r) => r.groupTag);
+        if (!all.length) { container.innerHTML = '<div class="empty-lb">هنوز رکوردی با نام گروه ثبت نشده است.</div>'; return; }
+        const map = {};
+        all.forEach((r) => {
+          if (!map[r.groupTag]) map[r.groupTag] = { name: r.groupTag, count: 0, sumScore: 0, sumWpm: 0 };
+          map[r.groupTag].count++; map[r.groupTag].sumScore += r.finalScore; map[r.groupTag].sumWpm += r.netWpm;
+        });
+        const groups = Object.values(map).map((g) => ({
+          name: g.name, count: g.count, avgWpm: (g.sumWpm / g.count).toFixed(1), avgScore: (g.sumScore / g.count).toFixed(1)
+        })).sort((a, b) => Number(b.avgScore) - Number(a.avgScore));
+
+        const myGroup = (state.groupTag || $('groupTagInput')?.value.trim() || '').trim();
+        const myGroupIdx = myGroup ? groups.findIndex((g) => g.name === myGroup) : -1;
+        const visibleGroups = groups.slice(0, TOP_LIMIT).map((g, idx) => ({ g, idx, isMine: idx === myGroupIdx }));
+
+        let rowsHtml = visibleGroups.map(({ g, idx, isMine }) => `
+          <tr class="${isMine ? 'current-row' : ''}">
+            <td>${idx < 3 ? medals[idx] : toPersianDigits(idx + 1)}</td>
+            <td class="name-col">${escapeHtml(g.name)}${isMine ? '<span class="lb-you-tag">گروه شما</span>' : ''}</td>
+            <td>${toPersianDigits(g.count)}</td>
+            <td>${toPersianDigits(g.avgWpm)}</td>
+            <td><strong>${toPersianDigits(g.avgScore)}</strong></td>
+          </tr>
+        `).join('');
+
+        if (myGroupIdx >= TOP_LIMIT) {
+          const g = groups[myGroupIdx];
+          rowsHtml += `<tr class="lb-ellipsis-row"><td colspan="5">•••</td></tr>`;
+          rowsHtml += `
+            <tr class="current-row">
+              <td>${toPersianDigits(myGroupIdx + 1)}</td>
+              <td class="name-col">${escapeHtml(g.name)}<span class="lb-you-tag">گروه شما</span></td>
+              <td>${toPersianDigits(g.count)}</td>
+              <td>${toPersianDigits(g.avgWpm)}</td>
+              <td><strong>${toPersianDigits(g.avgScore)}</strong></td>
+            </tr>
+          `;
+        }
+
+        const foot = groups.length > TOP_LIMIT
+          ? `<div class="lb-footer-note">نمایش ${toPersianDigits(TOP_LIMIT)} گروه برتر از مجموع ${toPersianDigits(groups.length)} گروه</div>`
+          : '';
+        container.innerHTML = `<table class="lb-table"><thead><tr><th>رتبه</th><th style="text-align:right;">گروه / کلاس</th><th>تعداد رکورد</th><th>میانگین WPM</th><th>میانگین امتیاز</th></tr></thead><tbody>${rowsHtml}</tbody></table>${foot}`;
+        return;
+      }
+
+      const rawList = state.lbSource === 'global' ? state.globalLeaderboard : getLocalLeaderboard();
+      const list = rawList.filter((item) => state.lbFilter === 'all' || String(item.modeLabel || '').includes(state.lbFilter));
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-lb">${state.lbSource === 'global' ? 'رکوردی از گوگل شیت دریافت نشده است.' : 'رکوردی در این دستگاه ثبت نشده است.'}</div>`;
+        return;
+      }
+
+      // یافتن رکورد فعلی بازیکن یا آخرین/بهترین رتبه ثبت‌شده او
+      let playerIdx = -1;
+      const activeVerify = state.lastResultEntry?.verifyCode ? String(state.lastResultEntry.verifyCode).toUpperCase() : '';
+      const targetName = (state.lastResultEntry?.name || state.name || $('participantName')?.value.trim() || localStorage.getItem(KEYS.LAST_NAME) || '').trim();
+
+      if (highlightId) {
+        playerIdx = list.findIndex((item) => item.id && item.id === highlightId);
+      }
+      if (playerIdx === -1 && activeVerify) {
+        playerIdx = list.findIndex((item) => item.verifyCode && String(item.verifyCode).toUpperCase() === activeVerify);
+      }
+      if (playerIdx === -1 && targetName && targetName !== 'تمرین‌کننده') {
+        if (state.lbSource === 'local') {
+          // آخرین رکورد این بازیکن در حافظه دستگاه (بر اساس بیشترین id)
+          let latestId = -1;
+          list.forEach((item, idx) => {
+            if (String(item.name || '').trim() === targetName && (item.id || 0) > latestId) {
+              latestId = item.id || 0;
+              playerIdx = idx;
+            }
+          });
+        } else {
+          // بهترین/اولین رتبه این بازیکن در جدول سراسری گوگل شیت
+          playerIdx = list.findIndex((item) => String(item.name || '').trim() === targetName);
+        }
+      }
+
+      const buildRow = (item, idx, isPlayer) => `
+        <tr class="${isPlayer ? 'current-row' : ''}">
+          <td>${idx < 3 ? medals[idx] : toPersianDigits(idx + 1)}</td>
+          <td class="name-col" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}${isPlayer ? '<span class="lb-you-tag">شما</span>' : ''}</td>
+          <td>${escapeHtml(String(item.modeLabel || '-').slice(0, 18))}</td>
+          <td>${toPersianDigits(item.netWpm)}</td>
+          <td>${toPersianDigits(item.accuracy)}٪</td>
+          <td>${toPersianDigits(item.errors)}</td>
+          <td><strong>${toPersianDigits(item.finalScore)}</strong></td>
+        </tr>
+      `;
+
+      const topItems = list.slice(0, TOP_LIMIT);
+      let rowsHtml = topItems.map((item, idx) => buildRow(item, idx, idx === playerIdx)).join('');
+
+      // اگر رتبه بازیکن خارج از ۱۰ نفر اول است، بعد از جداکننده فقط ردیف او را نمایش بده
+      if (playerIdx >= TOP_LIMIT) {
+        rowsHtml += `<tr class="lb-ellipsis-row"><td colspan="7">•••</td></tr>`;
+        rowsHtml += buildRow(list[playerIdx], playerIdx, true);
+      }
+
+      const foot = list.length > TOP_LIMIT
+        ? `<div class="lb-footer-note">نمایش ${toPersianDigits(TOP_LIMIT)} نفر برتر از مجموع ${toPersianDigits(list.length)} رکورد${playerIdx >= 0 ? ` • رتبه شما: ${toPersianDigits(playerIdx + 1)}` : ''}</div>`
+        : '';
+
+      container.innerHTML = `<table class="lb-table"><thead><tr><th>رتبه</th><th style="text-align:right;">شرکت‌کننده</th><th>نوع</th><th>WPM</th><th>دقت</th><th>غلط</th><th>امتیاز</th></tr></thead><tbody>${rowsHtml}</tbody></table>${foot}`;
+    }
+
+    $('downloadCsvBtn').addEventListener('click', () => {
+      const list = state.lbSource === 'global' && state.globalLeaderboard.length ? state.globalLeaderboard : getLocalLeaderboard();
+      if (!list.length) { showToast('داده‌ای وجود ندارد.'); return; }
+      const headers = ['رتبه', 'نام', 'گروه', 'نوع', 'مدت (ثانیه)', 'WPM', 'CPM', 'دقت (%)', 'غلط‌ها', 'امتیاز نهایی', 'کد تایید'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(esc).join(',')];
+      list.forEach((i, idx) => lines.push([idx + 1, i.name, i.groupTag || '', i.modeLabel, i.selectedDuration || '', i.netWpm, i.netCpm || '', i.accuracy, i.errors, i.finalScore, i.verifyCode || ''].map(esc).join(',')));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `typing-leaderboard-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+      showToast('فایل اکسل (CSV) دانلود شد.');
+    });
+
+    // =========================================================================
+    // ۱۲. پنل مدیریت (قفل رمز + افزودن متن/صوت + استعلام کد + آمار کل + AI)
+    // =========================================================================
+    const adminModal = $('adminModal');
+    $('openAdminBtn').addEventListener('click', () => {
+      $('adminPinInput').value = '';
+      $('eventTitleInput').value = state.eventTitle;
+      $('geminiKeyInput').value = localStorage.getItem(KEYS.GEMINI_KEY) || '';
+      $('adminLockScreen').style.display = state.adminUnlocked ? 'none' : 'block';
+      $('adminContentScreen').style.display = state.adminUnlocked ? 'block' : 'none';
+      if (state.adminUnlocked) refreshAdminAnalytics();
+      pushNavState('adminModal'); adminModal.classList.add('open');
+    });
+    $('closeAdminModalBtn').addEventListener('click', () => adminModal.classList.remove('open'));
+
+    $('unlockAdminBtn').addEventListener('click', () => {
+      if ($('adminPinInput').value.trim() === (localStorage.getItem(KEYS.ADMIN_PIN) || '3612')) {
+        state.adminUnlocked = true; $('adminLockScreen').style.display = 'none'; $('adminContentScreen').style.display = 'block';
+        refreshAdminAnalytics(); showToast('پنل مدیریت باز شد.');
+      } else showToast('رمز واردشده نادرست است!');
+    });
+
+    document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.admin-tab-pane').forEach((p) => p.style.display = 'none');
+        $('adminTab-' + btn.dataset.adminTab).style.display = 'block';
+        if (btn.dataset.adminTab === 'analytics') refreshAdminAnalytics();
+      });
+    });
+
+    function refreshAdminAnalytics() {
+      const list = state.globalLeaderboard.length ? state.globalLeaderboard : getLocalLeaderboard();
+      $('anTotal').textContent = toPersianDigits(list.length);
+      if (!list.length) {
+        $('anAvgWpm').textContent = '۰'; $('anMaxAcc').textContent = '۰٪'; $('anTopScore').textContent = '۰';
+        $('anSummaryNote').textContent = 'هنوز رکوردی برای تحلیل ثبت نشده است.'; return;
+      }
+      const avgWpm = (list.reduce((s, r) => s + (Number(r.netWpm) || 0), 0) / list.length).toFixed(1);
+      const maxAcc = Math.max(...list.map((r) => Number(r.accuracy) || 0)).toFixed(1);
+      const top = list[0];
+      $('anAvgWpm').textContent = toPersianDigits(avgWpm);
+      $('anMaxAcc').textContent = `${toPersianDigits(maxAcc)}٪`;
+      $('anTopScore').textContent = toPersianDigits(top.finalScore);
+      const textCount = list.filter((r) => String(r.modeLabel || '').includes('متنی')).length;
+      const audioCount = list.filter((r) => String(r.modeLabel || '').includes('صوتی')).length;
+      $('anSummaryNote').textContent = `🥇 نفر اول فعلی: ${top.name} (امتیاز ${toPersianDigits(top.finalScore)}) • تفکیک: ${toPersianDigits(textCount)} متنی و ${toPersianDigits(audioCount)} صوتی.`;
+    }
+
+    // ابزار استعلام اصالت کارنامه برای داوران
+    $('runVerifyBtn').addEventListener('click', () => {
+      const code = $('verifyCodeInput').value.trim().toUpperCase();
+      const box = $('verifyResultBox');
+      if (!code) { showToast('کد تایید را وارد کنید.'); return; }
+      const all = [...state.globalLeaderboard, ...getLocalLeaderboard()];
+      const found = all.find((r) => String(r.verifyCode || '').toUpperCase() === code);
+      box.style.display = 'block';
+      if (found) {
+        box.className = 'notice-banner sync-ok';
+        box.textContent = `✅ کارنامه معتبر است! شرکت‌کننده: ${found.name} | سرعت: ${toPersianDigits(found.netWpm)} WPM | دقت: ${toPersianDigits(found.accuracy)}٪ | امتیاز نهایی: ${toPersianDigits(found.finalScore)}`;
+      } else {
+        box.className = 'notice-banner sync-err';
+        box.textContent = '❌ کدی با این مشخصات در جدول سراسری و محلی یافت نشد (ابتدا جدول شیت را بروزرسانی کنید).';
+      }
+    });
+
+    $('saveNewTextBtn').addEventListener('click', async () => {
+      const title = $('newTextTitle').value.trim(), category = $('newTextCategory').value, difficulty = $('newTextDifficulty').value, content = $('newTextContent').value.trim();
+      if (!title || content.split(/\s+/).length < 10) { showToast('عنوان و حداقل ۱۰ کلمه وارد کنید.'); return; }
+      const newEntry = { id: 'loc-' + Date.now(), title, category, difficulty, content, author: 'مدیر' };
+      const local = getLocalCustomTexts(); local.unshift(newEntry); localStorage.setItem(KEYS.CUSTOM_TEXTS, JSON.stringify(local));
+      state.textBank.unshift(newEntry); populateBankDropdowns();
+      $('saveNewTextBtn').disabled = true;
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addText', appVersion: APP_VERSION, title, category: `${category} - ${difficulty}`, content, author: 'مدیر' }) });
+        showToast('✅ متن در گوگل شیت ثبت شد.');
+      } catch { showToast('✅ متن در دستگاه ذخیره شد.'); }
+      finally { $('saveNewTextBtn').disabled = false; $('newTextTitle').value = ''; $('newTextContent').value = ''; }
+    });
+
+    $('saveNewAudioBtn').addEventListener('click', async () => {
+      const title = $('newAudioTitle').value.trim(), url = $('newAudioUrl').value.trim(), transcript = $('newAudioTranscript').value.trim();
+      if (!title || !url || !transcript) { showToast('همه فیلدها را کامل کنید.'); return; }
+      state.audioBank.unshift({ id: 'aud-' + Date.now(), title, url, transcript }); populateBankDropdowns();
+      $('saveNewAudioBtn').disabled = true;
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addAudio', appVersion: APP_VERSION, title, url, transcript, author: 'مدیر' }) });
+        showToast('✅ صوت در گوگل شیت ثبت شد.');
+      } catch { showToast('⚠️ صوت در نشست فعلی اضافه شد.'); }
+      finally { $('saveNewAudioBtn').disabled = false; $('newAudioTitle').value = ''; $('newAudioUrl').value = ''; $('newAudioTranscript').value = ''; }
+    });
+
+    $('copyChallengeUrlBtn').addEventListener('click', async () => {
+      const base = window.location.href.split('?')[0];
+      const q = new URLSearchParams({ run: state.runType, mode: state.mode, dur: state.completionMode ? 'complete' : String(state.duration), event: state.eventTitle });
+      if (state.mode === 'text' && $('textSelect').value !== 'random') q.set('textIdx', $('textSelect').value);
+      if (state.mode === 'audio' && $('audioBankSelect').value !== '') q.set('audioIdx', $('audioBankSelect').value);
+      const url = `${base}?${q.toString()}`; $('generatedChallengeUrl').value = url;
+      showToast((await copyTextReliably(url)) ? '✅ لینک چالش کپی شد!' : 'لینک ساخته شد.');
+    });
+
+    $('saveEventSettingsBtn').addEventListener('click', () => {
+      const title = $('eventTitleInput').value.trim();
+      if (title) { state.eventTitle = title; localStorage.setItem(KEYS.EVENT_TITLE, title); updateEventTitleUI(); }
+      const gKey = $('geminiKeyInput').value.trim();
+      if (gKey) localStorage.setItem(KEYS.GEMINI_KEY, gKey); else localStorage.removeItem(KEYS.GEMINI_KEY);
+      const newPin = $('newAdminPinInput').value.trim();
+      if (newPin.length >= 4) { localStorage.setItem(KEYS.ADMIN_PIN, newPin); $('newAdminPinInput').value = ''; }
+      showToast('✅ تنظیمات ذخیره شد.');
+    });
+
+    $('clearLocalLbAdminBtn').addEventListener('click', () => {
+      if (confirm('تمام رکوردهای محلی پاک شوند؟')) { localStorage.removeItem(KEYS.LOCAL_LB); renderLeaderboard(); showToast('پاک شد.'); }
+    });
+
+    $('retrySameBtn').addEventListener('click', () => state.name ? (state.mandatoryWarmup ? startWarmupPhase() : startExamPhase()) : switchView('view-setup', 'تنظیمات'));
+    $('newParticipantBtn').addEventListener('click', () => { clearInterval(state.timerId); clearInterval(state.ghostTimerId); audioPlayer.pause(); releaseMicLock(); $('participantName').value = ''; switchView('view-setup', 'تنظیمات'); });
+
+
+    // =========================================================================
+    // منوی کشویی (Drawer)
+    // =========================================================================
+    function openDrawer() {
+      pushNavState('drawer');
+      $('sideDrawer').classList.add('open');
+      $('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      $('sideDrawer').classList.remove('open');
+      $('drawerBackdrop').classList.remove('open');
+    }
+    $('openDrawerBtn').addEventListener('click', openDrawer);
+    $('closeDrawerBtn').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    // بستن خودکار منوی کشویی هنگام باز کردن مودال‌ها
+    ['openProfileBtn', 'openAdminBtn', 'openLeaderboardBtn'].forEach((id) => {
+      $(id).addEventListener('click', closeDrawer);
+    });
+
+
+    // =========================================================================
+    // درگاه افزودن متن جدید توسط هر کاربر (بدون نیاز به رمز مدیریت)
+    // =========================================================================
+    const userAddModal = $('userAddTextModal');
+    const closeUserAddModal = () => userAddModal.classList.remove('open');
+    $('openUserAddTextBtn').addEventListener('click', () => {
+      pushNavState('userAddTextModal');
+      userAddModal.classList.add('open');
+    });
+    $('closeUserAddTextModalBtn').addEventListener('click', closeUserAddModal);
+    $('cancelUserAddTextBtn').addEventListener('click', closeUserAddModal);
+
+    $('saveUserNewTextBtn').addEventListener('click', async () => {
+      const title = $('userNewTextTitle').value.trim();
+      const difficulty = $('userNewTextDifficulty').value;
+      const content = $('userNewTextContent').value.trim();
+      const author = $('participantName').value.trim() || 'کاربر';
+
+      if (!title || content.split(/\s+/).length < 10) {
+        showToast('لطفاً عنوان و حداقل ۱۰ کلمه متن فارسی وارد کنید.');
+        return;
+      }
+
+      const newEntry = { id: 'usr-' + Date.now(), title, category: 'تمرین', difficulty, content, author };
+      const local = getLocalCustomTexts();
+      local.unshift(newEntry);
+      localStorage.setItem(KEYS.CUSTOM_TEXTS, JSON.stringify(local));
+
+      state.textBank.unshift(newEntry);
+      state.difficultyFilter = 'all';
+      document.querySelectorAll('#difficultyFilterRow .chip-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.diff === 'all');
+      });
+      populateBankDropdowns();
+      $('textSelect').value = '0';
+
+      $('saveUserNewTextBtn').disabled = true;
+      $('saveUserNewTextBtn').textContent = 'در حال ثبت...';
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addText', appVersion: APP_VERSION, title, category: `تمرین - ${difficulty}`, content, author })
+        });
+        showToast('✅ متن جدید شما در بانک متون ثبت و انتخاب شد.');
+      } catch {
+        showToast('✅ متن جدید در دستگاه شما ذخیره و انتخاب شد.');
+      } finally {
+        $('saveUserNewTextBtn').disabled = false;
+        $('saveUserNewTextBtn').textContent = 'ذخیره و انتخاب متن';
+        $('userNewTextTitle').value = '';
+        $('userNewTextContent').value = '';
+        closeUserAddModal();
+      }
+    });
+
+    loadDataFromSheet();
+  </script>
+</body>
+</html>
