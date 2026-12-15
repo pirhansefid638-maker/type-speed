@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>مسابقه تایپ فارسی | نسخه ۱۶ (امنیت سمت سرور + موتور پرسرعت)</title>
+  <title>مسابقه تایپ فارسی | نسخه ۱۷ (ضدحافظه کیبورد + تایپ اشاره‌ای)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1536,7 +1536,7 @@
     };
 
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxnbi3r6aouCRj2yxFpL4GXMBMQAnHmZq_I_gABiUyJBF8Y_Qj8dEK8h19aNVFqPgcQbw/exec';
-    const APP_VERSION = 16; // نسخه ۱۶: احراز هویت و اعتبارسنجی امتیاز در سرور + بهینه‌سازی DOM و Levenshtein + تست خودکار
+    const APP_VERSION = 17; // نسخه ۱۷: ایزوله‌سازی کلمه‌به‌کلمه برای جلوگیری از حفظ شدن ترتیب کلمات در کیبورد گوشی
 
     const WARMUP_TEXTS = [
       "تایپ سریع و دقیق به زبان فارسی نیازمند تمرین مداوم و تمرکز بر چیدمان حروف روی صفحه‌کلید است. در این فرصت کوتاه سعی کنید با آرامش و بدون شتاب بنویسید.",
@@ -1573,7 +1573,7 @@
       lastResultEntry: null, lastMistakeWords: [], lastImageBlob: null, lastImageUrl: null, lastImageFilename: 'typing-card.png',
       textBank: [...DEFAULT_TEXTS], audioBank: [], globalLeaderboard: [],
       speedTimeline: [], wordTimestamps: [], lastWordCountForRhythm: 0,
-      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false
+      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], examCommittedWords: [], warmupCommittedWords: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1945,6 +1945,8 @@
     // قطع فوری جلسه IME اندروید برای خفه کردن بافر تایپ صوتی (بدون تخریب تایپ اشاره‌ای عادی)
     function killImeSession(textarea) {
       if (!textarea) return;
+      textarea._isComposing = false;
+      textarea._pendingFlush = false;
       try {
         textarea.blur();
       } catch {}
@@ -1993,7 +1995,132 @@
       };
     }
 
-    // بررسی هوشمند تفاوت تایپ اشاره‌ای/پیشنهاد کلمه (مجاز) با تایپ صوتی/پیست (مسدود)
+    // =========================================================================
+    // جداسازی کلمه‌به‌کلمه بافر ورودی (ضد پیش‌بینی زنجیره‌ای و ضد یادگیری ترتیب کلمات در کیبورد گوشی)
+    // =========================================================================
+    function isWordIsolatedMode(isExamBox) {
+      return !isExamBox || state.mode === 'text';
+    }
+
+    function getCommittedWordsArr(isExamBox) {
+      return isExamBox ? state.examCommittedWords : state.warmupCommittedWords;
+    }
+
+    function getFullTypedText(isExamBox = true) {
+      const ta = $(isExamBox ? 'examInput' : 'warmupInput');
+      const rawVal = ta ? ta.value : '';
+      if (!isWordIsolatedMode(isExamBox)) return rawVal;
+      const committed = getCommittedWordsArr(isExamBox);
+      const curClean = rawVal.replace(/^[ \t\r\n]+/, '');
+      if (!committed.length) return curClean;
+      return curClean ? `${committed.join(' ')} ${curClean}` : `${committed.join(' ')} `;
+    }
+
+    function getCurrentTargetMeta(isExamBox) {
+      const container = $(isExamBox ? 'examRefBox' : 'warmupRefBox');
+      if (!container || !container._refMeta) return null;
+      const idx = container._currentWordIdx;
+      if (typeof idx === 'number' && idx >= 0 && idx < container._refMeta.length) {
+        return container._refMeta[idx];
+      }
+      return null;
+    }
+
+    function setIsolatedBoxValue(textarea, isExamBox, newVal) {
+      textarea.value = newVal;
+      if (isExamBox) state.lastValidInputValue = newVal;
+      else state.warmupValidValue = newVal;
+      try { textarea.setSelectionRange(newVal.length, newVal.length); } catch {}
+    }
+
+    // مرحله ۱: تخلیه کلمات کامل‌شده روی Space یا Swipe متوالی + پشتیبانی روان از Backspace روی کلمه قبلی
+    function syncWordIsolatedBuffer(textarea, isExamBox, fromCompositionEnd = false) {
+      if (!isWordIsolatedMode(isExamBox)) return;
+      const committed = getCommittedWordsArr(isExamBox);
+      const val = textarea.value;
+
+      // بازگشت به کلمه قبلی با Backspace (وقتی کاربر فاصله نگهبان را پاک می‌کند)
+      if (val.length === 0 && committed.length > 0) {
+        if (isExamBox && state.noBackspace) {
+          setIsolatedBoxValue(textarea, isExamBox, ' ');
+          showToast('حالت بدون پاک‌کن فعال است!');
+          return;
+        }
+        const popped = committed.pop();
+        const prefix = committed.length > 0 ? ' ' : '';
+        setIsolatedBoxValue(textarea, isExamBox, prefix + popped);
+        return;
+      }
+
+      // جلوگیری از رد شدن تصادفی کلمه با زدن فاصله‌های اضافی پشت‌سرهم
+      if (/^[ \t\r\n]+$/.test(val)) {
+        const sentinel = committed.length > 0 ? ' ' : '';
+        if (val !== sentinel) setIsolatedBoxValue(textarea, isExamBox, sentinel);
+        return;
+      }
+
+      // در میانه composition اندروید، تخلیه را به compositionend موکول کن تا کیبورد پرش نداشته باشد
+      if (textarea._isComposing && !fromCompositionEnd) {
+        textarea._pendingFlush = true;
+        return;
+      }
+      textarea._pendingFlush = false;
+
+      const trimmedStart = val.replace(/^[ \t\r\n]+/, '');
+      const endsWithSpace = /[ \t\r\n]$/.test(val);
+      const parts = trimmedStart.split(/[ \t\r\n]+/).filter(Boolean);
+
+      if (!parts.length) {
+        setIsolatedBoxValue(textarea, isExamBox, committed.length > 0 ? ' ' : '');
+        return;
+      }
+
+      // تخلیه کامل پس از زدن فاصله (کیبورد هیچ کلمه قبلی در کادر نمی‌بیند)
+      if (endsWithSpace) {
+        parts.forEach((p) => committed.push(p));
+        setIsolatedBoxValue(textarea, isExamBox, ' ');
+        return;
+      }
+
+      // اگر کاربر بدون زدن فاصله مستقیماً کلمه بعدی را با Swipe وارد کرد (دو کلمه در کادر)
+      if (parts.length >= 2) {
+        for (let i = 0; i < parts.length - 1; i++) committed.push(parts[i]);
+        setIsolatedBoxValue(textarea, isExamBox, ' ' + parts[parts.length - 1]);
+      }
+    }
+
+    // مرحله ۲: تخلیه فوری کلمه اشاره‌ای (Swipe) یا تکمیل‌شده به محض تطابق دقیق با کلمه هدف (برای قطع فوری پیش‌بینی کلمه بعدی)
+    function tryAutoFlushMatchedSwipeWord(textarea, isExamBox, insertedLen, fromCompositionEnd = false) {
+      if (!isWordIsolatedMode(isExamBox)) return false;
+      if (isExamBox && state.examFinished) return false;
+      if (textarea._isComposing && !fromCompositionEnd) {
+        textarea._pendingFlush = true;
+        return false;
+      }
+      // فقط برای درج چندکاراکتری (Swipe یا انتخاب تکمیل کلمه) نه حین تایپ حرف‌به‌حرف
+      const effectiveInsLen = fromCompositionEnd ? Math.max(insertedLen, textarea._lastInsertedLen || 0) : insertedLen;
+      if (effectiveInsLen < 2) return false;
+
+      const trimmed = textarea.value.trim();
+      if (!trimmed || /[ \t\r\n]/.test(trimmed)) return false;
+
+      const targetMeta = getCurrentTargetMeta(isExamBox);
+      if (!targetMeta) return false;
+      // اگر کلمه هدف نیم‌فاصله یا علامت نگارشی دارد، منتظر فاصله بمان تا کاربر فرصت رعایت نگارش را داشته باشد
+      if (targetMeta.hasZwnj) return false;
+      PUNCT_REGEX.lastIndex = 0;
+      if (PUNCT_REGEX.test(targetMeta.raw)) return false;
+
+      if (normalizeBaseNoPenalty(trimmed) === targetMeta.norm) {
+        getCommittedWordsArr(isExamBox).push(trimmed);
+        setIsolatedBoxValue(textarea, isExamBox, ' ');
+        textarea._lastInsertedLen = 0;
+        return true;
+      }
+      return false;
+    }
+
+    // بررسی هوشمند تفاوت تایپ اشاره‌ای/پیشنهاد تکمیل کلمه (مجاز) با تایپ صوتی/رگبار پیشنهاد زنجیره‌ای/پیست (مسدود)
     function inspectVoiceTypingAttempt(textarea, isExamBox, now) {
       const val = textarea.value;
       const lastValid = isExamBox ? state.lastValidInputValue : state.warmupValidValue;
@@ -2010,7 +2137,7 @@
         }
         triggerFeedback('error');
         showToast(msg);
-        return false;
+        return { ok: false, insertedLen: 0 };
       };
 
       if (insertedLen > 1) {
@@ -2048,7 +2175,7 @@
           }
         }
 
-        // ۴. جریان پیوسته و غیرانسانیِ کلمه‌به‌کلمه (شکار دیکته صوتی حتی برای کلمات کوتاه ۲ حرفی)
+        // ۴. شکار دیکته صوتی پیوسته و رگبار کلیک روی نوار پیشنهاد کلمات (در حالت صوتی یا کیبوردهای با حافظه داخلی)
         const prevBurstTime = isExamBox ? state.lastWordBurstTime : state.warmupLastBurstTime;
         const tsArr = isExamBox ? state.burstTimestamps : state.warmupBurstTimestamps;
 
@@ -2059,12 +2186,12 @@
         if (isExamBox) state.burstTimestamps = recent2600;
         else state.warmupBurstTimestamps = recent2600;
 
-        // دو کلمه کامل زیر ۲۴۰ms (غیرممکن برای کشیدن انگشت) یا ۴ کلمه در ۱.۴ ثانیه یا ۶ کلمه در ۲.۶ ثانیه
-        const impossibleSwipePace = (prevBurstTime > 0 && dtBurst < 240) || (recent1400.length >= 4) || (recent2600.length >= 6);
+        // دو کلمه کامل زیر ۲۷۰ms (الگوی کلیک پیاپی روی پیشنهادها یا دیکته صوتی) یا ۴ کلمه در ۱.۴ ثانیه یا ۶ کلمه در ۲.۶ ثانیه
+        const impossibleSwipePace = (prevBurstTime > 0 && dtBurst < 270) || (recent1400.length >= 4) || (recent2600.length >= 6);
         if (impossibleSwipePace) {
           if (isExamBox) state.burstTimestamps = [];
           else state.warmupBurstTimestamps = [];
-          return reject('🚫 الگوی تزریق کلمات مطابق تایپ صوتی است و مسدود شد! لطفاً با انگشت تایپ کنید.');
+          return reject('🚫 الگوی کلیک پیاپی روی پیشنهادها یا تایپ صوتی مسدود شد! لطفاً با انگشت تایپ کنید.');
         }
 
         if (isExamBox) state.lastWordBurstTime = now;
@@ -2077,12 +2204,31 @@
 
       if (isExamBox) state.lastValidInputValue = val;
       else state.warmupValidValue = val;
-      return true;
+      return { ok: true, insertedLen };
     }
 
     function lockInputAntiCheat(textarea, isExamBox = false) {
       const block = (e) => { e.preventDefault(); showToast('کپی و پیست در محیط مسابقه غیرفعال است!'); };
       ['paste', 'copy', 'cut', 'drop', 'contextmenu'].forEach((evt) => textarea.addEventListener(evt, block));
+
+      textarea.addEventListener('compositionstart', () => {
+        textarea._isComposing = true;
+      });
+      textarea.addEventListener('compositionend', () => {
+        textarea._isComposing = false;
+        if (!isWordIsolatedMode(isExamBox)) return;
+        if (isExamBox && state.examFinished) return;
+        if (textarea._pendingFlush || (textarea._lastInsertedLen || 0) >= 2) {
+          syncWordIsolatedBuffer(textarea, isExamBox, true);
+          const fullText = getFullTypedText(isExamBox);
+          const refBox = $(isExamBox ? 'examRefBox' : 'warmupRefBox');
+          const refText = isExamBox ? state.referenceText : state.warmupText;
+          updateLiveHighlight(refBox, refText, fullText, isExamBox);
+          if (tryAutoFlushMatchedSwipeWord(textarea, isExamBox, textarea._lastInsertedLen || 0, true)) {
+            updateLiveHighlight(refBox, refText, getFullTypedText(isExamBox), isExamBox);
+          }
+        }
+      });
 
       // شکار composition چندکلمه‌ای (تایپ صوتی زنده در اندروید چند کلمه را داخل یک composition رشد می‌دهد، اما تایپ اشاره‌ای هرگز)
       textarea.addEventListener('compositionupdate', (e) => {
@@ -2168,7 +2314,7 @@
         return;
       }
       const issues = state.tabSwitchCount + state.burstInsertCount;
-      const micBadge = state.micLockActive ? '🎙️ قفل میکروفون فعال' : '🔒 ضدصوت + تایپ اشاره‌ای';
+      const micBadge = state.micLockActive ? '🎙️ قفل میکروفون + ضدحافظه کیبورد' : '🔒 ضدحافظه کیبورد + تایپ اشاره‌ای';
       $('antiCheatHint').textContent = issues === 0
         ? (state.noBackspace ? `🚫 بدون پاک‌کن | ${micBadge}` : micBadge)
         : `⚠️ هشدار اصالت (${toPersianDigits(state.tabSwitchCount)} خروج تب، ${toPersianDigits(state.burstInsertCount)} تلاش تایپ صوتی)`;
@@ -2819,7 +2965,7 @@
       const completedCount = endsWithSpace ? typedTokens.length : Math.max(0, typedTokens.length - 1);
       const currentRawToken = endsWithSpace ? '' : (typedTokens[typedTokens.length - 1] || '');
 
-      let cursor = 0, errCountNow = 0, totalRefTokens = 0, activeSpanIdx = 0;
+      let cursor = 0, errCountNow = 0, totalRefTokens = 0, activeSpanIdx = -1;
       let currentWordHasError = false;
       let expectedWordForAlert = '';
       let activeSpanEl = null;
@@ -2862,6 +3008,9 @@
         }
         cursor = endCursor;
       }
+
+      if (activeSpanIdx === -1) activeSpanIdx = Math.max(0, metaList.length - 1);
+      container._currentWordIdx = activeSpanIdx;
 
       // گذر دوم: به‌روزرسانی تفاضلی DOM (فقط کلماتی که واقعاً تغییر کرده‌اند!)
       const useFocusDim = Boolean(isExam && state.focusLine);
@@ -3120,7 +3269,7 @@
     // گرم‌کردن
     function startWarmupPhase() {
       clearInterval(state.timerId); clearInterval(state.ghostTimerId);
-      state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = [];
+      state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupCommittedWords = []; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = []; $('warmupInput')._isComposing = false; $('warmupInput')._pendingFlush = false; $('warmupInput')._lastInsertedLen = 0;
       state.warmupText = WARMUP_TEXTS[Math.floor(Math.random() * WARMUP_TEXTS.length)];
       $('warmupUserLabel').textContent = state.name;
       $('warmupTimer').textContent = formatTime(15); $('warmupTimer').classList.remove('low');
@@ -3136,9 +3285,17 @@
     }
 
     $('warmupInput').addEventListener('input', (e) => {
-      if (!inspectVoiceTypingAttempt(e.target, false, Date.now())) return;
-      updateLiveHighlight($('warmupRefBox'), state.warmupText, e.target.value, false);
-      if (!state.timerStarted && e.target.value.length > 0) {
+      const check = inspectVoiceTypingAttempt(e.target, false, Date.now());
+      if (!check.ok) return;
+      e.target._lastInsertedLen = check.insertedLen;
+      syncWordIsolatedBuffer(e.target, false, false);
+      let fullWarmup = getFullTypedText(false);
+      updateLiveHighlight($('warmupRefBox'), state.warmupText, fullWarmup, false);
+      if (tryAutoFlushMatchedSwipeWord(e.target, false, check.insertedLen, false)) {
+        fullWarmup = getFullTypedText(false);
+        updateLiveHighlight($('warmupRefBox'), state.warmupText, fullWarmup, false);
+      }
+      if (!state.timerStarted && fullWarmup.trim().length > 0) {
         state.timerStarted = true;
         state.timerId = setInterval(() => {
           state.remainingSeconds--; $('warmupTimer').textContent = formatTime(state.remainingSeconds);
@@ -3190,7 +3347,7 @@
           $('examTimer').textContent = formatTime(state.remainingSeconds);
         }
 
-        const norm = normalizeBaseNoPenalty($('examInput').value);
+        const norm = normalizeBaseNoPenalty(getFullTypedText(true));
         const wCount = norm ? norm.split(' ').length : 0;
         const mins = Math.max(elapsedSec, 1) / 60;
         const curCpm = Math.round(norm.length / mins), curWpm = Math.round(curCpm / 5);
@@ -3214,7 +3371,7 @@
       state.startTimestamp = null; state.remainingSeconds = state.duration; state.elapsedCountUp = 0;
       state.audioSpeed = 1; state.speedTimeline = []; state.wordTimestamps = []; state.lastWordCountForRhythm = 0;
       state.tabSwitchCount = 0; state.burstInsertCount = 0; state.lastInputLength = 0;
-      state.lastValidInputValue = ''; state.lastInputTime = 0; state.lastWordBurstTime = 0;
+      state.lastValidInputValue = ''; state.examCommittedWords = []; state.lastInputTime = 0; state.lastWordBurstTime = 0; $('examInput')._isComposing = false; $('examInput')._pendingFlush = false; $('examInput')._lastInsertedLen = 0;
       state.burstTimestamps = []; state.hardwareKeyStreak = 0; state.physicalKeyboardDetected = false;
       state.physicalKeyboardViolations = 0; state.hardMicHijackCount = 0; state.speechAlertCount = 0; state.speechWarnStreak = 0; state.lastSpeechWarnTime = 0; state.lastErrorCount = 0;
       updateMaxViewportHeight();
@@ -3321,20 +3478,31 @@
         return;
       }
 
-      if (!inspectVoiceTypingAttempt(e.target, true, now)) return;
+      const check = inspectVoiceTypingAttempt(e.target, true, now);
+      if (!check.ok) return;
+      e.target._lastInsertedLen = check.insertedLen;
 
-      const val = e.target.value;
-      state.lastInputLength = val.length;
+      if (state.mode === 'text') {
+        syncWordIsolatedBuffer(e.target, true, false);
+      }
+
+      let fullVal = getFullTypedText(true);
+      state.lastInputLength = fullVal.length;
       state.lastInputTime = now;
 
-      const norm = normalizeBaseNoPenalty(val);
+      if (state.mode === 'text') {
+        updateLiveHighlight($('examRefBox'), state.referenceText, fullVal, true);
+        if (!state.examFinished && tryAutoFlushMatchedSwipeWord(e.target, true, check.insertedLen, false)) {
+          fullVal = getFullTypedText(true);
+          updateLiveHighlight($('examRefBox'), state.referenceText, fullVal, true);
+        }
+        if (!state.timerStarted && !state.examFinished && fullVal.trim().length > 0) startCountdownTimer();
+      }
+
+      const norm = normalizeBaseNoPenalty(fullVal);
       const wordCount = norm ? norm.split(' ').length : 0;
       if (wordCount > state.lastWordCountForRhythm) { state.wordTimestamps.push(now); state.lastWordCountForRhythm = wordCount; }
       $('liveWordCount').textContent = `کلمات: ${toPersianDigits(wordCount)} | کاراکترها: ${toPersianDigits(norm.length)}`;
-      if (state.mode === 'text') {
-        updateLiveHighlight($('examRefBox'), state.referenceText, val, true);
-        if (!state.timerStarted && val.length > 0) startCountdownTimer();
-      }
     });
 
     $('finishExamBtn').addEventListener('click', () => finishExam(false));
@@ -3436,7 +3604,8 @@
         ? state.duration
         : Math.max(1, Math.round((Date.now() - (state.startTimestamp || Date.now())) / 1000));
 
-      const res = evaluateTyping(state.referenceText, $('examInput').value, elapsedSeconds);
+      const fullTypedSnapshot = getFullTypedText(true);
+      const res = evaluateTyping(state.referenceText, fullTypedSnapshot, elapsedSeconds);
       if (!state.speedTimeline.length || state.speedTimeline[state.speedTimeline.length - 1].sec < elapsedSeconds) {
         state.speedTimeline.push({ sec: elapsedSeconds, wpm: Math.round(res.netWpm) });
       }
@@ -3456,7 +3625,7 @@
         antiCheatText = '⚠️ دقت زیر کف ۸۰٪ (جریمه دقت اعمال شد)';
       }
 
-      const rawTypedVal = $('examInput').value;
+      const rawTypedVal = fullTypedSnapshot;
       const entry = {
         action: 'submitResult', appVersion: APP_VERSION, id: Date.now(), dayKey: new Date().toISOString().slice(0, 10),
         eventTitle: state.eventTitle, runType: state.runType, name: state.name, groupTag: state.groupTag || '',
@@ -4140,6 +4309,18 @@
 
       const rDur120 = evaluateTyping(refZ, refZ, 120, { mode: 'text', duration: 120, completionMode: false });
       assertCase('ضریب استقامت ۱۲۰ ثانیه (×1.06)', rDur120.durationMult === 1.06, `ضریب=${rDur120.durationMult}`);
+
+      // تست ۹: ایزوله‌سازی بافر کلمه‌به‌کلمه (خالی شدن کادر از کلمات قبلی برای قطع پیش‌بینی زنجیره‌ای کیبورد)
+      const prevModeT = state.mode, prevComT = [...state.examCommittedWords], prevValT = $('examInput').value, prevLastT = state.lastValidInputValue;
+      state.mode = 'text'; state.examCommittedWords = [];
+      $('examInput').value = 'موفقیت '; $('examInput')._isComposing = false;
+      syncWordIsolatedBuffer($('examInput'), true, false);
+      const boxCleared = $('examInput').value === ' ' && state.examCommittedWords.length === 1 && getFullTypedText(true) === 'موفقیت ';
+      $('examInput').value = ''; // شبیه‌سازی Backspace
+      syncWordIsolatedBuffer($('examInput'), true, false);
+      const popWorked = $('examInput').value === 'موفقیت' && state.examCommittedWords.length === 0;
+      state.mode = prevModeT; state.examCommittedWords = prevComT; $('examInput').value = prevValT; state.lastValidInputValue = prevLastT;
+      assertCase('ایزوله‌سازی بافر کلمه‌به‌کلمه (ضد پیش‌بینی زنجیره‌ای + Backspace)', boxCleared && popWorked, boxCleared && popWorked ? 'کادر خالی و Backspace سالم' : 'خطا در بافر');
 
       const passed = cases.filter((c) => c.startsWith('✅')).length;
       const box = $('selfTestOutput');
