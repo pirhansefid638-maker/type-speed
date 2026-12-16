@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>مسابقه تایپ فارسی | نسخه ۱۸.۱ (امنیت پیشرفته + بانک پویای ۱٬۵۰۰ جمله‌ای)</title>
+  <title>مسابقه تایپ فارسی | نسخه ۱۸.۲ (امنیت پیشرفته + بانک پویای ۱٬۵۰۰ جمله‌ای)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1036,7 +1036,7 @@
           <div class="option-grid">
             <button type="button" class="option-btn selected" data-mode="text">
               <span>📄 تایپ از روی متن</span>
-              <small>بانک متون و چالش روزانه</small>
+              <small>بانک پویای ۱٬۵۰۰ جمله‌ای و متون مدیر</small>
             </button>
             <button type="button" class="option-btn" data-mode="audio">
               <span>🎧 پیاده‌سازی صوت</span>
@@ -1056,7 +1056,6 @@
             <label for="textSelect">منبع متن مسابقه</label>
             <select id="textSelect">
               <option value="pool">🎲 بانک پویای ۱٬۵۰۰ جمله‌ای (ترکیب تازه — ضدحافظه کیبورد)</option>
-              <option value="daily_pool">📅 چالش روزانه امروز (مشترک برای همه — تک‌تلاش رسمی)</option>
             </select>
             <div id="poolInfoHint" style="font-size:0.74rem; color:var(--accent); font-weight:600; margin-top:6px;">
               📐 متناسب با ۶۰ ثانیه: ۹ جمله متعادل از بانک ۱٬۵۰۰ جمله‌ای
@@ -1467,7 +1466,7 @@
             <small style="font-size:0.72rem; color:var(--text-muted);">با وارد کردن کلید از Google AI Studio، تولید متن خودکار و تحلیل هوشمند کارنامه فعال می‌شود.</small>
           </div>
           <div class="bank-box" style="margin-top:0; margin-bottom:12px;">
-            <label style="color:var(--primary); font-weight:700;">🛡️ تنظیمات امنیتی سرور (نسخه ۱۸.۱)</label>
+            <label style="color:var(--primary); font-weight:700;">🛡️ تنظیمات امنیتی سرور (نسخه ۱۸.۲)</label>
             <div class="form-group" style="margin-bottom:8px;">
               <label for="maxOfficialDurInput">سقف زمان مسابقه رسمی (ثانیه — بین ۶۰ تا ۶۰۰)</label>
               <input type="number" id="maxOfficialDurInput" min="60" max="600" value="300" />
@@ -1543,7 +1542,7 @@
 
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxnbi3r6aouCRj2yxFpL4GXMBMQAnHmZq_I_gABiUyJBF8Y_Qj8dEK8h19aNVFqPgcQbw/exec';
     const DEFAULT_POOL_BASE_URL = 'https://pirhansefid638-maker.github.io/type-speed/';
-    const APP_VERSION = 18.1; // نسخه ۱۸.۱: امنیت پیشرفته سرور (بدون اتصال خارجی) + قفل دوگانه دستگاه + زمان‌سنجی دقیق
+    const APP_VERSION = 18.2; // نسخه ۱۸.۲: حذف چالش روزانه + امنیت پیشرفته سرور + قفل دوگانه دستگاه + زمان‌سنجی دقیق
 
     const WARMUP_TEXTS = [
       "تایپ سریع و دقیق به زبان فارسی نیازمند تمرین مداوم و تمرکز بر چیدمان حروف روی صفحه‌کلید است. در این فرصت کوتاه سعی کنید با آرامش و بدون شتاب بنویسید.",
@@ -2232,42 +2231,21 @@
       return Math.max(5, Math.min(36, Math.ceil(targetWords / 18)));
     }
 
-    function hashSeed32(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return h >>> 0;
-    }
-
-    function createPrng(seedStr) {
-      if (!seedStr) return Math.random;
-      let a = hashSeed32(seedStr);
-      return () => {
-        a |= 0;
-        a = (a + 0x6D2B79F5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function pickUniqueRandom(arr, count, rng) {
+    function pickUniqueRandom(arr, count) {
       const n = arr.length;
       const k = Math.min(count, n);
       const idx = Array.from({ length: n }, (_, i) => i);
       for (let i = 0; i < k; i++) {
-        const j = i + Math.floor(rng() * (n - i));
+        const j = i + Math.floor(Math.random() * (n - i));
         [idx[i], idx[j]] = [idx[j], idx[i]];
       }
       return idx.slice(0, k).map((i) => arr[i]);
     }
 
-    function shuffleArray(arr, rng) {
+    function shuffleArray(arr) {
       const out = arr.slice();
       for (let i = out.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
+        const j = Math.floor(Math.random() * (i + 1));
         [out[i], out[j]] = [out[j], out[i]];
       }
       return out;
@@ -2318,35 +2296,30 @@
       return null;
     }
 
-    async function buildPracticePoolText(duration, completionMode, difficultyFilter, isDaily) {
-      const todayKey = getTodayDateKey();
-      const seedStr = isDaily ? `DAILY_${todayKey}_${completionMode ? 'C' : duration}_${difficultyFilter}` : '';
-      const rng = createPrng(seedStr);
+    async function buildPracticePoolText(duration, completionMode, difficultyFilter) {
       const shardCount = Math.max(1, Number(state.poolMeta?.shardCount) || 4);
-      const shardId = 1 + Math.floor(rng() * shardCount);
+      const shardId = 1 + Math.floor(Math.random() * shardCount);
       const shard = await loadPoolShardClient(shardId);
       const totalCount = calcSentenceCountForDuration(duration, completionMode);
 
       if (shard) {
         let chosen = [];
-        if (difficultyFilter === 'آسان') chosen = pickUniqueRandom(shard.e, totalCount, rng);
-        else if (difficultyFilter === 'متوسط') chosen = pickUniqueRandom(shard.m, totalCount, rng);
-        else if (difficultyFilter === 'سخت') chosen = pickUniqueRandom(shard.h, totalCount, rng);
+        if (difficultyFilter === 'آسان') chosen = pickUniqueRandom(shard.e, totalCount);
+        else if (difficultyFilter === 'متوسط') chosen = pickUniqueRandom(shard.m, totalCount);
+        else if (difficultyFilter === 'سخت') chosen = pickUniqueRandom(shard.h, totalCount);
         else {
           const base = Math.floor(totalCount / 3);
           const rem = totalCount % 3;
           chosen = chosen
-            .concat(pickUniqueRandom(shard.e, base + (rem >= 1 ? 1 : 0), rng))
-            .concat(pickUniqueRandom(shard.m, base + (rem >= 2 ? 1 : 0), rng))
-            .concat(pickUniqueRandom(shard.h, base, rng));
-          chosen = shuffleArray(chosen, rng);
+            .concat(pickUniqueRandom(shard.e, base + (rem >= 1 ? 1 : 0)))
+            .concat(pickUniqueRandom(shard.m, base + (rem >= 2 ? 1 : 0)))
+            .concat(pickUniqueRandom(shard.h, base));
+          chosen = shuffleArray(chosen);
         }
         return {
           text: chosen.join(' '),
-          title: isDaily
-            ? `چالش روزانه (${todayKey})`
-            : `بانک پویای ۱٬۵۰۰ جمله‌ای (بسته ${toPersianDigits(shardId)} • ${toPersianDigits(chosen.length)} جمله)`,
-          itemId: isDaily ? `daily-${todayKey}` : `pool-s${shardId}`,
+          title: `بانک پویای ۱٬۵۰۰ جمله‌ای (بسته ${toPersianDigits(shardId)} • ${toPersianDigits(chosen.length)} جمله)`,
+          itemId: `pool-s${shardId}`,
           fromPool: true
         };
       }
@@ -2354,7 +2327,7 @@
       // پشتیبان اضطراری آفلاین اگر هنوز پوشه pools آپلود نشده یا اینترنت قطع باشد
       const fallbackList = state.textBank.filter((t) => !t.isOfficial && t.content);
       const pool = fallbackList.length ? fallbackList : DEFAULT_TEXTS;
-      const picked = pool[Math.floor(rng() * pool.length)] || DEFAULT_TEXTS[0];
+      const picked = pool[Math.floor(Math.random() * pool.length)] || DEFAULT_TEXTS[0];
       return { text: picked.content, title: `${picked.title} (پشتیبان محلی)`, itemId: picked.id, fromPool: false };
     }
 
@@ -2367,7 +2340,7 @@
         const c = parseInt($('customDurationInput')?.value || '', 10);
         if (c >= 15) dur = c;
       }
-      if (selVal === 'pool' || selVal === 'daily_pool') {
+      if (selVal === 'pool') {
         const sc = calcSentenceCountForDuration(dur, state.completionMode);
         const diffTxt = state.difficultyFilter === 'all' ? 'متعادل از هر ۳ سطح' : `سطح ${state.difficultyFilter}`;
         const durTxt = state.completionMode ? 'حالت تکمیل متن' : `${toPersianDigits(dur)} ثانیه`;
@@ -2448,8 +2421,7 @@
       const prevVal = textSel.value;
 
       textSel.innerHTML =
-        '<option value="pool">🎲 بانک پویای ۱٬۵۰۰ جمله‌ای (ترکیب تازه — ضدحافظه کیبورد)</option>' +
-        '<option value="daily_pool">📅 چالش روزانه امروز (مشترک برای همه — تک‌تلاش رسمی)</option>';
+        '<option value="pool">🎲 بانک پویای ۱٬۵۰۰ جمله‌ای (ترکیب تازه — ضدحافظه کیبورد)</option>';
 
       const isOfficialRun = state.runType === 'official';
       state.textBank.forEach((t) => {
@@ -2598,7 +2570,7 @@
     });
     updateOfflineQueueUI();
 
-    // لینک اختصاصی چالش (پشتیبانی کامل از بانک پویا، چالش روزانه و متون اختصاصی مدیر)
+    // لینک اختصاصی چالش (پشتیبانی کامل از بانک پویا و متون اختصاصی مدیر)
     let urlBaseParamsApplied = false;
     function applyUrlChallengeParams(fromSheetSync = false) {
       const params = new URLSearchParams(window.location.search);
@@ -3328,9 +3300,7 @@
 
           if (state.mode === 'text') {
             const selVal = $('textSelect').value || 'pool';
-            if (selVal === 'daily_pool') {
-              sourceType = 'daily_pool';
-            } else if (selVal.startsWith('sheet:')) {
+            if (selVal.startsWith('sheet:')) {
               sourceType = 'sheet_text';
               itemId = selVal.slice(6);
             } else {
@@ -3377,12 +3347,12 @@
           // حالت تمرین آزاد: تولید متن تازه متناسب با زمان از بانک ۱٬۵۰۰ جمله‌ای یا متون تمرینی شیت
           if (state.mode === 'text') {
             const selVal = $('textSelect').value || 'pool';
-            if (selVal === 'pool' || selVal === 'daily_pool') {
-              const built = await buildPracticePoolText(state.duration, state.completionMode, state.difficultyFilter, selVal === 'daily_pool');
+            if (selVal === 'pool') {
+              const built = await buildPracticePoolText(state.duration, state.completionMode, state.difficultyFilter);
               state.referenceText = built.text;
               state.activeTitle = built.title;
               state.activeItemId = built.itemId;
-              state.activeSourceType = selVal;
+              state.activeSourceType = 'pool';
             } else if (selVal.startsWith('sheet:')) {
               const id = selVal.slice(6);
               const found = state.textBank.find((t) => String(t.id) === id && !t.isOfficial && !t.quarantined && t.content);
@@ -4611,7 +4581,7 @@
       assertCase('تناسب خودکار تعداد جملات با زمان آزمون', sc60 === 9 && sc120 === 17 && scComp === 6, `۶۰ث=${sc60}، ۱۲۰ث=${sc120}، تکمیل=${scComp} جمله`);
 
       const tk = getEntryTrackKey({ sessionId: 'SES-TEST', verifyCode: 'TP-1111-2222' });
-      assertCase('یکپارچگی کلید صف آفلاین و نسخه ۱۸.۱', tk === 'SES-TEST' && APP_VERSION === 18.1, `کلید=${tk}، نسخه=${APP_VERSION}`);
+      assertCase('یکپارچگی کلید صف آفلاین و نسخه ۱۸.۲', tk === 'SES-TEST' && APP_VERSION === 18.2, `کلید=${tk}، نسخه=${APP_VERSION}`);
 
       const passed = cases.filter((c) => c.startsWith('✅')).length;
       const box = $('selfTestOutput');
