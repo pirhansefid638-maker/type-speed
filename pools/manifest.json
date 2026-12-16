@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16",
+  "totalSentences": 1500,
+  "shardCount": 4,
+  "perTierPerShard": 125,
+  "shards": [
+    {
+      "id": 1,
+      "file": "pools/p1.json",
+      "e": 125,
+      "m": 125,
+      "h": 125,
+      "bytes": 67722,
+      "sha": "a02099f2a208"
+    },
+    {
+      "id": 2,
+      "file": "pools/p2.json",
+      "e": 125,
+      "m": 125,
+      "h": 125,
+      "bytes": 74376,
+      "sha": "89fd74ec9029"
+    },
+    {
+      "id": 3,
+      "file": "pools/p3.json",
+      "e": 125,
+      "m": 125,
+      "h": 125,
+      "bytes": 76474,
+      "sha": "8ce2b04b6b40"
+    },
+    {
+      "id": 4,
+      "file": "pools/p4.json",
+      "e": 125,
+      "m": 125,
+      "h": 125,
+      "bytes": 81756,
+      "sha": "e4841d2569d3"
+    }
+  ]
+}

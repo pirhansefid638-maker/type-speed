@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>مسابقه تایپ فارسی | نسخه ۱۷ (ضدحافظه کیبورد + تایپ اشاره‌ای)</title>
+  <title>مسابقه تایپ فارسی | نسخه ۱۸ (بانک پویای ۱٬۵۰۰ جمله‌ای + ضدحافظه کیبورد)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1041,24 +1041,26 @@
             </button>
           </div>
 
-          <!-- بانک متون -->
+          <!-- بانک متون (بانک پویای ۱٬۵۰۰ جمله‌ای + متون اختصاصی مدیر) -->
           <div id="textBankBox" class="bank-box">
-            <label>فیلتر سطح دشواری متن</label>
+            <label>فیلتر سطح دشواری جملات</label>
             <div class="chip-row" id="difficultyFilterRow">
-              <button type="button" class="chip-btn active" data-diff="all">همه سطوح</button>
+              <button type="button" class="chip-btn active" data-diff="all">همه سطوح (متعادل)</button>
               <button type="button" class="chip-btn" data-diff="آسان">آسان</button>
               <button type="button" class="chip-btn" data-diff="متوسط">متوسط</button>
               <button type="button" class="chip-btn" data-diff="سخت">سخت</button>
             </div>
-            <label for="textSelect">انتخاب متن</label>
+            <label for="textSelect">منبع متن مسابقه</label>
             <select id="textSelect">
-              <option value="daily">📅 چالش روزانه امروز (مشترک برای همه)</option>
-              <option value="random">🎲 انتخاب تصادفی از این سطح</option>
+              <option value="pool">🎲 بانک پویای ۱٬۵۰۰ جمله‌ای (ترکیب تازه — ضدحافظه کیبورد)</option>
+              <option value="daily_pool">📅 چالش روزانه امروز (مشترک برای همه — تک‌تلاش رسمی)</option>
             </select>
+            <div id="poolInfoHint" style="font-size:0.74rem; color:var(--accent); font-weight:600; margin-top:6px;">
+              📐 متناسب با ۶۰ ثانیه: ۹ جمله متعادل از بانک ۱٬۵۰۰ جمله‌ای
+            </div>
             <div class="bank-status">
               <span id="bankSyncLabel">⏳ در حال اتصال به بانک گوگل شیت...</span>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" id="openUserAddTextBtn" class="mini-icon-btn highlight">➕ افزودن متن</button>
                 <button type="button" id="refreshBankBtn" class="mini-icon-btn">🔄 بروزرسانی</button>
               </div>
             </div>
@@ -1100,7 +1102,7 @@
             <button type="button" class="option-btn" data-duration="custom">دلخواه</button>
           </div>
           <div id="customDurationWrap" class="custom-duration-wrap">
-            <input type="number" id="customDurationInput" min="15" max="1800" placeholder="مدت زمان به ثانیه (مثلاً ۴۵)" />
+            <input type="number" id="customDurationInput" min="15" max="1800" placeholder="مدت زمان به ثانیه (مثلاً ۴۵ — سقف رسمی: ۳۰۰ ثانیه)" />
           </div>
         </div>
 
@@ -1327,36 +1329,6 @@
     </section>
   </div>
 
-  <!-- مودال افزودن متن جدید توسط کاربر (بدون نیاز به رمز مدیریت) -->
-  <div id="userAddTextModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="section-title">
-        <span>➕ افزودن متن جدید توسط کاربر</span>
-        <button type="button" id="closeUserAddTextModalBtn" class="mini-icon-btn">✕ بستن</button>
-      </div>
-      <div class="form-group">
-        <label for="userNewTextTitle">عنوان متن</label>
-        <input type="text" id="userNewTextTitle" placeholder="مثلاً: متن تمرینی من" />
-      </div>
-      <div class="form-group">
-        <label for="userNewTextDifficulty">سطح دشواری</label>
-        <select id="userNewTextDifficulty">
-          <option value="آسان">آسان</option>
-          <option value="متوسط" selected>متوسط</option>
-          <option value="سخت">سخت</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="userNewTextContent">متن کامل فارسی (حداقل ۱۰ کلمه)</label>
-        <textarea id="userNewTextContent" rows="5" placeholder="متن دلخواه خود را اینجا بنویسید یا جای‌گذاری کنید..."></textarea>
-      </div>
-      <div class="btn-row">
-        <button type="button" id="cancelUserAddTextBtn" class="btn btn-outline">انصراف</button>
-        <button type="button" id="saveUserNewTextBtn" class="btn btn-primary">ذخیره و انتخاب متن</button>
-      </div>
-    </div>
-  </div>
-
   <!-- مودال پروفایل رشد شخصی و زنجیره تمرین -->
   <div id="profileModal" class="modal-backdrop">
     <div class="modal-card">
@@ -1415,8 +1387,11 @@
           </div>
           <div class="option-grid" style="margin-bottom:12px;">
             <div>
-              <label for="newTextCategory">نوع</label>
-              <select id="newTextCategory"><option value="مسابقه">مسابقه</option><option value="تمرین">تمرین</option></select>
+              <label for="newTextCategory">نوع متن</label>
+              <select id="newTextCategory">
+                <option value="مسابقه">🏆 مسابقه رسمی (قرنطینه + تک‌تلاش)</option>
+                <option value="تمرین">🎯 تمرین آزاد</option>
+              </select>
             </div>
             <div>
               <label for="newTextDifficulty">سطح دشواری</label>
@@ -1428,6 +1403,16 @@
             <textarea id="newTextContent" rows="4" placeholder="متن استاندارد را با نیم‌فاصله و علائم نگارشی وارد کنید..."></textarea>
           </div>
           <button type="button" id="saveNewTextBtn" class="btn btn-primary">ذخیره در بانک متون گوگل شیت</button>
+
+          <div class="bank-box" style="margin-top:12px;">
+            <div class="section-title" style="margin-bottom:6px; font-size:0.83rem;">
+              <span>📚 متون ثبت‌شده مدیر در گوگل شیت</span>
+              <button type="button" id="refreshAdminTextsBtn" class="mini-icon-btn">🔄 بارگذاری</button>
+            </div>
+            <div id="adminTextsList" style="display:flex; flex-direction:column; gap:6px; max-height:170px; overflow-y:auto; font-size:0.78rem; color:var(--text-muted);">
+              برای مشاهده و مدیریت متون ثبت‌شده، روی بروزرسانی بزنید.
+            </div>
+          </div>
         </div>
 
         <!-- تب ۲: افزودن صوت -->
@@ -1478,6 +1463,24 @@
             <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIza..." />
             <small style="font-size:0.72rem; color:var(--text-muted);">با وارد کردن کلید از Google AI Studio، تولید متن خودکار و تحلیل هوشمند کارنامه فعال می‌شود.</small>
           </div>
+          <div class="bank-box" style="margin-top:0; margin-bottom:12px;">
+            <label style="color:var(--primary); font-weight:700;">🛡️ تنظیمات سرور و بانک ۱٬۵۰۰ جمله‌ای</label>
+            <div class="option-grid" style="margin-bottom:8px;">
+              <div>
+                <label for="maxOfficialDurInput">سقف زمان رسمی (ثانیه)</label>
+                <input type="number" id="maxOfficialDurInput" min="60" max="600" value="300" />
+              </div>
+              <div>
+                <label for="poolBaseUrlInput">آدرس پایه گیت‌هاب</label>
+                <input type="url" id="poolBaseUrlInput" dir="ltr" value="https://pirhansefid638-maker.github.io/type-speed/" />
+              </div>
+            </div>
+            <label class="checkbox-row" style="margin-bottom:8px;">
+              <input type="checkbox" id="strictPoolSingleDailyCheck" />
+              <span>🔒 قفل تک‌تلاش روزانه حتی برای بانک پویای ۱٬۵۰۰ جمله‌ای</span>
+            </label>
+            <button type="button" id="clearServerPoolCacheBtn" class="mini-icon-btn" style="width:100%; justify-content:center;">🧹 پاک‌سازی کش بسته‌های جملات روی سرور</button>
+          </div>
           <div class="form-group"><label for="newAdminPinInput">تغییر رمز مدیریت (اختیاری)</label><input type="password" id="newAdminPinInput" inputmode="numeric" placeholder="رمز جدید" /></div>
           <div class="btn-row">
             <button type="button" id="saveEventSettingsBtn" class="btn btn-primary">ذخیره تنظیمات</button>
@@ -1523,7 +1526,6 @@
     // =========================================================================
     const KEYS = {
       LOCAL_LB: 'pt_lb_pro_v6',
-      CUSTOM_TEXTS: 'pt_custom_texts_v2',
       OFFLINE_QUEUE: 'pt_offline_queue_v1',
       THEME: 'pt_theme_v1',
       PALETTE: 'pt_palette_v1',
@@ -1532,11 +1534,15 @@
       EVENT_TITLE: 'pt_event_title_v1',
       GEMINI_KEY: 'pt_gemini_api_key_v1',
       LAST_NAME: 'pt_last_player_name_v1',
-      SHEET_CACHE: 'pt_sheet_cache_v1'
+      SHEET_CACHE: 'pt_sheet_cache_v1',
+      DEVICE_ID: 'pt_device_id_v1',
+      ACTIVE_SESSION: 'pt_active_official_session_v18',
+      POOL_SHARD_CACHE_PREFIX: 'pt_pool_shard_v1_'
     };
 
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxnbi3r6aouCRj2yxFpL4GXMBMQAnHmZq_I_gABiUyJBF8Y_Qj8dEK8h19aNVFqPgcQbw/exec';
-    const APP_VERSION = 17; // نسخه ۱۷: ایزوله‌سازی کلمه‌به‌کلمه برای جلوگیری از حفظ شدن ترتیب کلمات در کیبورد گوشی
+    const DEFAULT_POOL_BASE_URL = 'https://pirhansefid638-maker.github.io/type-speed/';
+    const APP_VERSION = 18; // نسخه ۱۸: بانک پویای ۱٬۵۰۰ جمله‌ای + قرنطینه متون رسمی مدیر + قفل تک‌تلاش + تایپ بدون باگ
 
     const WARMUP_TEXTS = [
       "تایپ سریع و دقیق به زبان فارسی نیازمند تمرین مداوم و تمرکز بر چیدمان حروف روی صفحه‌کلید است. در این فرصت کوتاه سعی کنید با آرامش و بدون شتاب بنویسید.",
@@ -1573,7 +1579,7 @@
       lastResultEntry: null, lastMistakeWords: [], lastImageBlob: null, lastImageUrl: null, lastImageFilename: 'typing-card.png',
       textBank: [...DEFAULT_TEXTS], audioBank: [], globalLeaderboard: [],
       speedTimeline: [], wordTimestamps: [], lastWordCountForRhythm: 0,
-      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], examCommittedWords: [], warmupCommittedWords: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false
+      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false, activeSessionId: '', activeSourceType: 'pool', maxOfficialDuration: 300, strictPoolSingleDaily: false, poolMeta: { version: 1, baseUrl: DEFAULT_POOL_BASE_URL, shardCount: 4, totalSentences: 1500 }, poolShardsMem: {}, longWordBurstTotal: 0, longWordFastCount: 0
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1945,8 +1951,6 @@
     // قطع فوری جلسه IME اندروید برای خفه کردن بافر تایپ صوتی (بدون تخریب تایپ اشاره‌ای عادی)
     function killImeSession(textarea) {
       if (!textarea) return;
-      textarea._isComposing = false;
-      textarea._pendingFlush = false;
       try {
         textarea.blur();
       } catch {}
@@ -1995,132 +1999,7 @@
       };
     }
 
-    // =========================================================================
-    // جداسازی کلمه‌به‌کلمه بافر ورودی (ضد پیش‌بینی زنجیره‌ای و ضد یادگیری ترتیب کلمات در کیبورد گوشی)
-    // =========================================================================
-    function isWordIsolatedMode(isExamBox) {
-      return !isExamBox || state.mode === 'text';
-    }
-
-    function getCommittedWordsArr(isExamBox) {
-      return isExamBox ? state.examCommittedWords : state.warmupCommittedWords;
-    }
-
-    function getFullTypedText(isExamBox = true) {
-      const ta = $(isExamBox ? 'examInput' : 'warmupInput');
-      const rawVal = ta ? ta.value : '';
-      if (!isWordIsolatedMode(isExamBox)) return rawVal;
-      const committed = getCommittedWordsArr(isExamBox);
-      const curClean = rawVal.replace(/^[ \t\r\n]+/, '');
-      if (!committed.length) return curClean;
-      return curClean ? `${committed.join(' ')} ${curClean}` : `${committed.join(' ')} `;
-    }
-
-    function getCurrentTargetMeta(isExamBox) {
-      const container = $(isExamBox ? 'examRefBox' : 'warmupRefBox');
-      if (!container || !container._refMeta) return null;
-      const idx = container._currentWordIdx;
-      if (typeof idx === 'number' && idx >= 0 && idx < container._refMeta.length) {
-        return container._refMeta[idx];
-      }
-      return null;
-    }
-
-    function setIsolatedBoxValue(textarea, isExamBox, newVal) {
-      textarea.value = newVal;
-      if (isExamBox) state.lastValidInputValue = newVal;
-      else state.warmupValidValue = newVal;
-      try { textarea.setSelectionRange(newVal.length, newVal.length); } catch {}
-    }
-
-    // مرحله ۱: تخلیه کلمات کامل‌شده روی Space یا Swipe متوالی + پشتیبانی روان از Backspace روی کلمه قبلی
-    function syncWordIsolatedBuffer(textarea, isExamBox, fromCompositionEnd = false) {
-      if (!isWordIsolatedMode(isExamBox)) return;
-      const committed = getCommittedWordsArr(isExamBox);
-      const val = textarea.value;
-
-      // بازگشت به کلمه قبلی با Backspace (وقتی کاربر فاصله نگهبان را پاک می‌کند)
-      if (val.length === 0 && committed.length > 0) {
-        if (isExamBox && state.noBackspace) {
-          setIsolatedBoxValue(textarea, isExamBox, ' ');
-          showToast('حالت بدون پاک‌کن فعال است!');
-          return;
-        }
-        const popped = committed.pop();
-        const prefix = committed.length > 0 ? ' ' : '';
-        setIsolatedBoxValue(textarea, isExamBox, prefix + popped);
-        return;
-      }
-
-      // جلوگیری از رد شدن تصادفی کلمه با زدن فاصله‌های اضافی پشت‌سرهم
-      if (/^[ \t\r\n]+$/.test(val)) {
-        const sentinel = committed.length > 0 ? ' ' : '';
-        if (val !== sentinel) setIsolatedBoxValue(textarea, isExamBox, sentinel);
-        return;
-      }
-
-      // در میانه composition اندروید، تخلیه را به compositionend موکول کن تا کیبورد پرش نداشته باشد
-      if (textarea._isComposing && !fromCompositionEnd) {
-        textarea._pendingFlush = true;
-        return;
-      }
-      textarea._pendingFlush = false;
-
-      const trimmedStart = val.replace(/^[ \t\r\n]+/, '');
-      const endsWithSpace = /[ \t\r\n]$/.test(val);
-      const parts = trimmedStart.split(/[ \t\r\n]+/).filter(Boolean);
-
-      if (!parts.length) {
-        setIsolatedBoxValue(textarea, isExamBox, committed.length > 0 ? ' ' : '');
-        return;
-      }
-
-      // تخلیه کامل پس از زدن فاصله (کیبورد هیچ کلمه قبلی در کادر نمی‌بیند)
-      if (endsWithSpace) {
-        parts.forEach((p) => committed.push(p));
-        setIsolatedBoxValue(textarea, isExamBox, ' ');
-        return;
-      }
-
-      // اگر کاربر بدون زدن فاصله مستقیماً کلمه بعدی را با Swipe وارد کرد (دو کلمه در کادر)
-      if (parts.length >= 2) {
-        for (let i = 0; i < parts.length - 1; i++) committed.push(parts[i]);
-        setIsolatedBoxValue(textarea, isExamBox, ' ' + parts[parts.length - 1]);
-      }
-    }
-
-    // مرحله ۲: تخلیه فوری کلمه اشاره‌ای (Swipe) یا تکمیل‌شده به محض تطابق دقیق با کلمه هدف (برای قطع فوری پیش‌بینی کلمه بعدی)
-    function tryAutoFlushMatchedSwipeWord(textarea, isExamBox, insertedLen, fromCompositionEnd = false) {
-      if (!isWordIsolatedMode(isExamBox)) return false;
-      if (isExamBox && state.examFinished) return false;
-      if (textarea._isComposing && !fromCompositionEnd) {
-        textarea._pendingFlush = true;
-        return false;
-      }
-      // فقط برای درج چندکاراکتری (Swipe یا انتخاب تکمیل کلمه) نه حین تایپ حرف‌به‌حرف
-      const effectiveInsLen = fromCompositionEnd ? Math.max(insertedLen, textarea._lastInsertedLen || 0) : insertedLen;
-      if (effectiveInsLen < 2) return false;
-
-      const trimmed = textarea.value.trim();
-      if (!trimmed || /[ \t\r\n]/.test(trimmed)) return false;
-
-      const targetMeta = getCurrentTargetMeta(isExamBox);
-      if (!targetMeta) return false;
-      // اگر کلمه هدف نیم‌فاصله یا علامت نگارشی دارد، منتظر فاصله بمان تا کاربر فرصت رعایت نگارش را داشته باشد
-      if (targetMeta.hasZwnj) return false;
-      PUNCT_REGEX.lastIndex = 0;
-      if (PUNCT_REGEX.test(targetMeta.raw)) return false;
-
-      if (normalizeBaseNoPenalty(trimmed) === targetMeta.norm) {
-        getCommittedWordsArr(isExamBox).push(trimmed);
-        setIsolatedBoxValue(textarea, isExamBox, ' ');
-        textarea._lastInsertedLen = 0;
-        return true;
-      }
-      return false;
-    }
-
-    // بررسی هوشمند تفاوت تایپ اشاره‌ای/پیشنهاد تکمیل کلمه (مجاز) با تایپ صوتی/رگبار پیشنهاد زنجیره‌ای/پیست (مسدود)
+    // بررسی هوشمند تفاوت تایپ اشاره‌ای/پیشنهاد کلمه (مجاز) با تایپ صوتی/پیست (مسدود)
     function inspectVoiceTypingAttempt(textarea, isExamBox, now) {
       const val = textarea.value;
       const lastValid = isExamBox ? state.lastValidInputValue : state.warmupValidValue;
@@ -2137,7 +2016,7 @@
         }
         triggerFeedback('error');
         showToast(msg);
-        return { ok: false, insertedLen: 0 };
+        return false;
       };
 
       if (insertedLen > 1) {
@@ -2175,7 +2054,7 @@
           }
         }
 
-        // ۴. شکار دیکته صوتی پیوسته و رگبار کلیک روی نوار پیشنهاد کلمات (در حالت صوتی یا کیبوردهای با حافظه داخلی)
+        // ۴. جریان پیوسته و غیرانسانیِ کلمه‌به‌کلمه (شکار دیکته صوتی حتی برای کلمات کوتاه ۲ حرفی)
         const prevBurstTime = isExamBox ? state.lastWordBurstTime : state.warmupLastBurstTime;
         const tsArr = isExamBox ? state.burstTimestamps : state.warmupBurstTimestamps;
 
@@ -2186,12 +2065,21 @@
         if (isExamBox) state.burstTimestamps = recent2600;
         else state.warmupBurstTimestamps = recent2600;
 
-        // دو کلمه کامل زیر ۲۷۰ms (الگوی کلیک پیاپی روی پیشنهادها یا دیکته صوتی) یا ۴ کلمه در ۱.۴ ثانیه یا ۶ کلمه در ۲.۶ ثانیه
-        const impossibleSwipePace = (prevBurstTime > 0 && dtBurst < 270) || (recent1400.length >= 4) || (recent2600.length >= 6);
+        // دو کلمه کامل زیر ۲۴۰ms (غیرممکن برای کشیدن انگشت) یا ۴ کلمه در ۱.۴ ثانیه یا ۶ کلمه در ۲.۶ ثانیه
+        const impossibleSwipePace = (prevBurstTime > 0 && dtBurst < 240) || (recent1400.length >= 4) || (recent2600.length >= 6);
         if (impossibleSwipePace) {
           if (isExamBox) state.burstTimestamps = [];
           else state.warmupBurstTimestamps = [];
-          return reject('🚫 الگوی کلیک پیاپی روی پیشنهادها یا تایپ صوتی مسدود شد! لطفاً با انگشت تایپ کنید.');
+          return reject('🚫 الگوی تزریق کلمات مطابق تایپ صوتی است و مسدود شد! لطفاً با انگشت تایپ کنید.');
+        }
+
+        // پایش بی‌سروصدای نسبت کلمات بلندِ درج‌شده با سرعت غیرعادی ثابت (تله‌متری داوری بدون ایجاد باگ)
+        if (isExamBox && insertedLen >= 6 && prevBurstTime > 0) {
+          state.longWordBurstTotal++;
+          const msPerChar = dtBurst / Math.max(1, insertedLen);
+          if (dtBurst < 360 || msPerChar < 48) {
+            state.longWordFastCount++;
+          }
         }
 
         if (isExamBox) state.lastWordBurstTime = now;
@@ -2204,31 +2092,12 @@
 
       if (isExamBox) state.lastValidInputValue = val;
       else state.warmupValidValue = val;
-      return { ok: true, insertedLen };
+      return true;
     }
 
     function lockInputAntiCheat(textarea, isExamBox = false) {
       const block = (e) => { e.preventDefault(); showToast('کپی و پیست در محیط مسابقه غیرفعال است!'); };
       ['paste', 'copy', 'cut', 'drop', 'contextmenu'].forEach((evt) => textarea.addEventListener(evt, block));
-
-      textarea.addEventListener('compositionstart', () => {
-        textarea._isComposing = true;
-      });
-      textarea.addEventListener('compositionend', () => {
-        textarea._isComposing = false;
-        if (!isWordIsolatedMode(isExamBox)) return;
-        if (isExamBox && state.examFinished) return;
-        if (textarea._pendingFlush || (textarea._lastInsertedLen || 0) >= 2) {
-          syncWordIsolatedBuffer(textarea, isExamBox, true);
-          const fullText = getFullTypedText(isExamBox);
-          const refBox = $(isExamBox ? 'examRefBox' : 'warmupRefBox');
-          const refText = isExamBox ? state.referenceText : state.warmupText;
-          updateLiveHighlight(refBox, refText, fullText, isExamBox);
-          if (tryAutoFlushMatchedSwipeWord(textarea, isExamBox, textarea._lastInsertedLen || 0, true)) {
-            updateLiveHighlight(refBox, refText, getFullTypedText(isExamBox), isExamBox);
-          }
-        }
-      });
 
       // شکار composition چندکلمه‌ای (تایپ صوتی زنده در اندروید چند کلمه را داخل یک composition رشد می‌دهد، اما تایپ اشاره‌ای هرگز)
       textarea.addEventListener('compositionupdate', (e) => {
@@ -2314,15 +2183,24 @@
         return;
       }
       const issues = state.tabSwitchCount + state.burstInsertCount;
-      const micBadge = state.micLockActive ? '🎙️ قفل میکروفون + ضدحافظه کیبورد' : '🔒 ضدحافظه کیبورد + تایپ اشاره‌ای';
+      const micBadge = state.micLockActive ? '🎙️ قفل میکروفون فعال' : '🔒 ضدصوت + تایپ اشاره‌ای';
       $('antiCheatHint').textContent = issues === 0
         ? (state.noBackspace ? `🚫 بدون پاک‌کن | ${micBadge}` : micBadge)
         : `⚠️ هشدار اصالت (${toPersianDigits(state.tabSwitchCount)} خروج تب، ${toPersianDigits(state.burstInsertCount)} تلاش تایپ صوتی)`;
     }
 
     // =========================================================================
-    // ۴. بانک متون، چالش روزانه، بانک صوت و گوگل شیت
+    // ۴. بانک پویای ۱٬۵۰۰ جمله‌ای (۴ بسته)، متون رسمی مدیر، بانک صوت و گوگل شیت
     // =========================================================================
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem(KEYS.DEVICE_ID);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+        localStorage.setItem(KEYS.DEVICE_ID, id);
+      }
+      return id;
+    }
+
     function inferDifficulty(textObj) {
       if (textObj.difficulty && ['آسان', 'متوسط', 'سخت'].includes(textObj.difficulty)) return textObj.difficulty;
       const words = (textObj.content || '').trim().split(/\s+/);
@@ -2330,23 +2208,183 @@
       return avgLen < 4.5 ? 'آسان' : (avgLen > 5.4 ? 'سخت' : 'متوسط');
     }
 
-    function getDailyChallengeText() {
-      const todayKey = new Date().toISOString().slice(0, 10);
-      let h = 0;
-      for (let i = 0; i < todayKey.length; i++) h = (h * 31 + todayKey.charCodeAt(i)) >>> 0;
-      return state.textBank[h % state.textBank.length] || DEFAULT_TEXTS[0];
+    function getTodayDateKey() {
+      try {
+        // تاریخ روز بر اساس منطقه زمانی تهران برای هماهنگی کامل با سرور
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+      } catch {}
+      return new Date().toISOString().slice(0, 10);
     }
 
-    function getLocalCustomTexts() {
-      try { const l = JSON.parse(localStorage.getItem(KEYS.CUSTOM_TEXTS) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+    // محاسبه دقیق تعداد جملات متناسب با زمان آزمون (هم‌سنگ ۱۰۰٪ با Code.gs نسخه ۱۸)
+    function calcSentenceCountForDuration(duration, completionMode) {
+      if (completionMode) return 6;
+      const dur = Math.max(15, Math.min(600, Number(duration) || 60));
+      const targetWords = Math.ceil((dur / 60) * 145);
+      return Math.max(5, Math.min(36, Math.ceil(targetWords / 18)));
+    }
+
+    function hashSeed32(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function createPrng(seedStr) {
+      if (!seedStr) return Math.random;
+      let a = hashSeed32(seedStr);
+      return () => {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickUniqueRandom(arr, count, rng) {
+      const n = arr.length;
+      const k = Math.min(count, n);
+      const idx = Array.from({ length: n }, (_, i) => i);
+      for (let i = 0; i < k; i++) {
+        const j = i + Math.floor(rng() * (n - i));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      return idx.slice(0, k).map((i) => arr[i]);
+    }
+
+    function shuffleArray(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    async function loadPoolShardClient(shardId) {
+      const count = Math.max(1, Number(state.poolMeta?.shardCount) || 4);
+      const sid = Math.max(1, Math.min(count, Number(shardId) || 1));
+      if (state.poolShardsMem[sid]) return state.poolShardsMem[sid];
+
+      const cacheKey = KEYS.POOL_SHARD_CACHE_PREFIX + sid;
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && Array.isArray(parsed.e) && Array.isArray(parsed.m) && Array.isArray(parsed.h)) {
+            state.poolShardsMem[sid] = parsed;
+            return parsed;
+          }
+        }
+      } catch {}
+
+      const base = (state.poolMeta?.baseUrl || DEFAULT_POOL_BASE_URL).replace(/\/+$/, '') + '/';
+      const urls = window.location.protocol.startsWith('http')
+        ? [`./pools/p${sid}.json`, `${base}pools/p${sid}.json`]
+        : [`${base}pools/p${sid}.json`];
+
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { cache: 'default' });
+          if (!res.ok) continue;
+          const parsed = await res.json();
+          if (parsed && Array.isArray(parsed.e) && Array.isArray(parsed.m) && Array.isArray(parsed.h)) {
+            state.poolShardsMem[sid] = parsed;
+            // ذخیره حداکثر ۲ بسته اخیر در localStorage برای حفظ فضای حافظه گوشی
+            try {
+              for (let old = 1; old <= count; old++) {
+                if (old !== sid && old !== (sid === 1 ? 2 : 1)) {
+                  localStorage.removeItem(KEYS.POOL_SHARD_CACHE_PREFIX + old);
+                }
+              }
+              localStorage.setItem(cacheKey, JSON.stringify(parsed));
+            } catch {}
+            return parsed;
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    async function buildPracticePoolText(duration, completionMode, difficultyFilter, isDaily) {
+      const todayKey = getTodayDateKey();
+      const seedStr = isDaily ? `DAILY_${todayKey}_${completionMode ? 'C' : duration}_${difficultyFilter}` : '';
+      const rng = createPrng(seedStr);
+      const shardCount = Math.max(1, Number(state.poolMeta?.shardCount) || 4);
+      const shardId = 1 + Math.floor(rng() * shardCount);
+      const shard = await loadPoolShardClient(shardId);
+      const totalCount = calcSentenceCountForDuration(duration, completionMode);
+
+      if (shard) {
+        let chosen = [];
+        if (difficultyFilter === 'آسان') chosen = pickUniqueRandom(shard.e, totalCount, rng);
+        else if (difficultyFilter === 'متوسط') chosen = pickUniqueRandom(shard.m, totalCount, rng);
+        else if (difficultyFilter === 'سخت') chosen = pickUniqueRandom(shard.h, totalCount, rng);
+        else {
+          const base = Math.floor(totalCount / 3);
+          const rem = totalCount % 3;
+          chosen = chosen
+            .concat(pickUniqueRandom(shard.e, base + (rem >= 1 ? 1 : 0), rng))
+            .concat(pickUniqueRandom(shard.m, base + (rem >= 2 ? 1 : 0), rng))
+            .concat(pickUniqueRandom(shard.h, base, rng));
+          chosen = shuffleArray(chosen, rng);
+        }
+        return {
+          text: chosen.join(' '),
+          title: isDaily
+            ? `چالش روزانه (${todayKey})`
+            : `بانک پویای ۱٬۵۰۰ جمله‌ای (بسته ${toPersianDigits(shardId)} • ${toPersianDigits(chosen.length)} جمله)`,
+          itemId: isDaily ? `daily-${todayKey}` : `pool-s${shardId}`,
+          fromPool: true
+        };
+      }
+
+      // پشتیبان اضطراری آفلاین اگر هنوز پوشه pools آپلود نشده یا اینترنت قطع باشد
+      const fallbackList = state.textBank.filter((t) => !t.isOfficial && t.content);
+      const pool = fallbackList.length ? fallbackList : DEFAULT_TEXTS;
+      const picked = pool[Math.floor(rng() * pool.length)] || DEFAULT_TEXTS[0];
+      return { text: picked.content, title: `${picked.title} (پشتیبان محلی)`, itemId: picked.id, fromPool: false };
+    }
+
+    function updatePoolInfoHint() {
+      const hint = $('poolInfoHint');
+      if (!hint) return;
+      const selVal = $('textSelect')?.value || 'pool';
+      let dur = state.duration;
+      if (document.querySelector('[data-duration="custom"]')?.classList.contains('selected')) {
+        const c = parseInt($('customDurationInput')?.value || '', 10);
+        if (c >= 15) dur = c;
+      }
+      if (selVal === 'pool' || selVal === 'daily_pool') {
+        const sc = calcSentenceCountForDuration(dur, state.completionMode);
+        const diffTxt = state.difficultyFilter === 'all' ? 'متعادل از هر ۳ سطح' : `سطح ${state.difficultyFilter}`;
+        const durTxt = state.completionMode ? 'حالت تکمیل متن' : `${toPersianDigits(dur)} ثانیه`;
+        hint.style.display = 'block';
+        hint.textContent = `📐 متناسب با ${durTxt}: ${toPersianDigits(sc)} جمله (${diffTxt}) از بانک ۱٬۵۰۰ جمله‌ای`;
+      } else if (selVal.startsWith('sheet:')) {
+        const id = selVal.slice(6);
+        const found = state.textBank.find((t) => String(t.id) === id);
+        hint.style.display = 'block';
+        hint.textContent = found?.isOfficial
+          ? '🔒 متن اختصاصی مسابقه رسمی مدیر: تا لحظه شروع آزمون پنهان است و فقط ۱ بار مجاز به شرکت هستید.'
+          : '📄 متن تمرینی ثبت‌شده توسط مدیر در گوگل شیت.';
+      } else {
+        hint.style.display = 'none';
+      }
     }
 
     function deduplicateTexts(list) {
       const seen = new Set();
       const out = [];
       (Array.isArray(list) ? list : []).forEach((t) => {
-        if (!t || !t.title || !t.content) return;
-        const key = `${String(t.title).trim()}||${normalizeBaseNoPenalty(t.content).slice(0, 60)}`;
+        if (!t || !t.title) return;
+        if (!t.content && !t.quarantined) return;
+        const key = t.id ? `id:${t.id}` : `${String(t.title).trim()}||${normalizeBaseNoPenalty(t.content).slice(0, 60)}`;
         if (!seen.has(key)) {
           seen.add(key);
           out.push(t);
@@ -2362,86 +2400,97 @@
       } catch { return null; }
     }
 
-    function saveSheetCache(texts, audios, leaderboard) {
+    function saveSheetCache(texts, audios, leaderboard, meta = {}) {
       try {
         localStorage.setItem(KEYS.SHEET_CACHE, JSON.stringify({
           texts: Array.isArray(texts) ? texts : [],
           audios: Array.isArray(audios) ? audios : [],
           leaderboard: Array.isArray(leaderboard) ? leaderboard : [],
+          maxOfficialDuration: meta.maxOfficialDuration || 300,
+          strictPoolSingleDaily: Boolean(meta.strictPoolSingleDaily),
+          poolMeta: meta.poolMeta || state.poolMeta,
           updatedAt: Date.now()
         }));
       } catch {}
     }
 
-    // آماده‌سازی فوری برنامه از حافظه محلی (بدون معطلی برای اینترنت یا گوگل شیت)
     function initLocalFirstData() {
-      const localTexts = getLocalCustomTexts();
       const cache = loadSheetCache();
       if (cache && (cache.texts?.length || cache.audios?.length || cache.leaderboard?.length)) {
-        const merged = deduplicateTexts([...(cache.texts || []), ...localTexts]);
-        state.textBank = merged.length ? merged : [...DEFAULT_TEXTS];
+        state.textBank = deduplicateTexts(cache.texts || []);
         state.audioBank = Array.isArray(cache.audios) ? cache.audios : [];
         state.globalLeaderboard = Array.isArray(cache.leaderboard) ? cache.leaderboard : [];
-        $('bankSyncLabel').textContent = `⚡ آماده (کش محلی: ${toPersianDigits(state.textBank.length)} متن) • در حال بروزرسانی پس‌زمینه...`;
+        if (cache.maxOfficialDuration) state.maxOfficialDuration = Number(cache.maxOfficialDuration) || 300;
+        state.strictPoolSingleDaily = Boolean(cache.strictPoolSingleDaily);
+        if (cache.poolMeta) state.poolMeta = cache.poolMeta;
+        $('bankSyncLabel').textContent = `⚡ آماده (بانک ۱٬۵۰۰ جمله‌ای + ${toPersianDigits(state.textBank.length)} متن مدیر) • همگام‌سازی پس‌زمینه...`;
       } else {
-        state.textBank = deduplicateTexts([...localTexts, ...DEFAULT_TEXTS]);
+        state.textBank = [];
         state.audioBank = [];
         state.globalLeaderboard = [];
-        $('bankSyncLabel').textContent = `⚡ آماده (حالت محلی: ${toPersianDigits(state.textBank.length)} متن) • اتصال در پس‌زمینه...`;
+        $('bankSyncLabel').textContent = '⚡ بانک ۱٬۵۰۰ جمله‌ای آماده • اتصال به گوگل شیت در پس‌زمینه...';
       }
       populateBankDropdowns();
       applyUrlChallengeParams(false);
+      // پیش‌بارگذاری بی‌سروصدای بسته اول جملات برای شروع فوری تمرین
+      setTimeout(() => { loadPoolShardClient(1); }, 300);
     }
 
     function populateBankDropdowns() {
       const textSel = $('textSelect');
       const prevVal = textSel.value;
-      const prevSelectedText = (prevVal !== 'daily' && prevVal !== 'random' && state.textBank[parseInt(prevVal, 10)])
-        ? state.textBank[parseInt(prevVal, 10)].title : null;
 
-      const daily = getDailyChallengeText();
-      textSel.innerHTML = `<option value="daily">📅 چالش روزانه امروز (${escapeHtml(daily.title)})</option><option value="random">🎲 انتخاب تصادفی از این سطح</option>`;
-      state.textBank.forEach((t, idx) => {
+      textSel.innerHTML =
+        '<option value="pool">🎲 بانک پویای ۱٬۵۰۰ جمله‌ای (ترکیب تازه — ضدحافظه کیبورد)</option>' +
+        '<option value="daily_pool">📅 چالش روزانه امروز (مشترک برای همه — تک‌تلاش رسمی)</option>';
+
+      const isOfficialRun = state.runType === 'official';
+      state.textBank.forEach((t) => {
         t.difficulty = inferDifficulty(t);
+        const isOffText = Boolean(t.isOfficial || t.quarantined || String(t.category || '').includes('مسابقه') || String(t.category || '').includes('رسمی'));
+        // قرنطینه کامل: متون مسابقه رسمی مدیر در حالت تمرین آزاد هرگز نمایش داده نمی‌شوند!
+        if (isOffText && !isOfficialRun) return;
         if (state.difficultyFilter !== 'all' && t.difficulty !== state.difficultyFilter) return;
+
         const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = `[${t.difficulty}] ${t.title}`;
+        opt.value = `sheet:${t.id}`;
+        opt.textContent = isOffText
+          ? `🔒 [مسابقه رسمی - ${t.difficulty}] ${t.title}`
+          : `📄 [متن مدیر - ${t.difficulty}] ${t.title}`;
         textSel.appendChild(opt);
       });
 
-      if (prevSelectedText) {
-        const matchedIdx = state.textBank.findIndex((t) => t.title === prevSelectedText);
-        if (matchedIdx !== -1 && [...textSel.options].some((o) => o.value === String(matchedIdx))) {
-          textSel.value = String(matchedIdx);
-        } else if (prevVal && [...textSel.options].some((o) => o.value === prevVal)) {
-          textSel.value = prevVal;
-        }
-      } else if (prevVal && [...textSel.options].some((o) => o.value === prevVal)) {
+      if (prevVal && [...textSel.options].some((o) => o.value === prevVal)) {
         textSel.value = prevVal;
+      } else {
+        textSel.value = 'pool';
       }
+      updatePoolInfoHint();
 
       const audioSel = $('audioBankSelect');
       const prevAudioVal = audioSel.value;
       audioSel.innerHTML = state.audioBank.length
-        ? state.audioBank.map((a, idx) => `<option value="${idx}">🎧 ${escapeHtml(a.title)}</option>`).join('')
+        ? state.audioBank.map((a, idx) => `<option value="${idx}">${a.isOfficial ? '🔒 ' : '🎧 '}${escapeHtml(a.title)}</option>`).join('')
         : `<option value="">${state.isBgSyncing ? '⏳ در حال دریافت صوت‌ها در پس‌زمینه...' : 'صوتی در شیت «بانک_صوت» ثبت نشده است'}</option>`;
       if (prevAudioVal && [...audioSel.options].some((o) => o.value === prevAudioVal)) {
         audioSel.value = prevAudioVal;
       }
     }
 
-    $('textSelect').addEventListener('change', () => { state.userPickedTextManually = true; });
+    $('textSelect').addEventListener('change', () => {
+      state.userPickedTextManually = true;
+      updatePoolInfoHint();
+    });
     $('audioBankSelect').addEventListener('change', () => { state.userPickedAudioManually = true; });
+    $('customDurationInput').addEventListener('input', updatePoolInfoHint);
 
     async function loadDataFromSheet({ silent = false } = {}) {
       if (state.isBgSyncing) return;
       state.isBgSyncing = true;
       startBgSyncIndicator('همگام‌سازی شیت...');
       if (!silent) {
-        $('bankSyncLabel').textContent = `⚡ ${toPersianDigits(state.textBank.length)} متن آماده • در حال همگام‌سازی در پس‌زمینه...`;
+        $('bankSyncLabel').textContent = '⚡ بانک ۱٬۵۰۰ جمله‌ای آماده • در حال همگام‌سازی شیت...';
       }
-      const localTexts = getLocalCustomTexts();
       try {
         const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL);
         const data = await res.json();
@@ -2449,18 +2498,23 @@
           const sheetTexts = Array.isArray(data.texts) ? data.texts : [];
           const sheetAudios = Array.isArray(data.audios) ? data.audios : [];
           const sheetLb = Array.isArray(data.leaderboard) ? data.leaderboard : [];
-          saveSheetCache(sheetTexts, sheetAudios, sheetLb);
-          const merged = deduplicateTexts([...sheetTexts, ...localTexts]);
-          state.textBank = merged.length ? merged : [...DEFAULT_TEXTS];
+          if (data.maxOfficialDuration) state.maxOfficialDuration = Number(data.maxOfficialDuration) || 300;
+          state.strictPoolSingleDaily = Boolean(data.strictPoolSingleDaily);
+          if (data.poolMeta) state.poolMeta = data.poolMeta;
+          saveSheetCache(sheetTexts, sheetAudios, sheetLb, {
+            maxOfficialDuration: state.maxOfficialDuration,
+            strictPoolSingleDaily: state.strictPoolSingleDaily,
+            poolMeta: state.poolMeta
+          });
+          state.textBank = deduplicateTexts(sheetTexts);
           state.audioBank = sheetAudios;
           state.globalLeaderboard = sheetLb;
           state.sheetConnectedOnce = true;
-          $('bankSyncLabel').textContent = `✅ آنلاین: ${toPersianDigits(state.textBank.length)} متن و ${toPersianDigits(state.audioBank.length)} صوت همگام شد.`;
+          const officialCount = state.textBank.filter((t) => t.isOfficial || t.quarantined).length;
+          $('bankSyncLabel').textContent = `✅ آنلاین: ۱٬۵۰۰ جمله پویا + ${toPersianDigits(officialCount)} متن رسمی و ${toPersianDigits(state.audioBank.length)} صوت همگام شد.`;
         } else throw new Error();
       } catch {
-        // در صورت قطع اینترنت، کش محلی و متون پیش‌فرض دست‌نخورده و فعال می‌مانند
-        if (!state.textBank.length) state.textBank = deduplicateTexts([...localTexts, ...DEFAULT_TEXTS]);
-        $('bankSyncLabel').textContent = `📱 حالت محلی/آفلاین (${toPersianDigits(state.textBank.length)} متن آماده)`;
+        $('bankSyncLabel').textContent = '📱 حالت آفلاین/محلی (بانک ۱٬۵۰۰ جمله‌ای برای تمرین آماده است)';
       } finally {
         state.isBgSyncing = false;
         stopBgSyncIndicator();
@@ -2499,21 +2553,21 @@
       let sentCount = 0;
       try {
         for (const item of q) {
-          // جلوگیری از ارسال هم‌زمان (Race Condition) برای رکوردی که همین الان در حال ارسال است
-          if (item.verifyCode && state.inFlightVerifyCodes.has(item.verifyCode)) {
+          const trackKey = item.sessionId || item.verifyCode;
+          if (trackKey && state.inFlightVerifyCodes.has(trackKey)) {
             rem.push(item);
             continue;
           }
-          if (item.verifyCode) state.inFlightVerifyCodes.add(item.verifyCode);
+          if (trackKey) state.inFlightVerifyCodes.add(trackKey);
           try {
             const r = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
             const d = await r.json();
             if (d.status === 'ok') sentCount++;
-            else if (!d.versionBlocked) rem.push(item);
+            else if (!d.versionBlocked && !(d.message && String(d.message).includes('مهلت'))) rem.push(item);
           } catch {
             rem.push(item);
           } finally {
-            if (item.verifyCode) state.inFlightVerifyCodes.delete(item.verifyCode);
+            if (trackKey) state.inFlightVerifyCodes.delete(trackKey);
           }
         }
         setOfflineQueue(rem);
@@ -2533,7 +2587,7 @@
     });
     updateOfflineQueueUI();
 
-    // لینک اختصاصی چالش (اعمال فوری تنظیمات عمومی + اعمال مجدد متن/صوت پس از اتصال پس‌زمینه)
+    // لینک اختصاصی چالش (پشتیبانی کامل از بانک پویا، چالش روزانه و متون اختصاصی مدیر)
     let urlBaseParamsApplied = false;
     function applyUrlChallengeParams(fromSheetSync = false) {
       const params = new URLSearchParams(window.location.search);
@@ -2544,6 +2598,8 @@
         if (params.get('event')) { state.eventTitle = params.get('event'); updateEventTitleUI(); }
         const run = params.get('run'); if (run) document.querySelector(`[data-run-type="${run}"]`)?.click();
         const mode = params.get('mode'); if (mode) document.querySelector(`[data-mode="${mode}"]`)?.click();
+        const diff = params.get('diff');
+        if (diff) document.querySelector(`#difficultyFilterRow [data-diff="${diff}"]`)?.click();
         const dur = params.get('dur');
         if (dur) {
           const preset = document.querySelector(`[data-duration="${dur}"]`);
@@ -2554,11 +2610,12 @@
         $('challengeBanner').textContent = '🔗 تنظیمات چالش از لینک اختصاصی بارگذاری شد. نام خود را وارد کنید و شروع کنید!';
       }
 
-      // انتخاب متن/صوت چالش تا وقتی کاربر دستی عوض نکرده و هنوز وارد آزمون نشده
       const inSetup = $('view-setup').classList.contains('active');
       if (inSetup || !fromSheetSync) {
-        if (!state.userPickedTextManually && params.get('textIdx') && $('textSelect').querySelector(`option[value="${params.get('textIdx')}"]`)) {
-          $('textSelect').value = params.get('textIdx');
+        const srcParam = params.get('src');
+        if (!state.userPickedTextManually && srcParam && $('textSelect').querySelector(`option[value="${CSS.escape(srcParam)}"]`)) {
+          $('textSelect').value = srcParam;
+          updatePoolInfoHint();
         }
         if (!state.userPickedAudioManually && params.get('audioIdx') && $('audioBankSelect').querySelector(`option[value="${params.get('audioIdx')}"]`)) {
           $('audioBankSelect').value = params.get('audioIdx');
@@ -2965,7 +3022,7 @@
       const completedCount = endsWithSpace ? typedTokens.length : Math.max(0, typedTokens.length - 1);
       const currentRawToken = endsWithSpace ? '' : (typedTokens[typedTokens.length - 1] || '');
 
-      let cursor = 0, errCountNow = 0, totalRefTokens = 0, activeSpanIdx = -1;
+      let cursor = 0, errCountNow = 0, totalRefTokens = 0, activeSpanIdx = 0;
       let currentWordHasError = false;
       let expectedWordForAlert = '';
       let activeSpanEl = null;
@@ -3008,9 +3065,6 @@
         }
         cursor = endCursor;
       }
-
-      if (activeSpanIdx === -1) activeSpanIdx = Math.max(0, metaList.length - 1);
-      container._currentWordIdx = activeSpanIdx;
 
       // گذر دوم: به‌روزرسانی تفاضلی DOM (فقط کلماتی که واقعاً تغییر کرده‌اند!)
       const useFocusDim = Boolean(isExam && state.focusLine);
@@ -3133,6 +3187,10 @@
         $('participantNameLabel').textContent = state.runType === 'practice'
           ? 'نام و نام خانوادگی (در تمرین اختیاری)'
           : 'نام و نام خانوادگی (الزامی)';
+        populateBankDropdowns();
+        if (state.runType === 'official' && state.audioSourceType !== 'bank') {
+          document.querySelector('[data-audio-src="bank"]')?.click();
+        }
         updateMicStatusBanner();
       });
     });
@@ -3148,6 +3206,10 @@
 
     document.querySelectorAll('[data-audio-src]').forEach((tab) => {
       tab.addEventListener('click', () => {
+        if (state.runType === 'official' && tab.dataset.audioSrc !== 'bank') {
+          showToast('🔒 در مسابقه رسمی فقط فایل‌های صوتی تاییدشده در بانک گوگل شیت مجاز هستند.');
+          return;
+        }
         document.querySelectorAll('[data-audio-src]').forEach((t) => t.classList.remove('active'));
         tab.classList.add('active'); state.audioSourceType = tab.dataset.audioSrc;
         $('audioBankGroup').style.display = state.audioSourceType === 'bank' ? 'block' : 'none';
@@ -3169,6 +3231,7 @@
           $('customDurationWrap').classList.remove('visible');
           if (val !== 'complete') state.duration = parseInt(val, 10);
         }
+        updatePoolInfoHint();
       });
     });
 
@@ -3186,7 +3249,169 @@
       renderLeaderboard(); switchView('view-result', 'جدول امتیازات');
     });
 
-    $('startFlowBtn').addEventListener('click', () => {
+    function getStoredOfficialSession() {
+      try {
+        const raw = sessionStorage.getItem(KEYS.ACTIVE_SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+    function saveStoredOfficialSession(obj) {
+      try {
+        if (obj) sessionStorage.setItem(KEYS.ACTIVE_SESSION, JSON.stringify(obj));
+        else sessionStorage.removeItem(KEYS.ACTIVE_SESSION);
+      } catch {}
+    }
+
+    async function requestOfficialSessionFromServer(sourceType, itemId) {
+      const stored = getStoredOfficialSession();
+      let resumeSessionId = '';
+      if (stored && stored.name === state.name && stored.mode === state.mode &&
+          stored.sourceType === sourceType && stored.itemId === itemId) {
+        resumeSessionId = stored.sessionId || '';
+      }
+
+      const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'startOfficialSession',
+          appVersion: APP_VERSION,
+          name: state.name,
+          groupTag: state.groupTag,
+          deviceId: getOrCreateDeviceId(),
+          mode: state.mode,
+          sourceType: sourceType,
+          itemId: itemId,
+          duration: state.duration,
+          completionMode: state.completionMode,
+          difficultyFilter: state.difficultyFilter,
+          resumeSessionId: resumeSessionId
+        })
+      });
+      return await res.json();
+    }
+
+    async function prepareAndLaunchRun(triggerBtn = null) {
+      if (state.runType === 'official' && !isMobileTouchDevice()) {
+        showToast('💻 مسابقه رسمی فقط با گوشی موبایل مجاز است؛ به حالت تمرین تغییر دهید.');
+        applyDevicePolicy();
+        switchView('view-setup');
+        return;
+      }
+
+      const prevBtnText = triggerBtn ? triggerBtn.textContent : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = state.runType === 'official'
+          ? '⏳ در حال آماده‌سازی جلسه رسمی از سرور...'
+          : '⏳ در حال چیدمان متن تازه...';
+      }
+
+      try {
+        state.activeSessionId = '';
+
+        if (state.runType === 'official') {
+          let sourceType = 'pool';
+          let itemId = '';
+
+          if (state.mode === 'text') {
+            const selVal = $('textSelect').value || 'pool';
+            if (selVal === 'daily_pool') {
+              sourceType = 'daily_pool';
+            } else if (selVal.startsWith('sheet:')) {
+              sourceType = 'sheet_text';
+              itemId = selVal.slice(6);
+            } else {
+              sourceType = 'pool';
+            }
+          } else {
+            sourceType = 'sheet_audio';
+            const idx = $('audioBankSelect').value;
+            if (idx === '' || !state.audioBank[idx]) {
+              showToast('صوتی از بانک گوگل شیت انتخاب نشده است.');
+              return;
+            }
+            itemId = String(state.audioBank[idx].id || '');
+          }
+
+          state.activeSourceType = sourceType;
+          state.activeItemId = itemId;
+
+          const data = await requestOfficialSessionFromServer(sourceType, itemId);
+          if (data.status !== 'ok') {
+            showToast(data.message || 'خطا در شروع جلسه رسمی.');
+            return;
+          }
+
+          state.activeSessionId = data.sessionId;
+          state.referenceText = data.referenceText;
+          state.activeTitle = data.title || 'مسابقه رسمی';
+          if (data.audioUrl) state.activeAudioSrc = data.audioUrl;
+          if (data.duration && !data.completionMode) state.duration = Number(data.duration);
+          state.completionMode = Boolean(data.completionMode);
+
+          saveStoredOfficialSession({
+            sessionId: data.sessionId,
+            name: state.name,
+            mode: state.mode,
+            sourceType: sourceType,
+            itemId: itemId
+          });
+
+          if (data.resumed) {
+            showToast('🔄 جلسه رسمی فعال قبلی شما بازیابی شد.');
+          }
+        } else {
+          // حالت تمرین آزاد: تولید متن تازه متناسب با زمان از بانک ۱٬۵۰۰ جمله‌ای یا متون تمرینی شیت
+          if (state.mode === 'text') {
+            const selVal = $('textSelect').value || 'pool';
+            if (selVal === 'pool' || selVal === 'daily_pool') {
+              const built = await buildPracticePoolText(state.duration, state.completionMode, state.difficultyFilter, selVal === 'daily_pool');
+              state.referenceText = built.text;
+              state.activeTitle = built.title;
+              state.activeItemId = built.itemId;
+              state.activeSourceType = selVal;
+            } else if (selVal.startsWith('sheet:')) {
+              const id = selVal.slice(6);
+              const found = state.textBank.find((t) => String(t.id) === id && !t.isOfficial && !t.quarantined && t.content);
+              if (!found) {
+                showToast('این متن فقط در مسابقه رسمی در دسترس است.');
+                return;
+              }
+              state.referenceText = found.content;
+              state.activeTitle = found.title;
+              state.activeItemId = String(found.id);
+              state.activeSourceType = 'sheet_text';
+            }
+          } else {
+            state.completionMode = false;
+            if (state.audioSourceType === 'bank') {
+              const idx = $('audioBankSelect').value;
+              if (idx === '' || !state.audioBank[idx]) { showToast('صوتی انتخاب نشده است.'); return; }
+              const a = state.audioBank[idx];
+              if (!a.transcript) { showToast('این صوت مخصوص مسابقه رسمی است.'); return; }
+              state.activeAudioSrc = a.url; state.referenceText = a.transcript; state.activeItemId = String(a.id || ''); state.activeTitle = a.title;
+            } else {
+              const src = state.audioSourceType === 'file' ? state.audioObjectUrl : $('audioUrlInput').value.trim();
+              const transcript = $('audioTranscriptInput').value.trim();
+              if (!src || !transcript) { showToast('فایل/لینک صوت و متن مرجع را کامل کنید.'); return; }
+              state.activeAudioSrc = src; state.referenceText = transcript; state.activeItemId = 'custom'; state.activeTitle = 'صوت سفارشی';
+            }
+          }
+        }
+
+        launchCurrentRun();
+      } catch (err) {
+        showToast('⚠️ عدم ارتباط با سرور برای شروع جلسه رسمی. اتصال اینترنت را بررسی کنید.');
+      } finally {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = prevBtnText;
+        }
+      }
+    }
+
+    $('startFlowBtn').addEventListener('click', async () => {
       if (state.runType === 'official' && !isMobileTouchDevice()) {
         showToast('💻 مسابقه رسمی فقط با گوشی موبایل مجاز است؛ به حالت تمرین تغییر دهید.');
         applyDevicePolicy();
@@ -3205,35 +3430,12 @@
 
       if (document.querySelector('[data-duration="custom"]').classList.contains('selected')) {
         const customSec = parseInt($('customDurationInput').value, 10);
-        if (!customSec || customSec < 15 || customSec > 1800) { showToast('زمان دلخواه بین ۱۵ تا ۱۸۰۰ ثانیه باشد.'); return; }
-        state.duration = customSec;
-      }
-
-      if (state.mode === 'text') {
-        const selVal = $('textSelect').value;
-        let chosen;
-        if (selVal === 'daily') chosen = getDailyChallengeText();
-        else if (selVal === 'random') {
-          const pool = state.textBank.filter((t) => state.difficultyFilter === 'all' || t.difficulty === state.difficultyFilter);
-          const list = pool.length ? pool : state.textBank;
-          chosen = list[Math.floor(Math.random() * list.length)];
-        } else chosen = state.textBank[parseInt(selVal, 10)] || state.textBank[0];
-        state.referenceText = chosen.content;
-        state.activeItemId = String(chosen.id || '');
-        state.activeTitle = selVal === 'daily' ? `چالش روزانه: ${chosen.title}` : chosen.title;
-      } else {
-        state.completionMode = false;
-        if (state.audioSourceType === 'bank') {
-          const idx = $('audioBankSelect').value;
-          if (idx === '' || !state.audioBank[idx]) { showToast('صوتی انتخاب نشده است.'); return; }
-          const a = state.audioBank[idx];
-          state.activeAudioSrc = a.url; state.referenceText = a.transcript; state.activeItemId = String(a.id || ''); state.activeTitle = a.title;
-        } else {
-          const src = state.audioSourceType === 'file' ? state.audioObjectUrl : $('audioUrlInput').value.trim();
-          const transcript = $('audioTranscriptInput').value.trim();
-          if (!src || !transcript) { showToast('فایل/لینک صوت و متن مرجع را کامل کنید.'); return; }
-          state.activeAudioSrc = src; state.referenceText = transcript; state.activeItemId = 'custom'; state.activeTitle = 'صوت سفارشی';
+        const maxAllowed = state.runType === 'official' ? state.maxOfficialDuration : 1800;
+        if (!customSec || customSec < 15 || customSec > maxAllowed) {
+          showToast(`مدت زمان مجاز در این حالت بین ۱۵ تا ${toPersianDigits(maxAllowed)} ثانیه است.`);
+          return;
         }
+        state.duration = customSec;
       }
 
       state.name = name;
@@ -3245,17 +3447,12 @@
       state.noBackspace = $('noBackspaceCheck').checked;
       state.feedbackEnabled = $('feedbackToggleCheck').checked;
       state.zenEnabled = $('zenModeCheck').checked;
-      launchCurrentRun();
+
+      await prepareAndLaunchRun($('startFlowBtn'));
     });
 
-    // راه‌انداز یکپارچه برای شروع و «تکرار مسابقه» جهت تضمین فعال‌سازی مجدد قفل میکروفون
+    // راه‌انداز یکپارچه برای شروع آزمون پس از آماده‌سازی متن/جلسه
     function launchCurrentRun() {
-      if (state.runType === 'official' && !isMobileTouchDevice()) {
-        showToast('💻 مسابقه رسمی فقط با گوشی موبایل مجاز است.');
-        applyDevicePolicy();
-        switchView('view-setup');
-        return;
-      }
       if (state.runType === 'official' && canUseHardwareMicLock()) {
         acquireMicLock().then((locked) => {
           if (!locked) showToast('⚠️ قفل میکروفون تایید نشد (در گزارش اصالت ثبت می‌شود).');
@@ -3269,7 +3466,7 @@
     // گرم‌کردن
     function startWarmupPhase() {
       clearInterval(state.timerId); clearInterval(state.ghostTimerId);
-      state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupCommittedWords = []; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = []; $('warmupInput')._isComposing = false; $('warmupInput')._pendingFlush = false; $('warmupInput')._lastInsertedLen = 0;
+      state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = [];
       state.warmupText = WARMUP_TEXTS[Math.floor(Math.random() * WARMUP_TEXTS.length)];
       $('warmupUserLabel').textContent = state.name;
       $('warmupTimer').textContent = formatTime(15); $('warmupTimer').classList.remove('low');
@@ -3285,17 +3482,9 @@
     }
 
     $('warmupInput').addEventListener('input', (e) => {
-      const check = inspectVoiceTypingAttempt(e.target, false, Date.now());
-      if (!check.ok) return;
-      e.target._lastInsertedLen = check.insertedLen;
-      syncWordIsolatedBuffer(e.target, false, false);
-      let fullWarmup = getFullTypedText(false);
-      updateLiveHighlight($('warmupRefBox'), state.warmupText, fullWarmup, false);
-      if (tryAutoFlushMatchedSwipeWord(e.target, false, check.insertedLen, false)) {
-        fullWarmup = getFullTypedText(false);
-        updateLiveHighlight($('warmupRefBox'), state.warmupText, fullWarmup, false);
-      }
-      if (!state.timerStarted && fullWarmup.trim().length > 0) {
+      if (!inspectVoiceTypingAttempt(e.target, false, Date.now())) return;
+      updateLiveHighlight($('warmupRefBox'), state.warmupText, e.target.value, false);
+      if (!state.timerStarted && e.target.value.length > 0) {
         state.timerStarted = true;
         state.timerId = setInterval(() => {
           state.remainingSeconds--; $('warmupTimer').textContent = formatTime(state.remainingSeconds);
@@ -3347,7 +3536,7 @@
           $('examTimer').textContent = formatTime(state.remainingSeconds);
         }
 
-        const norm = normalizeBaseNoPenalty(getFullTypedText(true));
+        const norm = normalizeBaseNoPenalty($('examInput').value);
         const wCount = norm ? norm.split(' ').length : 0;
         const mins = Math.max(elapsedSec, 1) / 60;
         const curCpm = Math.round(norm.length / mins), curWpm = Math.round(curCpm / 5);
@@ -3371,9 +3560,9 @@
       state.startTimestamp = null; state.remainingSeconds = state.duration; state.elapsedCountUp = 0;
       state.audioSpeed = 1; state.speedTimeline = []; state.wordTimestamps = []; state.lastWordCountForRhythm = 0;
       state.tabSwitchCount = 0; state.burstInsertCount = 0; state.lastInputLength = 0;
-      state.lastValidInputValue = ''; state.examCommittedWords = []; state.lastInputTime = 0; state.lastWordBurstTime = 0; $('examInput')._isComposing = false; $('examInput')._pendingFlush = false; $('examInput')._lastInsertedLen = 0;
+      state.lastValidInputValue = ''; state.lastInputTime = 0; state.lastWordBurstTime = 0;
       state.burstTimestamps = []; state.hardwareKeyStreak = 0; state.physicalKeyboardDetected = false;
-      state.physicalKeyboardViolations = 0; state.hardMicHijackCount = 0; state.speechAlertCount = 0; state.speechWarnStreak = 0; state.lastSpeechWarnTime = 0; state.lastErrorCount = 0;
+      state.physicalKeyboardViolations = 0; state.hardMicHijackCount = 0; state.speechAlertCount = 0; state.speechWarnStreak = 0; state.lastSpeechWarnTime = 0; state.lastErrorCount = 0; state.longWordBurstTotal = 0; state.longWordFastCount = 0;
       updateMaxViewportHeight();
 
       $('examUserLabel').textContent = state.groupTag ? `${state.name} (${state.groupTag})` : state.name;
@@ -3478,31 +3667,20 @@
         return;
       }
 
-      const check = inspectVoiceTypingAttempt(e.target, true, now);
-      if (!check.ok) return;
-      e.target._lastInsertedLen = check.insertedLen;
+      if (!inspectVoiceTypingAttempt(e.target, true, now)) return;
 
-      if (state.mode === 'text') {
-        syncWordIsolatedBuffer(e.target, true, false);
-      }
-
-      let fullVal = getFullTypedText(true);
-      state.lastInputLength = fullVal.length;
+      const val = e.target.value;
+      state.lastInputLength = val.length;
       state.lastInputTime = now;
 
-      if (state.mode === 'text') {
-        updateLiveHighlight($('examRefBox'), state.referenceText, fullVal, true);
-        if (!state.examFinished && tryAutoFlushMatchedSwipeWord(e.target, true, check.insertedLen, false)) {
-          fullVal = getFullTypedText(true);
-          updateLiveHighlight($('examRefBox'), state.referenceText, fullVal, true);
-        }
-        if (!state.timerStarted && !state.examFinished && fullVal.trim().length > 0) startCountdownTimer();
-      }
-
-      const norm = normalizeBaseNoPenalty(fullVal);
+      const norm = normalizeBaseNoPenalty(val);
       const wordCount = norm ? norm.split(' ').length : 0;
       if (wordCount > state.lastWordCountForRhythm) { state.wordTimestamps.push(now); state.lastWordCountForRhythm = wordCount; }
       $('liveWordCount').textContent = `کلمات: ${toPersianDigits(wordCount)} | کاراکترها: ${toPersianDigits(norm.length)}`;
+      if (state.mode === 'text') {
+        updateLiveHighlight($('examRefBox'), state.referenceText, val, true);
+        if (!state.timerStarted && val.length > 0) startCountdownTimer();
+      }
     });
 
     $('finishExamBtn').addEventListener('click', () => finishExam(false));
@@ -3604,8 +3782,7 @@
         ? state.duration
         : Math.max(1, Math.round((Date.now() - (state.startTimestamp || Date.now())) / 1000));
 
-      const fullTypedSnapshot = getFullTypedText(true);
-      const res = evaluateTyping(state.referenceText, fullTypedSnapshot, elapsedSeconds);
+      const res = evaluateTyping(state.referenceText, $('examInput').value, elapsedSeconds);
       if (!state.speedTimeline.length || state.speedTimeline[state.speedTimeline.length - 1].sec < elapsedSeconds) {
         state.speedTimeline.push({ sec: elapsedSeconds, wpm: Math.round(res.netWpm) });
       }
@@ -3625,9 +3802,16 @@
         antiCheatText = '⚠️ دقت زیر کف ۸۰٪ (جریمه دقت اعمال شد)';
       }
 
-      const rawTypedVal = fullTypedSnapshot;
+      saveStoredOfficialSession(null);
+      const longFastRatio = state.longWordBurstTotal >= 5
+        ? Number((state.longWordFastCount / state.longWordBurstTotal).toFixed(2))
+        : 0;
+      const suspectedSuggestionMash = state.longWordBurstTotal >= 6 && longFastRatio >= 0.72;
+
+      const rawTypedVal = $('examInput').value;
       const entry = {
-        action: 'submitResult', appVersion: APP_VERSION, id: Date.now(), dayKey: new Date().toISOString().slice(0, 10),
+        action: 'submitResult', appVersion: APP_VERSION, id: Date.now(), dayKey: getTodayDateKey(),
+        sessionId: state.activeSessionId || '',
         eventTitle: state.eventTitle, runType: state.runType, name: state.name, groupTag: state.groupTag || '',
         mode: state.mode, itemId: state.activeItemId || '', completionMode: state.completionMode,
         rawTyped: rawTypedVal, referenceText: state.referenceText,
@@ -3640,7 +3824,18 @@
         styleBonus: res.styleBonus, styleBonusPct: res.styleBonusPct, styleRatio: res.styleRatio,
         durationMult: res.durationMult, coveragePct: res.coveragePct,
         finalScore: isDisqualified ? 0 : Number(res.finalScore.toFixed(1)),
-        antiCheat: antiCheatText, dateStr: new Date().toLocaleString('fa-IR')
+        antiCheat: antiCheatText, dateStr: new Date().toLocaleString('fa-IR'),
+        telemetry: {
+          physicalKeyboardDetected: state.physicalKeyboardDetected,
+          hardMicHijackCount: state.hardMicHijackCount,
+          speechAlertCount: state.speechAlertCount,
+          tabSwitchCount: state.tabSwitchCount,
+          burstInsertCount: state.burstInsertCount,
+          micLockDenied: state.micLockDenied,
+          noBackspace: state.noBackspace,
+          suspectedSuggestionMash: suspectedSuggestionMash,
+          longFastWordRatio: longFastRatio
+        }
       };
       entry.badges = isDisqualified ? ['🚫 تخلف تاییدشده (نامعتبر)'] : computeBadges(entry);
       entry.verifyCode = generateVerifyCode(entry);
@@ -3745,21 +3940,23 @@
           removeEntryFromOfflineQueue(entry.verifyCode);
           if (data.serverMetrics) {
             const sm = data.serverMetrics;
-            entry.finalScore = Number(sm.finalScore);
-            entry.netWpm = Number(sm.netWpm);
-            entry.netCpm = Number(sm.netCpm);
-            entry.accuracy = Number(sm.accuracy);
-            entry.errors = Number(sm.errors);
-            entry.styleBonus = Number(sm.styleBonus);
+            if (sm.finalScore !== undefined) entry.finalScore = Number(sm.finalScore);
+            if (sm.netWpm !== undefined) entry.netWpm = Number(sm.netWpm);
+            if (sm.netCpm !== undefined) entry.netCpm = Number(sm.netCpm);
+            if (sm.accuracy !== undefined) entry.accuracy = Number(sm.accuracy);
+            if (sm.errors !== undefined) entry.errors = Number(sm.errors);
+            if (sm.styleBonus !== undefined) entry.styleBonus = Number(sm.styleBonus);
             if (sm.verifyCode) entry.verifyCode = sm.verifyCode;
             if (sm.antiCheat) entry.antiCheat = sm.antiCheat;
+            if (Array.isArray(sm.badges) && sm.badges.length) entry.badges = sm.badges;
             if (state.lastResultEntry && state.lastResultEntry.id === entry.id) {
-              $('resFinalScore').textContent = toPersianDigits(entry.finalScore.toFixed(1));
-              $('resNetWpm').textContent = toPersianDigits(entry.netWpm.toFixed(1));
-              $('resNetCpm').textContent = toPersianDigits(entry.netCpm);
-              $('resAccuracy').textContent = `${toPersianDigits(entry.accuracy.toFixed(1))}٪`;
-              $('resErrors').textContent = toPersianDigits(entry.errors);
-              $('resBonusVal').textContent = `+${toPersianDigits(entry.styleBonus.toFixed(1))}`;
+              if (!isNaN(entry.finalScore)) $('resFinalScore').textContent = toPersianDigits(entry.finalScore.toFixed(1));
+              if (!isNaN(entry.netWpm)) $('resNetWpm').textContent = toPersianDigits(entry.netWpm.toFixed(1));
+              if (!isNaN(entry.netCpm)) $('resNetCpm').textContent = toPersianDigits(entry.netCpm);
+              if (!isNaN(entry.accuracy)) $('resAccuracy').textContent = `${toPersianDigits(entry.accuracy.toFixed(1))}٪`;
+              if (!isNaN(entry.errors)) $('resErrors').textContent = toPersianDigits(entry.errors);
+              if (!isNaN(entry.styleBonus)) $('resBonusVal').textContent = `+${toPersianDigits(entry.styleBonus.toFixed(1))}`;
+              if (Array.isArray(entry.badges)) $('resBadgesWrap').innerHTML = entry.badges.map((b) => `<span class="badge-chip">${b}</span>`).join('');
               $('resVerifyCode').textContent = `کد تایید سرور: ${entry.verifyCode}`;
               $('resAntiCheat').textContent = entry.antiCheat;
             }
@@ -4248,6 +4445,66 @@
     });
     $('closeAdminModalBtn').addEventListener('click', () => closeModalWithHistory(adminModal, 'adminModal'));
 
+    async function loadAdminTextsList() {
+      const box = $('adminTextsList');
+      if (!box || !state.adminUnlocked) return;
+      box.textContent = '⏳ در حال دریافت فهرست متون از سرور...';
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getAdminTexts', appVersion: APP_VERSION, adminPin: state.adminPin })
+        });
+        const data = await res.json();
+        if (data.status !== 'ok') {
+          box.textContent = '⚠️ ' + (data.message || 'خطا در دریافت متون');
+          return;
+        }
+        const list = Array.isArray(data.texts) ? data.texts : [];
+        if (!list.length) {
+          box.textContent = 'هنوز متن اختصاصی در شیت ثبت نشده است.';
+          return;
+        }
+        box.innerHTML = list.map((t) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:6px 8px; background:var(--surface); border:1px solid var(--border-light); border-radius:8px;">
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <strong>${t.isOfficial ? '🔒' : '📄'} ${escapeHtml(t.title)}</strong>
+              <span style="opacity:0.75;"> (${escapeHtml(t.difficulty)})</span>
+            </div>
+            <button type="button" class="mini-icon-btn" style="color:var(--danger); border-color:var(--danger);" data-del-text-id="${escapeHtml(t.id)}">حذف</button>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('[data-del-text-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const delId = btn.dataset.delTextId;
+            if (!confirm('این متن از گوگل شیت حذف شود؟')) return;
+            btn.disabled = true;
+            try {
+              const r = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'deleteText', appVersion: APP_VERSION, adminPin: state.adminPin, id: delId })
+              });
+              const d = await r.json();
+              if (d.status === 'ok') {
+                showToast('✅ متن با موفقیت حذف شد.');
+                loadAdminTextsList();
+                loadDataFromSheet({ silent: true });
+              } else {
+                showToast('⚠️ ' + (d.message || 'حذف ناموفق بود'));
+              }
+            } catch {
+              showToast('⚠️ خطا در ارتباط با سرور.');
+            }
+          });
+        });
+      } catch {
+        box.textContent = '⚠️ خطا در ارتباط با سرور.';
+      }
+    }
+    $('refreshAdminTextsBtn').addEventListener('click', loadAdminTextsList);
+
     $('unlockAdminBtn').addEventListener('click', async () => {
       const pin = $('adminPinInput').value.trim();
       if (!pin) { showToast('رمز مدیریت را وارد کنید.'); return; }
@@ -4263,9 +4520,15 @@
         if (data.status === 'ok' && data.authorized) {
           state.adminUnlocked = true;
           state.adminPin = pin;
+          if (data.config) {
+            $('maxOfficialDurInput').value = data.config.maxOfficialDuration || 300;
+            $('poolBaseUrlInput').value = data.config.poolBaseUrl || DEFAULT_POOL_BASE_URL;
+            $('strictPoolSingleDailyCheck').checked = Boolean(data.config.strictPoolSingleDaily);
+          }
           $('adminLockScreen').style.display = 'none';
           $('adminContentScreen').style.display = 'block';
           refreshAdminAnalytics();
+          loadAdminTextsList();
           showToast('🔓 پنل مدیریت با تایید سرور باز شد.');
         } else {
           showToast('❌ ' + (data.message || 'رمز مدیریت نادرست است!'));
@@ -4278,7 +4541,7 @@
       }
     });
 
-    // مجموعه تست خودکار موتور ارزیابی فارسی (۸ سناریوی کلیدی)
+    // مجموعه تست خودکار موتور ارزیابی فارسی + بانک پویا (۹ سناریوی کلیدی)
     $('runSelfTestBtn').addEventListener('click', () => {
       const cases = [];
       const assertCase = (title, ok, detail) => cases.push(`${ok ? '✅' : '❌'} ${title} — ${detail}`);
@@ -4310,17 +4573,10 @@
       const rDur120 = evaluateTyping(refZ, refZ, 120, { mode: 'text', duration: 120, completionMode: false });
       assertCase('ضریب استقامت ۱۲۰ ثانیه (×1.06)', rDur120.durationMult === 1.06, `ضریب=${rDur120.durationMult}`);
 
-      // تست ۹: ایزوله‌سازی بافر کلمه‌به‌کلمه (خالی شدن کادر از کلمات قبلی برای قطع پیش‌بینی زنجیره‌ای کیبورد)
-      const prevModeT = state.mode, prevComT = [...state.examCommittedWords], prevValT = $('examInput').value, prevLastT = state.lastValidInputValue;
-      state.mode = 'text'; state.examCommittedWords = [];
-      $('examInput').value = 'موفقیت '; $('examInput')._isComposing = false;
-      syncWordIsolatedBuffer($('examInput'), true, false);
-      const boxCleared = $('examInput').value === ' ' && state.examCommittedWords.length === 1 && getFullTypedText(true) === 'موفقیت ';
-      $('examInput').value = ''; // شبیه‌سازی Backspace
-      syncWordIsolatedBuffer($('examInput'), true, false);
-      const popWorked = $('examInput').value === 'موفقیت' && state.examCommittedWords.length === 0;
-      state.mode = prevModeT; state.examCommittedWords = prevComT; $('examInput').value = prevValT; state.lastValidInputValue = prevLastT;
-      assertCase('ایزوله‌سازی بافر کلمه‌به‌کلمه (ضد پیش‌بینی زنجیره‌ای + Backspace)', boxCleared && popWorked, boxCleared && popWorked ? 'کادر خالی و Backspace سالم' : 'خطا در بافر');
+      const sc60 = calcSentenceCountForDuration(60, false);
+      const sc120 = calcSentenceCountForDuration(120, false);
+      const scComp = calcSentenceCountForDuration(60, true);
+      assertCase('تناسب خودکار تعداد جملات با زمان آزمون', sc60 === 9 && sc120 === 17 && scComp === 6, `۶۰ث=${sc60}، ۱۲۰ث=${sc120}، تکمیل=${scComp} جمله`);
 
       const passed = cases.filter((c) => c.startsWith('✅')).length;
       const box = $('selfTestOutput');
@@ -4335,6 +4591,7 @@
         document.querySelectorAll('.admin-tab-pane').forEach((p) => p.style.display = 'none');
         $('adminTab-' + btn.dataset.adminTab).style.display = 'block';
         if (btn.dataset.adminTab === 'analytics') refreshAdminAnalytics();
+        if (btn.dataset.adminTab === 'addText') loadAdminTextsList();
       });
     });
 
@@ -4356,44 +4613,68 @@
       $('anSummaryNote').textContent = `🥇 نفر اول فعلی: ${top.name} (امتیاز ${toPersianDigits(top.finalScore)}) • تفکیک: ${toPersianDigits(textCount)} متنی و ${toPersianDigits(audioCount)} صوتی.`;
     }
 
-    // ابزار استعلام اصالت کارنامه برای داوران
-    $('runVerifyBtn').addEventListener('click', () => {
+    // ابزار استعلام اصالت کارنامه مستقیم از سرور (با پشتیبان کش)
+    $('runVerifyBtn').addEventListener('click', async () => {
       const code = $('verifyCodeInput').value.trim().toUpperCase();
       const box = $('verifyResultBox');
       if (!code) { showToast('کد تایید را وارد کنید.'); return; }
+      box.style.display = 'block';
+      box.className = 'notice-banner';
+      box.textContent = '⏳ در حال استعلام مستقیم از گوگل شیت...';
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyCodeLookup', appVersion: APP_VERSION, adminPin: state.adminPin, verifyCode: code })
+        });
+        const data = await res.json();
+        if (data.status === 'ok' && data.found && data.record) {
+          const f = data.record;
+          box.className = 'notice-banner sync-ok';
+          box.textContent = `✅ کارنامه رسمی تایید شد! شرکت‌کننده: ${f.name} | سرعت: ${toPersianDigits(f.netWpm)} WPM | دقت: ${toPersianDigits(f.accuracy)}٪ | امتیاز نهایی: ${toPersianDigits(f.finalScore)} | اصالت: ${f.antiCheat}`;
+          return;
+        }
+      } catch {}
+
       const all = [...state.globalLeaderboard, ...getLocalLeaderboard()];
       const found = all.find((r) => String(r.verifyCode || '').toUpperCase() === code);
-      box.style.display = 'block';
       if (found) {
         box.className = 'notice-banner sync-ok';
         box.textContent = `✅ کارنامه معتبر است! شرکت‌کننده: ${found.name} | سرعت: ${toPersianDigits(found.netWpm)} WPM | دقت: ${toPersianDigits(found.accuracy)}٪ | امتیاز نهایی: ${toPersianDigits(found.finalScore)}`;
       } else {
         box.className = 'notice-banner sync-err';
-        box.textContent = '❌ کدی با این مشخصات در جدول سراسری و محلی یافت نشد (ابتدا جدول شیت را بروزرسانی کنید).';
+        box.textContent = '❌ کدی با این مشخصات در سرور و حافظه محلی یافت نشد.';
       }
     });
 
     $('saveNewTextBtn').addEventListener('click', async () => {
-      const title = $('newTextTitle').value.trim(), category = $('newTextCategory').value, difficulty = $('newTextDifficulty').value, content = $('newTextContent').value.trim();
+      const title = $('newTextTitle').value.trim();
+      const category = $('newTextCategory').value;
+      const difficulty = $('newTextDifficulty').value;
+      const content = $('newTextContent').value.trim();
       if (!title || content.split(/\s+/).length < 10) { showToast('عنوان و حداقل ۱۰ کلمه وارد کنید.'); return; }
-      const newEntry = { id: 'loc-' + Date.now(), title, category, difficulty, content, author: 'مدیر' };
-      const local = deduplicateTexts([newEntry, ...getLocalCustomTexts()]);
-      localStorage.setItem(KEYS.CUSTOM_TEXTS, JSON.stringify(local));
-      state.textBank = deduplicateTexts([newEntry, ...state.textBank]);
-      populateBankDropdowns();
       $('saveNewTextBtn').disabled = true;
       startBgSyncIndicator('ثبت متن در شیت...');
       try {
-        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addText', appVersion: APP_VERSION, adminPin: state.adminPin, title, category: `${category} - ${difficulty}`, content, author: 'مدیر' }) });
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addText', appVersion: APP_VERSION, adminPin: state.adminPin, title, category, difficulty, content, author: 'مدیر' })
+        });
         const data = await res.json();
         if (data.status === 'ok') {
-          showToast('✅ متن با موفقیت در گوگل شیت ثبت شد.');
+          showToast(category === 'مسابقه'
+            ? '✅ متن مسابقه رسمی ثبت و قرنطینه شد (فقط در حالت رسمی قابل اجراست).'
+            : '✅ متن تمرینی مدیر در گوگل شیت ثبت شد.');
           $('newTextTitle').value = ''; $('newTextContent').value = '';
+          loadAdminTextsList();
+          loadDataFromSheet({ silent: true });
         } else {
-          showToast('⚠️ خطای گوگل شیت: ' + (data.message || 'ثبت ناموفق بود') + ' (متن در دستگاه ذخیره شد)');
+          showToast('⚠️ خطای سرور: ' + (data.message || 'ثبت ناموفق بود'));
         }
       } catch {
-        showToast('⚠️ عدم اتصال به شیت؛ متن فقط در دستگاه ذخیره شد.');
+        showToast('⚠️ عدم اتصال به سرور؛ متن ثبت نشد.');
       } finally {
         $('saveNewTextBtn').disabled = false;
         stopBgSyncIndicator();
@@ -4403,7 +4684,6 @@
     $('saveNewAudioBtn').addEventListener('click', async () => {
       const title = $('newAudioTitle').value.trim(), url = $('newAudioUrl').value.trim(), transcript = $('newAudioTranscript').value.trim();
       if (!title || !url || !transcript) { showToast('همه فیلدها را کامل کنید.'); return; }
-      state.audioBank.unshift({ id: 'aud-' + Date.now(), title, url, transcript }); populateBankDropdowns();
       $('saveNewAudioBtn').disabled = true;
       startBgSyncIndicator('ثبت صوت در شیت...');
       try {
@@ -4412,11 +4692,12 @@
         if (data.status === 'ok') {
           showToast('✅ صوت با موفقیت در گوگل شیت ثبت شد.');
           $('newAudioTitle').value = ''; $('newAudioUrl').value = ''; $('newAudioTranscript').value = '';
+          loadDataFromSheet({ silent: true });
         } else {
           showToast('⚠️ خطای گوگل شیت: ' + (data.message || 'ثبت ناموفق بود'));
         }
       } catch {
-        showToast('⚠️ عدم اتصال به شیت؛ صوت فقط در نشست فعلی اضافه شد.');
+        showToast('⚠️ عدم اتصال به شیت؛ صوت ثبت نشد.');
       } finally {
         $('saveNewAudioBtn').disabled = false;
         stopBgSyncIndicator();
@@ -4425,11 +4706,37 @@
 
     $('copyChallengeUrlBtn').addEventListener('click', async () => {
       const base = window.location.href.split('?')[0];
-      const q = new URLSearchParams({ run: state.runType, mode: state.mode, dur: state.completionMode ? 'complete' : String(state.duration), event: state.eventTitle });
-      if (state.mode === 'text' && $('textSelect').value !== 'random') q.set('textIdx', $('textSelect').value);
+      const q = new URLSearchParams({
+        run: state.runType,
+        mode: state.mode,
+        dur: state.completionMode ? 'complete' : String(state.duration),
+        diff: state.difficultyFilter,
+        event: state.eventTitle
+      });
+      if (state.mode === 'text') q.set('src', $('textSelect').value || 'pool');
       if (state.mode === 'audio' && $('audioBankSelect').value !== '') q.set('audioIdx', $('audioBankSelect').value);
       const url = `${base}?${q.toString()}`; $('generatedChallengeUrl').value = url;
       showToast((await copyTextReliably(url)) ? '✅ لینک چالش کپی شد!' : 'لینک ساخته شد.');
+    });
+
+    $('clearServerPoolCacheBtn').addEventListener('click', async () => {
+      $('clearServerPoolCacheBtn').disabled = true;
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'clearPoolCache', appVersion: APP_VERSION, adminPin: state.adminPin })
+        });
+        const data = await res.json();
+        // پاک‌سازی کش محلی بسته‌ها نیز هم‌زمان انجام شود
+        state.poolShardsMem = {};
+        for (let i = 1; i <= 8; i++) localStorage.removeItem(KEYS.POOL_SHARD_CACHE_PREFIX + i);
+        showToast(data.status === 'ok' ? '✅ کش سرور و دستگاه پاک‌سازی شد.' : ('⚠️ ' + (data.message || 'خطا')));
+      } catch {
+        showToast('⚠️ خطا در ارتباط با سرور.');
+      } finally {
+        $('clearServerPoolCacheBtn').disabled = false;
+      }
     });
 
     $('saveEventSettingsBtn').addEventListener('click', async () => {
@@ -4437,10 +4744,31 @@
       if (title) { state.eventTitle = title; localStorage.setItem(KEYS.EVENT_TITLE, title); updateEventTitleUI(); }
       const gKey = $('geminiKeyInput').value.trim();
       if (gKey) localStorage.setItem(KEYS.GEMINI_KEY, gKey); else localStorage.removeItem(KEYS.GEMINI_KEY);
+
+      const maxDur = parseInt($('maxOfficialDurInput').value, 10) || 300;
+      const poolUrl = $('poolBaseUrlInput').value.trim() || DEFAULT_POOL_BASE_URL;
+      const strictDaily = $('strictPoolSingleDailyCheck').checked;
       const newPin = $('newAdminPinInput').value.trim();
-      if (newPin.length >= 4) {
-        $('saveEventSettingsBtn').disabled = true;
-        try {
+
+      $('saveEventSettingsBtn').disabled = true;
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateAdminConfig',
+            appVersion: APP_VERSION,
+            adminPin: state.adminPin,
+            maxOfficialDuration: maxDur,
+            poolBaseUrl: poolUrl,
+            strictPoolSingleDaily: strictDaily
+          })
+        });
+        state.maxOfficialDuration = maxDur;
+        state.strictPoolSingleDaily = strictDaily;
+        state.poolMeta.baseUrl = poolUrl;
+
+        if (newPin.length >= 4) {
           const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4450,17 +4778,17 @@
           if (data.status === 'ok') {
             state.adminPin = newPin;
             $('newAdminPinInput').value = '';
-            showToast('✅ تنظیمات و رمز جدید مدیریت روی سرور ذخیره شد.');
+            showToast('✅ تنظیمات سرور و رمز جدید مدیریت ذخیره شد.');
           } else {
-            showToast('⚠️ تنظیمات محلی ذخیره شد اما تغییر رمز ناموفق بود: ' + (data.message || ''));
+            showToast('⚠️ تنظیمات ذخیره شد اما تغییر رمز ناموفق بود: ' + (data.message || ''));
           }
-        } catch {
-          showToast('⚠️ عدم اتصال به سرور؛ تغییر رمز مدیریت انجام نشد.');
-        } finally {
-          $('saveEventSettingsBtn').disabled = false;
+        } else {
+          showToast('✅ تنظیمات محلی و سرور ذخیره شد.');
         }
-      } else {
-        showToast('✅ تنظیمات ذخیره شد.');
+      } catch {
+        showToast('⚠️ تنظیمات محلی ذخیره شد؛ ارتباط با سرور برقرار نشد.');
+      } finally {
+        $('saveEventSettingsBtn').disabled = false;
       }
     });
 
@@ -4468,8 +4796,16 @@
       if (confirm('تمام رکوردهای محلی پاک شوند؟')) { localStorage.removeItem(KEYS.LOCAL_LB); renderLeaderboard(); showToast('پاک شد.'); }
     });
 
-    $('retrySameBtn').addEventListener('click', () => state.name ? launchCurrentRun() : switchView('view-setup'));
-    $('newParticipantBtn').addEventListener('click', () => { clearInterval(state.timerId); clearInterval(state.ghostTimerId); audioPlayer.pause(); releaseMicLock(); $('participantName').value = ''; switchView('view-setup', 'تنظیمات'); });
+    // تکرار مسابقه: همیشه قرعه‌کشی تازه انجام می‌دهد (ضدحافظه کیبورد)
+    $('retrySameBtn').addEventListener('click', async () => {
+      if (!state.name) { switchView('view-setup'); return; }
+      await prepareAndLaunchRun($('retrySameBtn'));
+    });
+    $('newParticipantBtn').addEventListener('click', () => {
+      clearInterval(state.timerId); clearInterval(state.ghostTimerId);
+      audioPlayer.pause(); releaseMicLock(); saveStoredOfficialSession(null);
+      $('participantName').value = ''; switchView('view-setup', 'تنظیمات');
+    });
 
 
     // =========================================================================
@@ -4491,51 +4827,8 @@
     $('closeDrawerBtn').addEventListener('click', () => closeDrawer(false));
     $('drawerBackdrop').addEventListener('click', () => closeDrawer(false));
 
-    // بستن خودکار منوی کشویی هنگام باز کردن مودال‌ها (بدون پرش history)
     ['openProfileBtn', 'openAdminBtn', 'openLeaderboardBtn'].forEach((id) => {
       $(id).addEventListener('click', () => closeDrawer(true));
-    });
-
-
-    // =========================================================================
-    // درگاه افزودن متن جدید توسط هر کاربر (بدون نیاز به رمز مدیریت)
-    // =========================================================================
-    const userAddModal = $('userAddTextModal');
-    const closeUserAddModal = () => closeModalWithHistory(userAddModal, 'userAddTextModal');
-    $('openUserAddTextBtn').addEventListener('click', () => {
-      openModalWithHistory(userAddModal, 'userAddTextModal');
-    });
-    $('closeUserAddTextModalBtn').addEventListener('click', closeUserAddModal);
-    $('cancelUserAddTextBtn').addEventListener('click', closeUserAddModal);
-
-    $('saveUserNewTextBtn').addEventListener('click', async () => {
-      const title = $('userNewTextTitle').value.trim();
-      const difficulty = $('userNewTextDifficulty').value;
-      const content = $('userNewTextContent').value.trim();
-      const author = $('participantName').value.trim() || 'کاربر';
-
-      if (!title || content.split(/\s+/).length < 10) {
-        showToast('لطفاً عنوان و حداقل ۱۰ کلمه متن فارسی وارد کنید.');
-        return;
-      }
-
-      const newEntry = { id: 'usr-' + Date.now(), title, category: 'تمرین', difficulty, content, author };
-      const local = deduplicateTexts([newEntry, ...getLocalCustomTexts()]);
-      localStorage.setItem(KEYS.CUSTOM_TEXTS, JSON.stringify(local));
-
-      state.textBank = deduplicateTexts([newEntry, ...state.textBank]);
-      state.difficultyFilter = 'all';
-      document.querySelectorAll('#difficultyFilterRow .chip-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.diff === 'all');
-      });
-      populateBankDropdowns();
-      $('textSelect').value = '0';
-      state.userPickedTextManually = true;
-
-      $('userNewTextTitle').value = '';
-      $('userNewTextContent').value = '';
-      closeUserAddModal();
-      showToast('✅ متن تمرینی در حافظه دستگاه شما ذخیره و انتخاب شد.');
     });
 
     initLocalFirstData();
