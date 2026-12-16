@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>مسابقه تایپ فارسی | نسخه ۱۸ (بانک پویای ۱٬۵۰۰ جمله‌ای + ضدحافظه کیبورد)</title>
+  <title>مسابقه تایپ فارسی | نسخه ۱۸.۱ (امنیت پیشرفته + بانک پویای ۱٬۵۰۰ جمله‌ای)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -537,15 +537,18 @@
     /* تکست‌اریا مخفی برای حالت تایپ مستقیم روی متن (جلوگیری از رفتن زیر کیبورد) */
     .typing-area.hidden-inline-input {
       position: fixed;
-      top: 0;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      min-height: 1px;
+      top: 35%;
+      left: 50%;
+      width: 2px;
+      height: 2px;
+      min-height: 2px;
+      font-size: 16px;
       opacity: 0;
       padding: 0;
       border: none;
+      caret-color: transparent;
       pointer-events: none;
+      z-index: -1;
     }
 
     /* Audio Exam Card */
@@ -1130,7 +1133,7 @@
         </div>
         <div id="warmupTimer" class="timer-box">00:15</div>
       </div>
-      <div id="warmupInlineWrap" class="inline-typing-wrapper" onclick="document.getElementById('warmupInput').focus()">
+      <div id="warmupInlineWrap" class="inline-typing-wrapper" onclick="focusInlineInput(document.getElementById('warmupInput'))">
         <div id="warmupErrorToast" class="inline-error-toast"><span>⚠️ اشتباه تایپی!</span><span id="warmupErrorDetail"></span></div>
         <div id="warmupRefBox" class="reference-box"></div>
         <div class="inline-live-preview">
@@ -1170,7 +1173,7 @@
       </div>
       <div class="progress-track"><div id="examProgressFill" class="progress-fill"></div></div>
 
-      <div id="examInlineWrap" class="inline-typing-wrapper" onclick="document.getElementById('examInput').focus()">
+      <div id="examInlineWrap" class="inline-typing-wrapper" onclick="focusInlineInput(document.getElementById('examInput'))">
         <div id="examErrorToast" class="inline-error-toast"><span>⚠️ اشتباه تایپی!</span><span id="examErrorDetail"></span></div>
         <div id="examRefBox" class="reference-box"></div>
         <div class="inline-live-preview">
@@ -1464,22 +1467,20 @@
             <small style="font-size:0.72rem; color:var(--text-muted);">با وارد کردن کلید از Google AI Studio، تولید متن خودکار و تحلیل هوشمند کارنامه فعال می‌شود.</small>
           </div>
           <div class="bank-box" style="margin-top:0; margin-bottom:12px;">
-            <label style="color:var(--primary); font-weight:700;">🛡️ تنظیمات سرور و بانک ۱٬۵۰۰ جمله‌ای</label>
-            <div class="option-grid" style="margin-bottom:8px;">
-              <div>
-                <label for="maxOfficialDurInput">سقف زمان رسمی (ثانیه)</label>
-                <input type="number" id="maxOfficialDurInput" min="60" max="600" value="300" />
-              </div>
-              <div>
-                <label for="poolBaseUrlInput">آدرس پایه گیت‌هاب</label>
-                <input type="url" id="poolBaseUrlInput" dir="ltr" value="https://pirhansefid638-maker.github.io/type-speed/" />
-              </div>
+            <label style="color:var(--primary); font-weight:700;">🛡️ تنظیمات امنیتی سرور (نسخه ۱۸.۱)</label>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="maxOfficialDurInput">سقف زمان مسابقه رسمی (ثانیه — بین ۶۰ تا ۶۰۰)</label>
+              <input type="number" id="maxOfficialDurInput" min="60" max="600" value="300" />
             </div>
+            <label class="checkbox-row" style="margin-bottom:8px;">
+              <input type="checkbox" id="lockDeviceSingleAttemptCheck" checked />
+              <span>📱 قفل شناسه گوشی در کنار نام برای مسابقات تک‌تلاش</span>
+            </label>
             <label class="checkbox-row" style="margin-bottom:8px;">
               <input type="checkbox" id="strictPoolSingleDailyCheck" />
               <span>🔒 قفل تک‌تلاش روزانه حتی برای بانک پویای ۱٬۵۰۰ جمله‌ای</span>
             </label>
-            <button type="button" id="clearServerPoolCacheBtn" class="mini-icon-btn" style="width:100%; justify-content:center;">🧹 پاک‌سازی کش بسته‌های جملات روی سرور</button>
+            <button type="button" id="clearServerPoolCacheBtn" class="mini-icon-btn" style="width:100%; justify-content:center;">🧹 پاک‌سازی کش رتبه‌بندی سرور و کش محلی</button>
           </div>
           <div class="form-group"><label for="newAdminPinInput">تغییر رمز مدیریت (اختیاری)</label><input type="password" id="newAdminPinInput" inputmode="numeric" placeholder="رمز جدید" /></div>
           <div class="btn-row">
@@ -1542,7 +1543,7 @@
 
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxnbi3r6aouCRj2yxFpL4GXMBMQAnHmZq_I_gABiUyJBF8Y_Qj8dEK8h19aNVFqPgcQbw/exec';
     const DEFAULT_POOL_BASE_URL = 'https://pirhansefid638-maker.github.io/type-speed/';
-    const APP_VERSION = 18; // نسخه ۱۸: بانک پویای ۱٬۵۰۰ جمله‌ای + قرنطینه متون رسمی مدیر + قفل تک‌تلاش + تایپ بدون باگ
+    const APP_VERSION = 18.1; // نسخه ۱۸.۱: امنیت پیشرفته سرور (بدون اتصال خارجی) + قفل دوگانه دستگاه + زمان‌سنجی دقیق
 
     const WARMUP_TEXTS = [
       "تایپ سریع و دقیق به زبان فارسی نیازمند تمرین مداوم و تمرکز بر چیدمان حروف روی صفحه‌کلید است. در این فرصت کوتاه سعی کنید با آرامش و بدون شتاب بنویسید.",
@@ -1579,7 +1580,7 @@
       lastResultEntry: null, lastMistakeWords: [], lastImageBlob: null, lastImageUrl: null, lastImageFilename: 'typing-card.png',
       textBank: [...DEFAULT_TEXTS], audioBank: [], globalLeaderboard: [],
       speedTimeline: [], wordTimestamps: [], lastWordCountForRhythm: 0,
-      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false, activeSessionId: '', activeSourceType: 'pool', maxOfficialDuration: 300, strictPoolSingleDaily: false, poolMeta: { version: 1, baseUrl: DEFAULT_POOL_BASE_URL, shardCount: 4, totalSentences: 1500 }, poolShardsMem: {}, longWordBurstTotal: 0, longWordFastCount: 0
+      tabSwitchCount: 0, burstInsertCount: 0, lastInputLength: 0, lastValidInputValue: '', lastInputTime: 0, lastWordBurstTime: 0, burstTimestamps: [], warmupValidValue: '', warmupLastBurstTime: 0, warmupBurstTimestamps: [], hardwareKeyStreak: 0, physicalKeyboardDetected: false, physicalKeyboardViolations: 0, maxViewportHeight: 0, micStream: null, micLockActive: false, micLockDenied: false, hardMicHijackCount: 0, speechAlertCount: 0, inFlightVerifyCodes: new Set(), micAudioCtx: null, micAnalyser: null, micMonitorId: null, ambientNoiseFloor: 0.015, recentSpeechTimestamps: [], lastErrorCount: 0, adminUnlocked: false, adminPin: '', speechWarnStreak: 0, lastSpeechWarnTime: 0, pendingSubmissions: 0, userPickedTextManually: false, userPickedAudioManually: false, isBgSyncing: false, sheetConnectedOnce: false, activeSessionId: '', activeSourceType: 'pool', maxOfficialDuration: 300, strictPoolSingleDaily: false, lockDeviceSingleAttempt: true, warmupRanInCurrentRun: false, poolMeta: { version: 1, baseUrl: DEFAULT_POOL_BASE_URL, shardCount: 4, totalSentences: 1500 }, poolShardsMem: {}, longWordBurstTotal: 0, longWordFastCount: 0
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1610,6 +1611,12 @@
         e.returnValue = '';
       }
     });
+
+    function focusInlineInput(el) {
+      if (!el || el.disabled) return;
+      try { el.focus({ preventScroll: true }); }
+      catch { try { el.focus(); } catch {} }
+    }
 
     function showToast(msg) {
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -2500,7 +2507,8 @@
           const sheetLb = Array.isArray(data.leaderboard) ? data.leaderboard : [];
           if (data.maxOfficialDuration) state.maxOfficialDuration = Number(data.maxOfficialDuration) || 300;
           state.strictPoolSingleDaily = Boolean(data.strictPoolSingleDaily);
-          if (data.poolMeta) state.poolMeta = data.poolMeta;
+          if (data.lockDeviceSingleAttempt !== undefined) state.lockDeviceSingleAttempt = Boolean(data.lockDeviceSingleAttempt);
+          if (data.poolMeta) state.poolMeta = { ...data.poolMeta, baseUrl: data.poolMeta.baseUrl || DEFAULT_POOL_BASE_URL };
           saveSheetCache(sheetTexts, sheetAudios, sheetLb, {
             maxOfficialDuration: state.maxOfficialDuration,
             strictPoolSingleDaily: state.strictPoolSingleDaily,
@@ -2535,7 +2543,10 @@
       });
     });
 
-    // صف ارسال آفلاین
+    // صف ارسال آفلاین (با کلید یکپارچه ضدتداخل Race Condition)
+    function getEntryTrackKey(item) {
+      return String(item?.sessionId || item?.verifyCode || '');
+    }
     function getOfflineQueue() { try { return JSON.parse(localStorage.getItem(KEYS.OFFLINE_QUEUE) || '[]'); } catch { return []; } }
     function setOfflineQueue(q) { localStorage.setItem(KEYS.OFFLINE_QUEUE, JSON.stringify(q)); updateOfflineQueueUI(); }
     function updateOfflineQueueUI() {
@@ -2553,7 +2564,7 @@
       let sentCount = 0;
       try {
         for (const item of q) {
-          const trackKey = item.sessionId || item.verifyCode;
+          const trackKey = getEntryTrackKey(item);
           if (trackKey && state.inFlightVerifyCodes.has(trackKey)) {
             rem.push(item);
             continue;
@@ -2563,7 +2574,7 @@
             const r = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
             const d = await r.json();
             if (d.status === 'ok') sentCount++;
-            else if (!d.versionBlocked && !(d.message && String(d.message).includes('مهلت'))) rem.push(item);
+            else if (!d.versionBlocked && !d.locked && !d.disqualified && !(d.message && String(d.message).includes('مهلت'))) rem.push(item);
           } catch {
             rem.push(item);
           } finally {
@@ -3309,6 +3320,7 @@
 
       try {
         state.activeSessionId = '';
+        state.warmupRanInCurrentRun = false;
 
         if (state.runType === 'official') {
           let sourceType = 'pool';
@@ -3465,6 +3477,7 @@
 
     // گرم‌کردن
     function startWarmupPhase() {
+      state.warmupRanInCurrentRun = true;
       clearInterval(state.timerId); clearInterval(state.ghostTimerId);
       state.timerStarted = false; state.remainingSeconds = 15; state.warmupValidValue = ''; state.warmupLastBurstTime = 0; state.warmupBurstTimestamps = [];
       state.warmupText = WARMUP_TEXTS[Math.floor(Math.random() * WARMUP_TEXTS.length)];
@@ -3478,7 +3491,7 @@
       renderReferenceWords($('warmupRefBox'), state.warmupText);
       updateLiveHighlight($('warmupRefBox'), state.warmupText, '', false);
       switchView('view-warmup', 'گرم‌کردن (۱۵ث)', 'warmup');
-      setTimeout(() => $('warmupInput').focus(), 120);
+      setTimeout(() => focusInlineInput($('warmupInput')), 120);
     }
 
     $('warmupInput').addEventListener('input', (e) => {
@@ -3510,6 +3523,21 @@
       if (state.timerStarted) return;
       state.timerStarted = true;
       state.startTimestamp = Date.now();
+      // ثبت لحظه دقیق شروع تایپ واقعی در کش سرور (بدون تاخیر برای کاربر — دقت ۱۰۰٪ زمان در حالت تکمیل متن)
+      if (state.runType === 'official' && state.activeSessionId) {
+        try {
+          fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            keepalive: true,
+            body: JSON.stringify({
+              action: 'markExamStarted',
+              appVersion: APP_VERSION,
+              sessionId: state.activeSessionId
+            })
+          }).catch(() => {});
+        } catch {}
+      }
       // قفل دکمه «ثبت نهایی زودهنگام» در مسابقه رسمی زمان‌دار (لایه ۵)
       if (state.runType === 'official' && !state.completionMode) {
         $('finishExamBtn').disabled = true;
@@ -3590,7 +3618,7 @@
         $('examInput').disabled = false;
         renderReferenceWords($('examRefBox'), state.referenceText);
         updateLiveHighlight($('examRefBox'), state.referenceText, '', true);
-        setTimeout(() => $('examInput').focus(), 120);
+        setTimeout(() => focusInlineInput($('examInput')), 120);
       } else {
         $('examInlineWrap').style.display = 'none';
         $('examRefBox').innerHTML = '';
@@ -3812,9 +3840,10 @@
       const entry = {
         action: 'submitResult', appVersion: APP_VERSION, id: Date.now(), dayKey: getTodayDateKey(),
         sessionId: state.activeSessionId || '',
+        hadWarmup: state.warmupRanInCurrentRun,
         eventTitle: state.eventTitle, runType: state.runType, name: state.name, groupTag: state.groupTag || '',
         mode: state.mode, itemId: state.activeItemId || '', completionMode: state.completionMode,
-        rawTyped: rawTypedVal, referenceText: state.referenceText,
+        rawTyped: rawTypedVal,
         modeLabel: `${state.mode === 'text' ? 'متنی' : 'صوتی'} (${state.activeTitle})`,
         selectedDuration: state.completionMode ? elapsedSeconds : state.duration,
         elapsedSeconds, netWpm: Number(res.netWpm.toFixed(1)), netCpm: Math.round(res.netCpm),
@@ -3857,15 +3886,8 @@
       if (!isDisqualified) saveToLocalLeaderboard(entry);
 
       if (state.runType === 'official') {
-        if (isDisqualified) {
-          $('sheetSyncBox').className = 'notice-banner sync-err';
-          $('sheetSyncStatus').textContent = state.physicalKeyboardDetected
-            ? '🚫 به دلیل تشخیص کیبورد فیزیکی (OTG/بلوتوث)، این رکورد در جدول رسمی گوگل شیت ثبت نشد.'
-            : '🚫 به دلیل اشغال سخت‌افزاری میکروفون (تایپ صوتی)، این رکورد در جدول رسمی گوگل شیت ثبت نشد.';
-          $('retrySyncBtn').style.display = 'none';
-        } else {
-          sendResultToGoogleSheet(entry);
-        }
+        // در حالت رد صلاحیت نیز گزارش به سرور ارسال می‌شود تا جلسه روی سرور قفل و بسته شود (بستن حفره رفرش)
+        sendResultToGoogleSheet(entry, isDisqualified);
       } else {
         $('sheetSyncBox').className = 'notice-banner';
         $('sheetSyncStatus').textContent = '🎯 حالت تمرین آزاد: رکورد فقط در دستگاه شما ذخیره شد.';
@@ -3908,36 +3930,38 @@
       }, 80);
     }
 
-    function removeEntryFromOfflineQueue(verifyCode) {
-      if (!verifyCode) return;
+    function removeEntryFromOfflineQueue(trackKey) {
+      if (!trackKey) return;
       const q = getOfflineQueue();
-      const filtered = q.filter((x) => x.verifyCode !== verifyCode);
+      const filtered = q.filter((x) => getEntryTrackKey(x) !== trackKey);
       if (filtered.length !== q.length) setOfflineQueue(filtered);
     }
 
-    async function sendResultToGoogleSheet(entry) {
-      if (entry.verifyCode && state.inFlightVerifyCodes.has(entry.verifyCode)) return;
-      if (entry.verifyCode) state.inFlightVerifyCodes.add(entry.verifyCode);
+    async function sendResultToGoogleSheet(entry, isDisqualifiedClient = false) {
+      const trackKey = getEntryTrackKey(entry);
+      if (trackKey && state.inFlightVerifyCodes.has(trackKey)) return;
+      if (trackKey) state.inFlightVerifyCodes.add(trackKey);
 
-      // ذخیره فوری در صف پشتیبان پیش از ارسال (حتی اگر صفحه بسته شود، رکورد از دست نمی‌رود)
       const qInit = getOfflineQueue();
-      if (!qInit.some((x) => x.verifyCode === entry.verifyCode)) {
+      if (trackKey && !qInit.some((x) => getEntryTrackKey(x) === trackKey)) {
         qInit.push(entry);
         setOfflineQueue(qInit);
       }
 
       state.pendingSubmissions++;
-      startBgSyncIndicator('ثبت رکورد در شیت...');
+      startBgSyncIndicator(isDisqualifiedClient ? 'بستن جلسه نامعتبر...' : 'ثبت رکورد در شیت...');
       const box = $('sheetSyncBox'), statusEl = $('sheetSyncStatus'), retryBtn = $('retrySyncBtn');
-      box.className = 'notice-banner';
-      statusEl.textContent = '☁️ در حال ثبت نتیجه در گوگل شیت در پس‌زمینه (می‌توانید کارنامه را ببینید)...';
+      box.className = isDisqualifiedClient ? 'notice-banner sync-err' : 'notice-banner';
+      statusEl.textContent = isDisqualifiedClient
+        ? '🚫 تخلف تایید شد؛ در حال ثبت رد صلاحیت و بستن جلسه رسمی روی سرور...'
+        : '☁️ در حال ثبت نتیجه در گوگل شیت در پس‌زمینه (می‌توانید کارنامه را ببینید)...';
       retryBtn.style.display = 'none';
 
       try {
         const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(entry) });
         const data = await res.json();
         if (data.status === 'ok') {
-          removeEntryFromOfflineQueue(entry.verifyCode);
+          removeEntryFromOfflineQueue(trackKey);
           if (data.serverMetrics) {
             const sm = data.serverMetrics;
             if (sm.finalScore !== undefined) entry.finalScore = Number(sm.finalScore);
@@ -3961,15 +3985,21 @@
               $('resAntiCheat').textContent = entry.antiCheat;
             }
           }
-          box.className = 'notice-banner sync-ok';
-          statusEl.textContent = data.serverMetrics
-            ? '✅ نتیجه توسط سرور راستی‌آزمایی و در گوگل شیت ثبت شد.'
-            : '✅ نتیجه با موفقیت در گوگل شیت ثبت شد.';
-          loadDataFromSheet({ silent: true });
-        } else if (data.versionBlocked) {
-          removeEntryFromOfflineQueue(entry.verifyCode);
+          if (data.disqualified || isDisqualifiedClient) {
+            box.className = 'notice-banner sync-err';
+            statusEl.textContent = '🚫 تخلف روی سرور ثبت و جلسه رسمی بسته شد؛ رکوردی در جدول رسمی درج نگردید.';
+            retryBtn.style.display = 'none';
+          } else {
+            box.className = 'notice-banner sync-ok';
+            statusEl.textContent = data.serverMetrics
+              ? '✅ نتیجه توسط سرور راستی‌آزمایی و در گوگل شیت ثبت شد.'
+              : '✅ نتیجه با موفقیت در گوگل شیت ثبت شد.';
+            loadDataFromSheet({ silent: true });
+          }
+        } else if (data.versionBlocked || data.locked || data.disqualified) {
+          removeEntryFromOfflineQueue(trackKey);
           box.className = 'notice-banner sync-err';
-          statusEl.textContent = '🚫 ' + (data.message || 'نسخه برنامه قدیمی است.');
+          statusEl.textContent = '🚫 ' + (data.message || 'ثبت این جلسه مجاز نیست.');
           retryBtn.style.display = 'none';
           return;
         } else {
@@ -3977,15 +4007,17 @@
         }
       } catch {
         box.className = 'notice-banner sync-err';
-        statusEl.textContent = '📱 رکورد در حافظه محلی و صف ارسال ذخیره شد؛ به محض اتصال به شیت، خودکار ثبت می‌شود.';
-        retryBtn.style.display = 'inline-block';
+        statusEl.textContent = isDisqualifiedClient
+          ? '🚫 تخلف شناسایی شد؛ گزارش بستن جلسه در صف ارسال ذخیره شد.'
+          : '📱 رکورد در حافظه محلی و صف ارسال ذخیره شد؛ به محض اتصال به شیت، خودکار ثبت می‌شود.';
+        retryBtn.style.display = isDisqualifiedClient ? 'none' : 'inline-block';
         setTimeout(() => {
-          if (navigator.onLine && getOfflineQueue().some((x) => x.verifyCode === entry.verifyCode)) {
+          if (navigator.onLine && trackKey && getOfflineQueue().some((x) => getEntryTrackKey(x) === trackKey)) {
             flushOfflineQueue(true);
           }
         }, 8000);
       } finally {
-        if (entry.verifyCode) state.inFlightVerifyCodes.delete(entry.verifyCode);
+        if (trackKey) state.inFlightVerifyCodes.delete(trackKey);
         state.pendingSubmissions = Math.max(0, state.pendingSubmissions - 1);
         stopBgSyncIndicator();
       }
@@ -4522,8 +4554,8 @@
           state.adminPin = pin;
           if (data.config) {
             $('maxOfficialDurInput').value = data.config.maxOfficialDuration || 300;
-            $('poolBaseUrlInput').value = data.config.poolBaseUrl || DEFAULT_POOL_BASE_URL;
             $('strictPoolSingleDailyCheck').checked = Boolean(data.config.strictPoolSingleDaily);
+            $('lockDeviceSingleAttemptCheck').checked = data.config.lockDeviceSingleAttempt !== false;
           }
           $('adminLockScreen').style.display = 'none';
           $('adminContentScreen').style.display = 'block';
@@ -4577,6 +4609,9 @@
       const sc120 = calcSentenceCountForDuration(120, false);
       const scComp = calcSentenceCountForDuration(60, true);
       assertCase('تناسب خودکار تعداد جملات با زمان آزمون', sc60 === 9 && sc120 === 17 && scComp === 6, `۶۰ث=${sc60}، ۱۲۰ث=${sc120}، تکمیل=${scComp} جمله`);
+
+      const tk = getEntryTrackKey({ sessionId: 'SES-TEST', verifyCode: 'TP-1111-2222' });
+      assertCase('یکپارچگی کلید صف آفلاین و نسخه ۱۸.۱', tk === 'SES-TEST' && APP_VERSION === 18.1, `کلید=${tk}، نسخه=${APP_VERSION}`);
 
       const passed = cases.filter((c) => c.startsWith('✅')).length;
       const box = $('selfTestOutput');
@@ -4746,8 +4781,8 @@
       if (gKey) localStorage.setItem(KEYS.GEMINI_KEY, gKey); else localStorage.removeItem(KEYS.GEMINI_KEY);
 
       const maxDur = parseInt($('maxOfficialDurInput').value, 10) || 300;
-      const poolUrl = $('poolBaseUrlInput').value.trim() || DEFAULT_POOL_BASE_URL;
       const strictDaily = $('strictPoolSingleDailyCheck').checked;
+      const lockDevice = $('lockDeviceSingleAttemptCheck').checked;
       const newPin = $('newAdminPinInput').value.trim();
 
       $('saveEventSettingsBtn').disabled = true;
@@ -4760,13 +4795,13 @@
             appVersion: APP_VERSION,
             adminPin: state.adminPin,
             maxOfficialDuration: maxDur,
-            poolBaseUrl: poolUrl,
-            strictPoolSingleDaily: strictDaily
+            strictPoolSingleDaily: strictDaily,
+            lockDeviceSingleAttempt: lockDevice
           })
         });
         state.maxOfficialDuration = maxDur;
         state.strictPoolSingleDaily = strictDaily;
-        state.poolMeta.baseUrl = poolUrl;
+        state.lockDeviceSingleAttempt = lockDevice;
 
         if (newPin.length >= 4) {
           const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
